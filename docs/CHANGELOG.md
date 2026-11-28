@@ -167,7 +167,7 @@ Latest changes
     * FreeType 2.15.0
     * fribidi 1.0.18
     * gensio 3.0.4
-    * GLib2 2.32.4/2.90.1
+    * GLib2 2.32.4/2.90.2
     * harfbuzz 15.2.0
     * libconfuse 3.4
     * libffi 3.8.2
