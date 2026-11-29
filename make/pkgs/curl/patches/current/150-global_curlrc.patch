@@ -1,0 +1,11 @@
+--- src/tool_findfile.c
++++ src/tool_findfile.c
+@@ -105,7 +105,7 @@
+     return NULL;
+ 
+   for(i = 0; conf_list[i].env; i++) {
+-    char *home = curl_getenv(conf_list[i].env);
++    char *home = !strcmp(conf_list[i].env, "XDG_CONFIG_HOME") ? curlx_strdup("/etc") : curl_getenv(conf_list[i].env);
+     if(home) {
+       char *path;
+       const char *filename = fname;
