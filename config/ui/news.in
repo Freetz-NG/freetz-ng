@@ -1,0 +1,7 @@
+
+if !FREETZ_MENUCONFIG_NEWS261129
+comment "News 2026-11-29 ------------------------------------------"
+comment " Read about login method change and new default password"
+comment " https://freetz-ng.github.io/freetz-ng/NEWS/#2026-11-29"
+endif # FREETZ_MENUCONFIG_NEWS261129
+

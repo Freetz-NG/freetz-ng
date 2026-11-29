@@ -2311,7 +2311,7 @@ if [ "$DO_PACK" -gt 0 ]; then
 	fi
 
 	#compat 2026/11 may be removed after publishing new release tag
-	if [ "$FREETZ_REAL_DEVELOPER_ONLY__LOGIN" != "y" ]; then
+	if [ "$FREETZ_MENUCONFIG_NEWS261129" != "y" ]; then
 		hint "With new-login, the default password is 'freetz' on older devices."
 		hint "On newer devices with webgui_pass, use the AVM device password from the label."
 		hint ""

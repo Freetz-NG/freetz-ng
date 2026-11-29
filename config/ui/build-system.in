@@ -12,6 +12,10 @@ menu "Build system options"
 			Then select this option to get a taste of the last century
 			and get rid of some achievements of the last decade.
 
+	config FREETZ_MENUCONFIG_NEWS261129
+		bool "Hide news 2026-11-29"
+		default n
+
 	config FREETZ_MENUCONFIG_REVISION
 		bool "Show revision info in menuconfig"
 		default y
