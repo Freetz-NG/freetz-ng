@@ -1,0 +1,8 @@
+CAPTION='Curl: curlrc'
+DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation"): <a target=_blank href=https://curl.se/docs/manpage.html>https://curl.se/docs/manpage.html</a>"
+
+CONFIG_FILE='/tmp/flash/curl/curlrc'
+CONFIG_SAVE='modsave flash'
+CONFIG_TYPE='text'
+
+TEXT_ROWS=25

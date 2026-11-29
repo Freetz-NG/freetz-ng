@@ -13,13 +13,15 @@ $(PKG)_SITE:=https://curl.se/download,https://curl.haxx.se/download
 
 $(PKG)_CATEGORY_LIBS:=Web & WebDAV
 
-$(PKG)_CONDITIONAL_PATCHES+=$(if $(FREETZ_LIB_libcurl_WITH_VERSION_ABANDON),abandon,current)
-
 $(PKG)_BINARY:=$($(PKG)_DIR)/src/.libs/curl
 $(PKG)_TARGET_BINARY:=$($(PKG)_DEST_DIR)/usr/bin/curl
 $(PKG)_LIB_BINARY:=$($(PKG)_DIR)/lib/.libs/libcurl.so.$($(PKG)_LIB_VERSION)
 $(PKG)_LIB_STAGING_BINARY:=$(TARGET_TOOLCHAIN_STAGING_DIR)/usr/lib/libcurl.so.$($(PKG)_LIB_VERSION)
 $(PKG)_LIB_TARGET_BINARY:=$($(PKG)_TARGET_LIBDIR)/libcurl.so.$($(PKG)_LIB_VERSION)
+
+$(PKG)_EXCLUDED+=$(if $(FREETZ_PACKAGE_CURL_REMOVE_WEBIF),etc/default.curl etc/init.d/rc.curl)
+
+$(PKG)_CONDITIONAL_PATCHES+=$(if $(FREETZ_LIB_libcurl_WITH_VERSION_ABANDON),abandon,current)
 
 ifeq ($(strip $(FREETZ_LIB_libcurl_WITH_OPENSSL)),y)
 $(PKG)_REBUILD_SUBOPTS += FREETZ_OPENSSL_SHORT_VERSION

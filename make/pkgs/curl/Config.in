@@ -52,5 +52,11 @@ if FREETZ_PACKAGE_CURL
 		help
 			Causes all libraries curl binary depends on to be linked in statically
 
+	config FREETZ_PACKAGE_CURL_REMOVE_WEBIF
+		bool "Remove webinterface"
+		default n
+		help
+			This option removes /etc/curlrc editing support.
+
 endif # FREETZ_PACKAGE_CURL
 

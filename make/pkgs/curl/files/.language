@@ -1,0 +1,8 @@
+languages
+{ de en }
+default
+{ en }
+files
+{
+	etc/default.curl/curl_conf.def
+}
