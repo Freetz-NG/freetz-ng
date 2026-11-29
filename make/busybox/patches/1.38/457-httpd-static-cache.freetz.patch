@@ -1,0 +1,41 @@
+--- networking/httpd.c
++++ networking/httpd.c
+@@ -489,6 +489,7 @@
+ 
+ struct globals {
+ 	smallint flg_deny_all;
++	smallint cache_webif_file;
+ #if ENABLE_FEATURE_HTTPD_GZIP
+ 	/* client can handle gzip / we are going to send gzip */
+ 	smallint accept_gzip;
+@@ -1241,6 +1242,15 @@
+ 		return send_file_and_exit(error_page, SEND_BODY);
+ 	}
+ #endif
++
++	if (G.cache_webif_file) {
++		len += sprintf(iobuf + len,
++			"Cache-Control: private, max-age=86400\r\n"
++#if ENABLE_FEATURE_HTTPD_GZIP
++			"Vary: Accept-Encoding\r\n"
++#endif
++		);
++	}
+ 
+ 	if (file_size != -1) {    /* file */
+ #if ENABLE_FEATURE_HTTPD_LAST_MODIFIED
+@@ -1884,6 +1894,14 @@
+ 			send_headers_and_exit(HTTP_NOT_FOUND);
+ 		send_EOF_and_exit();
+ 	}
++	if ((what & SEND_HEADERS) && (is_prefixed_with(url, "style/") || is_prefixed_with(url, "images/") || strcmp(url, "favicon.ico") == 0)) {
++		const char *webif_root = strstr(home_httpd, "/usr/mww");
++		if (webif_root) {
++			webif_root += sizeof("/usr/mww") - 1;
++			G.cache_webif_file = (*webif_root == '\0' || *webif_root == '/' || *webif_root == '-');
++		}
++	}
++
+ #if ENABLE_FEATURE_HTTPD_ETAG
+ 	/* ETag is "hex(last_mod)-hex(file_size)" e.g. "5e132e20-417" */
+ 	sprintf(etag, "\"%llx-%llx\"", (unsigned long long)last_mod, (unsigned long long)file_size);

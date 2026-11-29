@@ -1,0 +1,41 @@
+--- networking/httpd.c
++++ networking/httpd.c
+@@ -393,6 +393,7 @@
+ struct globals {
+ 	int verbose;            /* must be int (used by getopt32) */
+ 	smallint flg_deny_all;
++	smallint cache_webif_file;
+ 
+ 	unsigned rmt_ip;        /* used for IP-based allow/deny rules */
+ 	time_t last_mod;
+@@ -1127,6 +1128,15 @@
+ 		return send_file_and_exit(error_page, SEND_BODY);
+ 	}
+ #endif
++
++	if (G.cache_webif_file) {
++		len += sprintf(iobuf + len,
++			"Cache-Control: private, max-age=86400\r\n"
++#if ENABLE_FEATURE_HTTPD_GZIP
++			"Vary: Accept-Encoding\r\n"
++#endif
++		);
++	}
+ 
+ 	if (file_size != -1) {    /* file */
+ 		strftime(date_str, sizeof(date_str), RFC1123FMT, gmtime(&last_mod));
+@@ -1681,6 +1691,14 @@
+ 			send_headers_and_exit(HTTP_NOT_FOUND);
+ 		log_and_exit();
+ 	}
++	if ((what & SEND_HEADERS) && (is_prefixed_with(url, "style/") || is_prefixed_with(url, "images/") || strcmp(url, "favicon.ico") == 0)) {
++		const char *webif_root = strstr(home_httpd, "/usr/mww");
++		if (webif_root) {
++			webif_root += sizeof("/usr/mww") - 1;
++			G.cache_webif_file = (*webif_root == '\0' || *webif_root == '/' || *webif_root == '-');
++		}
++	}
++
+ 	/* If you want to know about EPIPE below
+ 	 * (happens if you abort downloads from local httpd): */
+ 	signal(SIGPIPE, SIG_IGN);

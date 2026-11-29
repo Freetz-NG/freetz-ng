@@ -1,6 +1,6 @@
 --- networking/httpd.c
 +++ networking/httpd.c
-@@ -2618,6 +2618,7 @@
+@@ -2636,6 +2636,7 @@
  		else if (urlp[-1] == '/') {
  			/* It's a dir URL and there is no index.html */
  			/* Is there cgi-bin/index.cgi? */
