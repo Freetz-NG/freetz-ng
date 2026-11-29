@@ -1,11 +1,14 @@
 #!/bin/sh
 
+DAEMON="ca-bundle"
+DAEMON_LONG_NAME="CA-bundle"
+
 
 case $1 in
 	""|load)
-		modreg daemon --hide ca-bundle
+		modreg daemon --hide $DAEMON
 
-		echo -n "Setting up CA-bundle ... "
+		echo -n "Setting up $DAEMON_LONG_NAME ... "
 
 		[ -r /etc/options.cfg ] && . /etc/options.cfg
 
@@ -23,7 +26,7 @@ case $1 in
 		echo "done."
 		;;
 	unload)
-		modunreg daemon ca-bundle
+		modunreg daemon $DAEMON
 		;;
 	start)
 		;;
