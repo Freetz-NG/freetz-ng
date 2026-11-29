@@ -65,7 +65,7 @@ if FREETZ_PACKAGE_WGET
 
 	config FREETZ_PACKAGE_WGET_REMOVE_WEBIF
 		bool "Remove webinterface"
-		default n
+		default y
 		help
 			This option removes /etc/wgetrc editing support.
 
