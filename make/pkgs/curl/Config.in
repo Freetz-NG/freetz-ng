@@ -54,7 +54,7 @@ if FREETZ_PACKAGE_CURL
 
 	config FREETZ_PACKAGE_CURL_REMOVE_WEBIF
 		bool "Remove webinterface"
-		default n
+		default y
 		help
 			This option removes /etc/curlrc editing support.
 
