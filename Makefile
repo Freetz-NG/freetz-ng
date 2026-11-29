@@ -348,7 +348,6 @@ ifeq ($(shell sed -n 's/^FREETZ_BUSYBOX___V..._LAST_SYSTEM_ID=//p' $(TOPDIR)/.co
 DLCHG:=$(shell echo 'y' ; sed 's/^\(FREETZ_BUSYBOX___V..._LAST_SYSTEM_ID\)=.*/\1=899/' -i $(TOPDIR)/.config)
 $(warning BusyBox LAST_SYSTEM_ID automatically changed.)
 endif
-endif
 #
 $(if $(DLCHG),$(error Please re-run))
 endif
