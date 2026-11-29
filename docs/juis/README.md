@@ -111,7 +111,7 @@ Content: [FOS-Release](#fos-release) - [FOS-Labor](#fos-labor) - [FOS-Inhaus](#f
   - HWR 244: [FRITZ.Repeater_1200-08.24-132636-Inhaus.image](http://download.example.com/inhaus/Smart24P2NL1/1200/FRITZ.Repeater_1200-08.24-132636-Inhaus.image)
   - HWR 246: [FRITZ.Repeater_3000-08.24-132637-Inhaus.image](http://download.example.com/inhaus/Smart24P2NL1/3000/FRITZ.Repeater_3000-08.24-132637-Inhaus.image)
   - HWR 247: [FRITZ.Box_7520-08.24-132172-Inhaus.image](http://download.example.com/inhaus/Smart24P2NL1/7520/FRITZ.Box_7520-08.24-132172-Inhaus.image)
-  - HWR 249: [FRITZ.Powerline_1260-08.24-132173-Inhaus.image](http://download.example.com/inhaus/Smart24P2NL1/1260/FRITZ.Powerline_1260-08.24-132173-Inhaus.image)
+  - HWR 249: [FRITZ.Powerline_1260-08.40-138583-Inhaus.image](http://download.example.com/inhaus/MyFRITZOSP1/1260/FRITZ.Powerline_1260-08.40-138583-Inhaus.image)
   - HWR 253: [FRITZ.Repeater_6000-08.54-138461-Inhaus.image](http://download.example.com/inhaus/MyFRITZOSP1NL1/6000/FRITZ.Repeater_6000-08.54-138461-Inhaus.image)
   - HWR 256: [FRITZ.Box_7530_AX-08.54-138647-Inhaus.image](http://download.example.com/inhaus/MyFRITZOSP1NL1/7530AX/FRITZ.Box_7530_AX-08.54-138647-Inhaus.image)
   - HWR 257: [FRITZ.Box_5530_Fiber-08.24-133201-Inhaus.image](http://download.example.com/inhaus/Smart24P2NL1/5530Fiber/FRITZ.Box_5530_Fiber-08.24-133201-Inhaus.image)
