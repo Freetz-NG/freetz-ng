@@ -54,6 +54,15 @@ else
 	mac_wlan2=$notdefined
 	mac_wlan3=$notdefined
 fi
+if [ -r /sys/devices/soc0/soc_id ]; then
+	soc_cpu="$(cat /sys/devices/soc0/machine 2>/dev/null)"
+	soc_id="$(cat /sys/devices/soc0/soc_id 2>/dev/null)"
+	soc_rev="$(cat /sys/devices/soc0/revision 2>/dev/null)"
+else
+	soc_cpu=""
+	soc_id=""
+	soc_rev=""
+fi
 if [ -r /proc/cpuinfo ]; then
 	cpu_family=$(sed -ne '/\(system type\|Hardware\)/ s/.*: //p' /proc/cpuinfo | sed 's/ .*//;s/Ikanos/IKS/')
 	cpu_model=$(sed -ne '/\(cpu model\|Processor\|model name\)/ s/.*: //p' /proc/cpuinfo | head -n1)
@@ -134,10 +143,18 @@ echo "<dt>RAM</dt><dd>$CONFIG_RAMSIZE MB</dd>"
 [ -n "$_CONFIG_EMMC" ] && echo "<dt>EMMC</dt><dd>$_CONFIG_EMMC</dd>"
 echo "</dl>"
 
+if [ -n "$soc_cpu$soc_id" ]; then
 echo "<dl class='info'>"
-[ -n "$cpu_family" ] && echo "<dt>CPU$(lang de:"-Familie" en:" family")</dt><dd>$cpu_family</dd>"
-[ -n "$cpu_model"  ] && echo "<dt>CPU$(lang de:"-Modell"  en:" model" )</dt><dd>$cpu_model</dd>"
-[ -n "$cpu_cores"  ] && echo "<dt>CPU$(lang de:"-Kerne" en:" cores" )</dt><dd>$cpu_cores</dd>"
+[ -n "$soc_cpu" ] && echo "<dt>$(lang de:"SOC" en:"SOC")</dt><dd>$soc_cpu</dd>"
+[ -n "$soc_id"  ] && echo "<dt>$(lang de:"SOC-ID" en:"SOC id")</dt><dd>$soc_id</dd>"
+[ -n "$soc_rev" ] && echo "<dt>$(lang de:"SOC-Revision"  en:"SOC revision")</dt><dd>$soc_rev</dd>"
+echo "</dl>"
+fi
+
+echo "<dl class='info'>"
+[ -n "$cpu_family" ] && echo "<dt>$(lang de:"CPU-Familie" en:"CPU family")</dt><dd>$cpu_family</dd>"
+[ -n "$cpu_model"  ] && echo "<dt>$(lang de:"CPU-Modell"  en:"CPU model")</dt><dd>$cpu_model</dd>"
+[ -n "$cpu_cores"  ] && echo "<dt>$(lang de:"CPU-Kerne" en:"CPU cores")</dt><dd>$cpu_cores</dd>"
 echo "</dl>"
 
 if [ -n "$_CPU_FQZ$_PCLOCKS$_CPU_FRQ$_SYS_FRQ" ]; then
