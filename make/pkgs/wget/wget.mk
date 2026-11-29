@@ -13,6 +13,8 @@ $(PKG)_SITE:=@GNU/$(pkg)
 $(PKG)_BINARY:=$($(PKG)_DIR)/src/wget
 $(PKG)_TARGET_BINARY:=$($(PKG)_DEST_DIR)/usr/bin/wget-gnu
 
+$(PKG)_EXCLUDED+=$(if $(FREETZ_PACKAGE_WGET_REMOVE_WEBIF),etc/default.wget etc/init.d/rc.wget)
+
 $(PKG)_CONDITIONAL_PATCHES+=$(if $(FREETZ_PACKAGE_WGET_VERSION_ABANDON),abandon,current)
 
 # Rename base64_encode/decode to avoid name clash with the same named functions from GnuTLS

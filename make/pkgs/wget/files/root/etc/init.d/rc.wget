@@ -1,0 +1,43 @@
+#!/bin/sh
+
+DAEMON="wget"
+DAEMON_LONG_NAME="Wget"
+DAEMON_CFGFILE=/tmp/flash/$DAEMON/wgetrc
+. /etc/init.d/modlibrc
+
+
+case $1 in
+	""|load)
+		modreg cgi $DAEMON $DAEMON_LONG_NAME 2>/dev/null
+		modreg daemon --hide $DAEMON
+		modreg file $DAEMON ${DAEMON}_conf "${DAEMON_CFGFILE##*/}" 0 ${DAEMON}_conf
+
+		echo -n "Setting up $DAEMON_LONG_NAME ... "
+		modlib_defaults $DAEMON_CFGFILE
+
+		#compat 2026/11 may be removed later
+		[ -f /tmp/flash/mod/.wgetrc ] && mv /tmp/flash/mod/.wgetrc $DAEMON_CFGFILE
+		[ -f /tmp/flash/mod/wgetrc ] && mv /tmp/flash/mod/wgetrc $DAEMON_CFGFILE
+
+		echo "done."
+		;;
+	unload)
+		modunreg file $DAEMON
+		modunreg daemon $DAEMON
+		modunreg cgi $DAEMON
+		;;
+	start)
+		;;
+	stop)
+		;;
+	restart)
+		;;
+	status)
+		;;
+	*)
+		echo "Usage: $0 [load|unload|start|stop|restart|status]" 1>&2
+		exit 1
+		;;
+esac
+
+exit 0

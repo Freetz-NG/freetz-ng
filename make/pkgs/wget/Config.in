@@ -63,6 +63,12 @@ if FREETZ_PACKAGE_WGET
 
 	endif # FREETZ_PACKAGE_WGET_WITH_SSL
 
+	config FREETZ_PACKAGE_WGET_REMOVE_WEBIF
+		bool "Remove webinterface"
+		default n
+		help
+			This option removes /etc/wgetrc editing support.
+
 endif # FREETZ_PACKAGE_WGET
 
 

@@ -1,0 +1,8 @@
+CAPTION='Wget: wgetrc'
+DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation"): <a target=_blank href=https://www.gnu.org/software/wget/manual/html_node/Wgetrc-Commands.html>https://www.gnu.org/software/wget/manual/html_node/Wgetrc-Commands.html</a>"
+
+CONFIG_FILE='/tmp/flash/wget/wgetrc'
+CONFIG_SAVE='modsave flash'
+CONFIG_TYPE='text'
+
+TEXT_ROWS=25
