@@ -2310,6 +2310,15 @@ if [ "$DO_PACK" -gt 0 ]; then
 		hint "This should be done befor flashing this image!"
 	fi
 
+	#compat 2026/11 may be removed after publishing new release tag
+	if [ "$FREETZ_REAL_DEVELOPER_ONLY__LOGIN" != "y" ]; then
+		hint "With new-login, the default password is 'freetz' on older devices."
+		hint "On newer devices with webgui_pass, use the AVM device password from the label."
+		hint ""
+		hint "If the Freetz web password was changed and forgotten, reset it using the instructions below."
+		hint "See https://freetz-ng.github.io/freetz-ng/make/mod/#passwort-zurucksetzen"
+	fi
+
 	# create the link images/latest.image to the just created .image
 	img_link="${img_name%/*}/latest.image"
 	rm -f "$img_link"
