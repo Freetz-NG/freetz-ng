@@ -5,6 +5,7 @@ case "$(echo ${0##*/} | sed -n 's/-linux-.*//p')" in
 	"")	# host
 		PKGCONFIG_ROOT="$(realpath $(dirname $(realpath $0))/..)"
 		PKGCONFIG_PATH=""
+		PKGCONFIG_PATH="${PKGCONFIG_PATH:+$PKGCONFIG_PATH:}${PKG_CONFIG_PATH}"
 		PKGCONFIG_PATH="${PKGCONFIG_PATH:+$PKGCONFIG_PATH:}${PKGCONFIG_ROOT}/usr/lib64/pkgconfig"
 		PKGCONFIG_PATH="${PKGCONFIG_PATH:+$PKGCONFIG_PATH:}${PKGCONFIG_ROOT}/usr/lib/pkgconfig"
 		PKGCONFIG_PATH="${PKGCONFIG_PATH:+$PKGCONFIG_PATH:}${PKGCONFIG_ROOT}/usr/share/pkgconfig"
@@ -12,7 +13,6 @@ case "$(echo ${0##*/} | sed -n 's/-linux-.*//p')" in
 		PKGCONFIG_PATH="${PKGCONFIG_PATH:+$PKGCONFIG_PATH:}${PKGCONFIG_ROOT}/lib/pkgconfig"
 		PKGCONFIG_PATH="${PKGCONFIG_PATH:+$PKGCONFIG_PATH:}${PKGCONFIG_ROOT}/share/pkgconfig"
 		PKGCONFIG_PATH="${PKGCONFIG_PATH:+$PKGCONFIG_PATH:}$(PATH="${PATH#*:}" pkgconf --variable pc_path pkg-config)"
-		PKGCONFIG_PATH="${PKGCONFIG_PATH:+$PKGCONFIG_PATH:}${PKG_CONFIG_PATH}"
 
 		export PKG_CONFIG_PATH="${PKGCONFIG_PATH%%:}"
 		;;
