@@ -338,20 +338,16 @@ DLCHG:=$(shell echo 'y' ; sed 's/^FREETZ_HOSTTOOLS_DOWNLOAD=.*/\# FREETZ_HOSTTOO
 $(warning Debian version before 11-bullseye are too old, precompiled (download) host-tools automatically disabled.)
 endif
 endif
-# compat 2020/08: change FEATURE_CROND_DIR: /var/spool/cron -> /mod/var/spool/cron
+#compat 2020/08: change FEATURE_CROND_DIR: /var/spool/cron -> /mod/var/spool/cron
 ifeq ($(shell sed -n 's/^FREETZ_BUSYBOX___V..._FEATURE_CROND_DIR=//p' $(TOPDIR)/.config 2>/dev/null),"/var/spool/cron")
 DLCHG:=$(shell echo 'y' ; sed 's/^\(FREETZ_BUSYBOX___V..._FEATURE_CROND_DIR\)=.*/\1=\"\/mod\/var\/spool\/cron\"/' -i $(TOPDIR)/.config)
 $(warning BusyBox FEATURE_CROND_DIR automatically changed.)
 endif
-# compat 2021/04: change LAST_SYSTEM_ID: 999 -> 899
+#compat 2021/04: change LAST_SYSTEM_ID: 999 -> 899
 ifeq ($(shell sed -n 's/^FREETZ_BUSYBOX___V..._LAST_SYSTEM_ID=//p' $(TOPDIR)/.config 2>/dev/null),999)
 DLCHG:=$(shell echo 'y' ; sed 's/^\(FREETZ_BUSYBOX___V..._LAST_SYSTEM_ID\)=.*/\1=899/' -i $(TOPDIR)/.config)
 $(warning BusyBox LAST_SYSTEM_ID automatically changed.)
 endif
-# compat 2022/04: remove orphan yourfritz link in tools
-ifeq ($(shell test -L $(TOPDIR)/tools/yf && echo y),y)
-DLCHG:=$(shell echo 'y' ; rm -f $(TOPDIR)/tools/yf $(TOPDIR)/source/host-tools/yf-*/.installed)
-$(warning Orphan link automatically removed.)
 endif
 #
 $(if $(DLCHG),$(error Please re-run))
