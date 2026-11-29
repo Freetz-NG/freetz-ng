@@ -1,5 +1,5 @@
 CAPTION='Stubby: getdns.yml'
-DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation"): <a target=blank href=https://getdnsapi.net/documentation/manpages/stubby/>https://getdnsapi.net/documentation/manpages/stubby/</a>"
+DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation"): <a target=_blank href=https://getdnsapi.net/documentation/manpages/stubby/>https://getdnsapi.net/documentation/manpages/stubby/</a>"
 
 CONFIG_FILE='/tmp/flash/getdns/getdns.yml'
 CONFIG_SAVE='modsave flash; if pidof stubby > /dev/null; then echo ""; /mod/etc/init.d/rc.getdns restart; fi'

@@ -1,5 +1,5 @@
 CAPTION="Unbound: root.hints"
-DESCRIPTION="$(lang de:"Quelle" en:"Source"): <a target=blank href=https://www.internic.net/domain/named.root>https://www.internic.net/domain/named.root</a>"
+DESCRIPTION="$(lang de:"Quelle" en:"Source"): <a target=_blank href=https://www.internic.net/domain/named.root>https://www.internic.net/domain/named.root</a>"
 
 CONFIG_FILE='/tmp/flash/unbound/root.hints'
 CONFIG_SAVE='modsave flash; pidof unbound >/dev/null && /mod/etc/init.d/rc.unbound reload'

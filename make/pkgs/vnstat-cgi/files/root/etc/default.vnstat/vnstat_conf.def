@@ -1,5 +1,5 @@
 CAPTION='vnstat: vnstat.conf'
-DESCRIPTION="$(lang de:"Offizielle manpage: " en:"Official manpage: ")<a target=blank href=https://humdi.net/vnstat/man/vnstat.conf.html>https://humdi.net/vnstat/man/vnstat.conf.html</a>"
+DESCRIPTION="$(lang de:"Offizielle manpage: " en:"Official manpage: ")<a target=_blank href=https://humdi.net/vnstat/man/vnstat.conf.html>https://humdi.net/vnstat/man/vnstat.conf.html</a>"
 
 CONFIG_FILE='/tmp/flash/vnstat/vnstat.conf'
 CONFIG_SAVE='modsave flash; if pidof vnstatd > /dev/null; then echo ""; /mod/etc/init.d/rc.vnstat restart; fi'

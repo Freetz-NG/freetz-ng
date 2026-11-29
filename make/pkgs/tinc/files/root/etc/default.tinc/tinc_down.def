@@ -1,5 +1,5 @@
 CAPTION='Tinc: tinc-down'
-DESCRIPTION="$(lang de:"Manpage auf" en:"Manpage at") www.die.net: <a target=blank href=http://linux.die.net/man/5/tinc.conf>http://linux.die.net/man/5/tinc.conf</a>"
+DESCRIPTION="$(lang de:"Manpage auf" en:"Manpage at") www.die.net: <a target=_blank href=http://linux.die.net/man/5/tinc.conf>http://linux.die.net/man/5/tinc.conf</a>"
 
 CONFIG_FILE='/tmp/flash/tinc/tinc-down'
 CONFIG_SAVE='chmod +x /tmp/flash/tinc/tinc-down; modsave flash; [ "$(/mod/etc/init.d/rc.tinc status)" == "running" ] && /mod/etc/init.d/rc.tinc restart'

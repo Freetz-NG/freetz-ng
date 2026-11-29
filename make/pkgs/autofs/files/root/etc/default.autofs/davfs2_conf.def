@@ -1,5 +1,5 @@
 CAPTION='davfs2.conf'
-DESCRIPTION='Manpage: <a target=blank href=https://linux.die.net/man/5/davfs2.conf>https://linux.die.net/man/5/davfs2.conf</a>'
+DESCRIPTION='Manpage: <a target=_blank href=https://linux.die.net/man/5/davfs2.conf>https://linux.die.net/man/5/davfs2.conf</a>'
 
 CONFIG_FILE='/tmp/flash/autofs/davfs2.conf'
 CONFIG_SAVE='modsave flash; if [ -n "$(pidof automount)" ]; then /mod/etc/init.d/rc.autofs restart; fi'

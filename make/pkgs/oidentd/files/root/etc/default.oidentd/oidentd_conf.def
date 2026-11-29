@@ -1,5 +1,5 @@
 CAPTION='oidentd: oidentd.conf'
-DESCRIPTION="$(lang de:"Manpage auf" en:"Manpage at") www.die.net: <a target=blank href=http://linux.die.net/man/5/oidentd.conf>http://linux.die.net/man/5/oidentd.conf</a>"
+DESCRIPTION="$(lang de:"Manpage auf" en:"Manpage at") www.die.net: <a target=_blank href=http://linux.die.net/man/5/oidentd.conf>http://linux.die.net/man/5/oidentd.conf</a>"
 
 CONFIG_FILE='/tmp/flash/oidentd/oidentd.conf'
 CONFIG_SAVE='modsave flash; if pidof oidentd > /dev/null; then echo ""; /mod/etc/init.d/rc.oidentd restart; fi'

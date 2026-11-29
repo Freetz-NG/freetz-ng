@@ -1,5 +1,5 @@
 CAPTION='Asterisk: asterisk.conf'
-DESCRIPTION="$(lang de:"Dokumentation auf" en:"Documentation at") wiki.asterisk.org: <a target=blank href=https://wiki.asterisk.org/wiki/display/AST/Asterisk+11+Documentation>https://wiki.asterisk.org/wiki/display/AST/Asterisk+11+Documentation</a>"
+DESCRIPTION="$(lang de:"Dokumentation auf" en:"Documentation at") wiki.asterisk.org: <a target=_blank href=https://wiki.asterisk.org/wiki/display/AST/Asterisk+11+Documentation>https://wiki.asterisk.org/wiki/display/AST/Asterisk+11+Documentation</a>"
 
 CONFIG_FILE='/mod/etc/asterisk/asterisk.conf'
 CONFIG_SAVE='modsave flash; if pidof asterisk > /dev/null; then echo ""; /mod/etc/init.d/rc.asterisk restart; fi'

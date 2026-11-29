@@ -1,5 +1,5 @@
 CAPTION='snmpd.conf'
-DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation"): <a target=blank href=https://github.com/net-snmp/net-snmp/blob/master/EXAMPLE.conf.def>https://github.com/net-snmp/net-snmp/blob/master/EXAMPLE.conf.def</a>"
+DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation"): <a target=_blank href=https://github.com/net-snmp/net-snmp/blob/master/EXAMPLE.conf.def>https://github.com/net-snmp/net-snmp/blob/master/EXAMPLE.conf.def</a>"
 
 CONFIG_FILE='/tmp/flash/netsnmp/snmpd.conf'
 CONFIG_SAVE='modsave flash; killall -0 snmpd && /mod/etc/init.d/rc.netsnmp reload'

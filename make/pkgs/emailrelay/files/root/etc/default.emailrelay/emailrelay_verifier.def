@@ -1,5 +1,5 @@
 CAPTION='E-MailRelay: emailrelay-verifier'
-DESCRIPTION="$(lang de:"Manpage auf" en:"Manpage at") <a target=blank href=http://emailrelay.sourceforge.net/>emailrelay.sourceforge.net</a>"
+DESCRIPTION="$(lang de:"Manpage auf" en:"Manpage at") <a target=_blank href=http://emailrelay.sourceforge.net/>emailrelay.sourceforge.net</a>"
 
 CONFIG_FILE='/tmp/flash/emailrelay/emailrelay-verifier'
 CONFIG_SAVE='chmod +x /tmp/flash/emailrelay/emailrelay-verifier; modsave flash; pidof emailrelay > /dev/null && /mod/etc/init.d/rc.emailrelay restart;'

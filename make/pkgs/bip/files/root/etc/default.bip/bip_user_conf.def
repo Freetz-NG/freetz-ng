@@ -1,5 +1,5 @@
 CAPTION='Bip: bip_user.conf'
-DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation") : <a target=blank href=http://bip.milkypond.org>http://bip.milkypond.org</a>"
+DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation") : <a target=_blank href=http://bip.milkypond.org>http://bip.milkypond.org</a>"
 
 CONFIG_FILE='/tmp/flash/bip/bip_user.conf'
 CONFIG_SAVE='modsave flash; if pidof bip > /dev/null; then echo ""; /mod/etc/init.d/rc.bip restart; fi'

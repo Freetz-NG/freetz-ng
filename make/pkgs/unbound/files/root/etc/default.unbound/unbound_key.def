@@ -1,5 +1,5 @@
 CAPTION="Unbound: root.key"
-DESCRIPTION="$(lang de:"Quelle" en:"Source"): <a target=blank href=https://data.iana.org/root-anchors/root-anchors.xml>https://data.iana.org/root-anchors/root-anchors.xml</a>"
+DESCRIPTION="$(lang de:"Quelle" en:"Source"): <a target=_blank href=https://data.iana.org/root-anchors/root-anchors.xml>https://data.iana.org/root-anchors/root-anchors.xml</a>"
 
 CONFIG_FILE='/tmp/flash/unbound/root.key'
 CONFIG_SAVE='modsave flash'

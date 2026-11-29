@@ -1,5 +1,5 @@
 CAPTION='ProxyChains-NG: proxychains.conf'
-DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation"): <a target=blank href=https://github.com/rofl0r/proxychains-ng/blob/master/src/proxychains.conf>https://github.com/rofl0r/proxychains-ng/blob/master/src/proxychains.conf</a>"
+DESCRIPTION="$(lang de:"Dokumentation" en:"Documentation"): <a target=_blank href=https://github.com/rofl0r/proxychains-ng/blob/master/src/proxychains.conf>https://github.com/rofl0r/proxychains-ng/blob/master/src/proxychains.conf</a>"
 
 CONFIG_FILE='/tmp/flash/proxychains-ng/proxychains.conf'
 CONFIG_SAVE='modsave flash'
