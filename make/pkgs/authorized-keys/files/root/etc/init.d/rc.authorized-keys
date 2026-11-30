@@ -9,7 +9,13 @@ case $1 in
 		modreg daemon --hide $DAEMON
 
 		[ -r /etc/options.cfg ] && . /etc/options.cfg
-		[ "$FREETZ_PACKAGE_OPENSSH" == "y" ] && id_files="id_dsa id_rsa id_ed25519 id_ecdsa"
+		if [ "$FREETZ_PACKAGE_OPENSSH" == "y" ]; then
+			if [ "$FREETZ_PACKAGE_OPENSSH_VERSION_ABANDON" == y ] && [ "$FREETZ_PACKAGE_OPENSSH_INTERNAL_CRYPTO" != y ]; then
+				id_files="id_dsa id_rsa id_ed25519 id_ecdsa"
+			else
+				id_files="       id_rsa id_ed25519 id_ecdsa"
+			fi
+		fi
 		for ak_file in authorized_keys known_hosts $id_files; do
 			modreg file authorized-keys $ak_file "$ak_file" 0 $ak_file
 		done

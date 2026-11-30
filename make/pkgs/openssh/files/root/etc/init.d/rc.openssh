@@ -12,10 +12,13 @@ CONFFILE=/mod/etc/openssh.conf
 kex_algorithms() {
 	if [ "$FREETZ_PACKAGE_OPENSSH_INTERNAL_CRYPTO" != y ]; then
 		echo rsa
-		echo dsa
 	fi
 	echo ed25519
-	if [ "$FREETZ_PACKAGE_OPENSSH_VERSION_ABANDON" != y ]; then
+	if [ "$FREETZ_PACKAGE_OPENSSH_VERSION_ABANDON" == y ]; then
+		if [ "$FREETZ_PACKAGE_OPENSSH_INTERNAL_CRYPTO" != y ]; then
+			echo dsa
+		fi
+	else
 		echo mldsa44-ed25519
 	fi
 }
