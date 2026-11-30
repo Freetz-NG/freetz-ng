@@ -232,8 +232,8 @@ Content: [FritzBox](#fritzbox) - [FritzPowerline](#fritzpowerline) - [FritzSmart
     - deutschland: [fritz.powerline_1220_cm9_3_10_00_tr069_8.image](https://download.avm.de/fritzpowerline/fritzpowerline-1220/deutschland/fritz.os/fritz.powerline_1220_cm9_3_10_00_tr069_8.image)
     - other: [fritz.powerline_1220_cm9_3_10_00_tr069_8.image](https://download.avm.de/fritzpowerline/fritzpowerline-1220/other/fritz.os/fritz.powerline_1220_cm9_3_10_00_tr069_8.image)
   * fritzpowerline-1220e/
-    - deutschland: [fritz.powerline_1220E_cm9_3_00_00_tr069_38.image](https://download.avm.de/fritzpowerline/fritzpowerline-1220e/deutschland/fritz.os/fritz.powerline_1220E_cm9_3_00_00_tr069_38.image)
-    - other: [fritz.powerline_1220E_cm9_3_00_00_tr069_38.image](https://download.avm.de/fritzpowerline/fritzpowerline-1220e/other/fritz.os/fritz.powerline_1220E_cm9_3_00_00_tr069_38.image)
+    - deutschland: [fritz.powerline_1220E_cm9_3_10_00_tr069_39.image](https://download.avm.de/fritzpowerline/fritzpowerline-1220e/deutschland/fritz.os/fritz.powerline_1220E_cm9_3_10_00_tr069_39.image)
+    - other: [fritz.powerline_1220E_cm9_3_10_00_tr069_39.image](https://download.avm.de/fritzpowerline/fritzpowerline-1220e/other/fritz.os/fritz.powerline_1220E_cm9_3_10_00_tr069_39.image)
   * fritzpowerline-1240-ax/
     - deutschland: [FRITZ.Powerline_1240_AX.275.08.25.image](https://download.avm.de/fritzpowerline/fritzpowerline-1240-ax/deutschland/fritz.os/FRITZ.Powerline_1240_AX.275.08.25.image)
     - other: [FRITZ.Powerline_1240_AX.275.08.25.image](https://download.avm.de/fritzpowerline/fritzpowerline-1240-ax/other/fritz.os/FRITZ.Powerline_1240_AX.275.08.25.image)
