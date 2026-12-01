@@ -9,5 +9,5 @@
 +#endif
 +
  #define AT_HWCAP	16
- #define AT_HWCAP2	26
  
+ static void scan_auxv(unsigned long *hwcap)

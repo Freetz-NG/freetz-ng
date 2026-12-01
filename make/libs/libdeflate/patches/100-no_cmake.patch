@@ -6,7 +6,7 @@
 
 --- CMakeLists.txt
 +++ CMakeLists.txt
-@@ -362,29 +362,6 @@
+@@ -386,29 +386,6 @@
         NAMESPACE libdeflate::
         FILE libdeflate-targets.cmake)
  
