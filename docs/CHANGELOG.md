@@ -75,7 +75,7 @@ Latest changes
     * cmake 4.4.5
     * gawk 5.4.2
     * kconfig 7.3
-    * openssl 3.5.9
+    * openssl 3.5.10
     * patchelf 0.14.5/0.19.3
     * python3 3.15.2
     * U-Boot 2026.10
@@ -134,7 +134,7 @@ Latest changes
     * Nano 9.2/9.3
     * Nmap 4.76/5.51/7.993
     * OpenSSH 9.3p2/10.6p2
-    * OpenSSL 0.9.8zh/1.0.2u/1.1.1w/3.0.22/3.5.9
+    * OpenSSL 0.9.8zh/1.0.2u/1.1.1w/3.0.22/3.5.10
     * OpenVPN 2.4.12/2.5.11/2.6.23/2.7.9
     * Patchelf 0.19.3
     * PCP/NAT-PMP client 1.0.0
