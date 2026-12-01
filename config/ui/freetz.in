@@ -27,7 +27,7 @@ menu "Web Interface"
 			This is usefull to restore to another device by AVM webif.
 			It uses tr069fwupdate which can not be removed anymore.
 
-	config FREETZ_ADD_RUDI
+	config FREETZ_ADD_RUDI_SHELL
 		bool "Add Rudi-Shell"
 		default y
 		help
