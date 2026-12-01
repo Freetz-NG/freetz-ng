@@ -68,7 +68,7 @@ Latest changes
     * Version 08.50+
 
   - Build system:
-    * ccache 4.14.3
+    * ccache 4.14.4
 
   - Host tools:
     * ca-bundle 2026-11-05
