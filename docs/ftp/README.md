@@ -102,17 +102,18 @@ Content: [FritzBox](#fritzbox) - [FritzPowerline](#fritzpowerline) - [FritzSmart
   * fritzbox-6842-lte/
     - deutschland: [FRITZ.Box_6842_LTE.123.06.35.image](https://download.avm.de/fritzbox/fritzbox-6842-lte/deutschland/fritz.os/FRITZ.Box_6842_LTE.123.06.35.image)
   * fritzbox-6850-4g/
-    - deutschland: [FRITZ.Box_6850_4G-08.25.image](https://download.avm.de/fritzbox/fritzbox-6850-4g/deutschland/fritz.os/FRITZ.Box_6850_4G-08.25.image)
-    - other: [FRITZ.Box_6850_4G-08.25.image](https://download.avm.de/fritzbox/fritzbox-6850-4g/other/fritz.os/FRITZ.Box_6850_4G-08.25.image)
+    - deutschland: [FRITZ.Box_6850_4G-08.51.image](https://download.avm.de/fritzbox/fritzbox-6850-4g/deutschland/fritz.os/FRITZ.Box_6850_4G-08.51.image)
+    - other: [FRITZ.Box_6850_4G-08.51.image](https://download.avm.de/fritzbox/fritzbox-6850-4g/other/fritz.os/FRITZ.Box_6850_4G-08.51.image)
   * fritzbox-6850-5g/
     - deutschland: [FRITZ.Box_6850_5G-08.25.image](https://download.avm.de/fritzbox/fritzbox-6850-5g/deutschland/fritz.os/FRITZ.Box_6850_5G-08.25.image)
-    - other: [FRITZ.Box_6850_5G-08.25.image](https://download.avm.de/fritzbox/fritzbox-6850-5g/other/fritz.os/FRITZ.Box_6850_5G-08.25.image)
+    - deutschland: [FRITZ.Box_6850_5G-08.51.image](https://download.avm.de/fritzbox/fritzbox-6850-5g/deutschland/fritz.os/FRITZ.Box_6850_5G-08.51.image)
+    - other: [FRITZ.Box_6850_5G-08.51.image](https://download.avm.de/fritzbox/fritzbox-6850-5g/other/fritz.os/FRITZ.Box_6850_5G-08.51.image)
   * fritzbox-6850-5g-v2/
-    - deutschland: [FRITZ.Box_6850_5G_v2-08.25.image](https://download.avm.de/fritzbox/fritzbox-6850-5g-v2/deutschland/fritz.os/FRITZ.Box_6850_5G_v2-08.25.image)
-    - other: [FRITZ.Box_6850_5G_v2-08.25.image](https://download.avm.de/fritzbox/fritzbox-6850-5g-v2/other/fritz.os/FRITZ.Box_6850_5G_v2-08.25.image)
+    - deutschland: [FRITZ.Box_6850_5G_v2-08.51.image](https://download.avm.de/fritzbox/fritzbox-6850-5g-v2/deutschland/fritz.os/FRITZ.Box_6850_5G_v2-08.51.image)
+    - other: [FRITZ.Box_6850_5G_v2-08.51.image](https://download.avm.de/fritzbox/fritzbox-6850-5g-v2/other/fritz.os/FRITZ.Box_6850_5G_v2-08.51.image)
   * fritzbox-6850-lte/
-    - deutschland: [FRITZ.Box_6850_LTE-08.25.image](https://download.avm.de/fritzbox/fritzbox-6850-lte/deutschland/fritz.os/FRITZ.Box_6850_LTE-08.25.image)
-    - other: [FRITZ.Box_6850_LTE-08.25.image](https://download.avm.de/fritzbox/fritzbox-6850-lte/other/fritz.os/FRITZ.Box_6850_LTE-08.25.image)
+    - deutschland: [FRITZ.Box_6850_LTE-08.51.image](https://download.avm.de/fritzbox/fritzbox-6850-lte/deutschland/fritz.os/FRITZ.Box_6850_LTE-08.51.image)
+    - other: [FRITZ.Box_6850_LTE-08.51.image](https://download.avm.de/fritzbox/fritzbox-6850-lte/other/fritz.os/FRITZ.Box_6850_LTE-08.51.image)
   * fritzbox-6860-5g/
     - deutschland: [FRITZ.Box_6860_5G-08.51.image](https://download.avm.de/fritzbox/fritzbox-6860-5g/deutschland/fritz.os/FRITZ.Box_6860_5G-08.51.image)
     - other: [FRITZ.Box_6860_5G-08.51.image](https://download.avm.de/fritzbox/fritzbox-6860-5g/other/fritz.os/FRITZ.Box_6860_5G-08.51.image)
