@@ -135,6 +135,8 @@ endif
 ifeq ($(KERNEL_SYMREFS_AVAILABLE),y)
 	@echo "#unpacking symrefs archive" $(SILENT)
 	@$(call UNPACK_TARBALL,$(DL_DIR)/$(KERNEL_SYMREFS_SOURCE),$(KERNEL_SOURCE_DIR))
+	@echo "#muting genksyms spam" $(SILENT)
+	-@$(SED) 's/!sym->is_declared && sym->is_override/flag_debug \&\& &/' -i "$(KERNEL_SOURCE_DIR)/scripts/genksyms/genksyms.c"
 endif
 	@if [ -e "$(KERNEL_SOURCE_DIR)/scripts/lxdialog/Makefile" ]; then \
 		echo "#fixing ncurses detection bug" $(SILENT); \
