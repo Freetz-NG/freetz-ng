@@ -1,0 +1,38 @@
+#!/bin/sh
+
+DAEMON="openssl"
+DAEMON_LONG_NAME="OpenSSL"
+DAEMON_CFGFILE="/tmp/flash/$DAEMON/openssl.cnf"
+. /etc/init.d/modlibrc
+
+
+case $1 in
+	""|load)
+		modreg pkg $DAEMON $DAEMON_LONG_NAME
+		modreg daemon --hide $DAEMON
+		modreg file $DAEMON ${DAEMON}_conf "${DAEMON_CFGFILE##*/}" 0 ${DAEMON}_conf
+
+		echo -n "Setting up $DAEMON_LONG_NAME ... "
+		modlib_defaults "$DAEMON_CFGFILE"
+		echo "done."
+		;;
+	unload)
+		modunreg file $DAEMON
+		modunreg daemon $DAEMON
+		modunreg pkg $DAEMON
+		;;
+	start)
+		;;
+	stop)
+		;;
+	restart)
+		;;
+	status)
+		;;
+	*)
+		echo "Usage: $0 [load|unload|start|stop|restart|status]" 1>&2
+		exit 1
+		;;
+esac
+
+exit 0

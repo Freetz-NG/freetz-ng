@@ -24,8 +24,8 @@ List of packages which do not use the default STARTLEVEL 99.
 
  * SSH
     - 30: authorized-keys
-    - 30: ca-bundle
     - 30: dropbear
+    - 30: openssl
 
  * DNS
     - 40: bind           (multid-wrapper may start it earlier!)

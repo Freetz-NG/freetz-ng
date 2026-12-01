@@ -1,0 +1,8 @@
+languages
+{ de en }
+default
+{ en }
+files
+{
+	etc/default.openssl/openssl_conf.def
+}

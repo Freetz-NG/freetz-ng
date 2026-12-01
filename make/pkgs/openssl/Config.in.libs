@@ -151,14 +151,6 @@ menu "OpenSSL configuration"
 		help
 			Build a version with smaller memory/storage footprint.
 
-	config FREETZ_OPENSSL_CONFIG_DIR
-		string "OpenSSL configuration directory"
-		default "/mod/etc/ssl"
-		help
-			The location of OpenSSL directory, where several files
-			(configuration settings, private key, certificates, etc.)
-			can be found.
-
 endmenu # "OpenSSL configuration"
 
 

@@ -1,0 +1,8 @@
+CAPTION='OpenSSL: openssl.cnf'
+DESCRIPTION="$(lang de:"Beispielkonfiguration" en:"Example configuration"): <a target=_blank href=https://github.com/openssl/openssl/blob/master/apps/openssl.cnf>https://github.com/openssl/openssl/blob/master/apps/openssl.cnf</a>"
+
+CONFIG_FILE='/tmp/flash/openssl/openssl.cnf'
+CONFIG_SAVE='modsave flash'
+CONFIG_TYPE='text'
+
+TEXT_ROWS=25

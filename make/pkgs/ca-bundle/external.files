@@ -1,2 +1,2 @@
-[ "$EXTERNAL_FREETZ_PACKAGE_CA_BUNDLE" == "y" ] && EXTERNAL_FILES+=" /etc/ssl/openssl.cnf /etc/ssl/certs/ca-bundle.crt"
+[ "$EXTERNAL_FREETZ_PACKAGE_CA_BUNDLE" == "y" ] && EXTERNAL_FILES+=" /etc/ssl/certs/ca-bundle.crt"
 

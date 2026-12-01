@@ -42,6 +42,12 @@ if FREETZ_PACKAGE_OPENSSL
 		help
 			Build OpenSSL binary with SSL trace support.
 
+	config FREETZ_PACKAGE_OPENSSL_REMOVE_WEBIF
+		bool "Remove webinterface"
+		default y
+		help
+			This option removes /etc/ssl/openssl.cnf editing support.
+
 	config FREETZ_PACKAGE_OPENSSL_STATIC
 		bool "Link statically"
 		default n
