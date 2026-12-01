@@ -2250,7 +2250,7 @@ if [ "$DO_PACK" -gt 0 ]; then
 			echo1 "fitimg file size: $(byte_to_mb $FITIMAGE_SIZE)"
 		else
 			FITIMAGE_LIMIT="$(( $FREETZ_AVM_HAS_FIT_IMG_SIZE *1024*1024 ))"
-			[ "$FITIMAGE_LIMIT" -eq 0 ] && error 1 "maximum fit size is invalid"
+			[ "$FITIMAGE_LIMIT" -eq 0 ] && FITIMAGE_LIMIT="$(( 999 *1024*1024 ))" && warn "maximum fit size is invalid"
 			let FITIMAGE_DIFF="FITIMAGE_SIZE-FITIMAGE_LIMIT"
 			echo1 "fitimg file size: $(byte_to_mb $FITIMAGE_SIZE), max $(byte_to_mb $FITIMAGE_LIMIT), free $(byte_to_mb $((-FITIMAGE_DIFF))) ($((-FITIMAGE_DIFF)) bytes)"
 			if [ "$FITIMAGE_SIZE" -gt "$FITIMAGE_LIMIT" ]; then
