@@ -515,7 +515,7 @@ Usage: $0 [image] [ -f ] [ -w ] [ -ip <ip> ] [ -map <hex> ] [ -ali <kb> ] [ -mem
 -lfs <0|1|9>      Not single- and fit-boot mode: Set linux_fs_start to 0 or 1 and flash this.
                     Without this parameter, the inactive linux_fs_start will be used.
                     Use '9' for the currently active linux_fs_start.
--afu              Only fit-boot: No avm_fwupdate, run system from ram without flash it. (DEVELOPER)
+-afu              Only fit-boot: No avm_fwupdate, run system from ram without flash it.
 -cmd <ftp|ncftp>  Force the prefered usage of ncftp (buggy) or ftp command for upload. (DEVELOPER)
 -hn               Only single-boot mode: Flash to an 'Alice/HanseNet' version of 7570.
 
@@ -664,7 +664,6 @@ fi
 [ ! -x "$(command -v dos2unix)" ]                && echo "Tool 'dos2unix' missing. Run 'make dos2unix-host' first."          && exit 1
 [ ! -x "$(command -v telnet)" ] && [ $ISALICE ]  && echo "Tool 'telnet' missing. Run 'make busybox-host' first."             && exit 1
 [ ! -x "$(command -v ftp)" ]                     && echo "Tool 'ftp' missing. Run 'make netkit-ftp-host' first."             && exit 1
-[ ! $ISDEVEL ]  && [ $NOAFU ]                    && echo "Don't use -afu! This is a DEVELOPER OPTION. You are NO DEVELOPER." && exit 1
 [ ! $ISDEVEL ]  && [ -n "$CMD" ]                 && echo "Don't use -cmd! This is a DEVELOPER OPTION. You are NO DEVELOPER." && exit 1
 
 prepare_image
