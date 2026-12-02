@@ -94,7 +94,7 @@ update_lfs() {
 	[ ! -e /usr/mww/cgi-bin/system_lfs.cgi ] && return
 	[ "$MOD_UPDATE_LFS" != "yes" ] && return
 	echo -n "Updating lfs cache ... "
-	nohup /usr/mww/cgi-bin/system_lfs.cgi startup 0</dev/null 1>/dev/null 2>&1 &
+	nohup sh /usr/mww/cgi-bin/system_lfs.cgi startup 0</dev/null 1>/dev/null 2>&1 &
 	echo "asynchronous."
 }
 
