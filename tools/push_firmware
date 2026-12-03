@@ -126,6 +126,7 @@ function push_fw() {
 
 	wait_loader
 	read_env
+	[ $ISENV ] && { echo " * Full environment:"; cat "$tmpenv"; echo; }
 	for x in ProductID HWRevision HWSubRevision memsize linux_fs_start; do
 		eval env_$x="\$(read_enval '$x')"
 		eval echo -e "\ \ \ $x:\ \ \ \ \ \\\t   \$env_$x"
@@ -510,11 +511,12 @@ trap cleanup EXIT SIGTERM SIGINT
 usage() {
 cat << EOX
 
-Usage: $0 [image] [ -f ] [ -r ] [ -w ] [ -ip <ip> ] [ -map <hex> ] [ -ali <kb> ] [ -mem <mb> ] [ -lfs <0|1|9> ] [ -cmd <ftp|ncftp> ] [ -hn ]
+Usage: $0 [image] [ -f ] [ -r ] [ -e ] [ -w ] [ -ip <ip> ] [ -map <hex> ] [ -ali <kb> ] [ -mem <mb> ] [ -lfs <0|1|9> ] [ -cmd <ftp|ncftp> ] [ -hn ]
 
 [image]           When no 'image' file is given, images/latest.image will be tried.
 -f                Disable safety prompt, force instant flash.
 -r                Reset vendor branding before flashing (firmware_version=avm, unset provider).
+-e                Print the entire bootloader environment after reading it.
 -m                Connect to the device via FTP and allow manual commands (for development).
 -w                The device is yet halted in the bootloader, don't wait for shutdown.
 -ip <ip>          Bootloader IP address or hostname, default 192.168.178.1
@@ -555,6 +557,9 @@ while [ $# -ge 1 ]; do
 			;;
 		(-r|-reset)
 			ISRESET=true
+			;;
+		(-e|-env)
+			ISENV=true
 			;;
 		(-m|-manual)
 			ISMANUAL=true
