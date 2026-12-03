@@ -19,6 +19,10 @@ csrf_error() {
 	exit 1
 }
 
+csrf_generate() {
+	hexdump -n 32 -v -e '1/1 "%02x"' /dev/urandom
+}
+
 csrf_init() (
 	umask 077
 	mkdir -p /var/run/webcfg
@@ -27,7 +31,7 @@ csrf_init() (
 	local tmp="$_CGI_CSRF_FILE.$$"
 	[ -e "$tmp" ] && exit 1
 	trap 'rm -f "$tmp"' EXIT
-	hexdump -n 32 -v -e '1/1 "%02x"' /dev/urandom > "$tmp"
+	csrf_generate > "$tmp"
 	[ "$(wc -c < "$tmp")" != "64" ] && exit 1
 	ln "$tmp" "$_CGI_CSRF_FILE" 2>/dev/null || [ -s "$_CGI_CSRF_FILE" ]
 	# do not replace if race lost !
@@ -50,6 +54,7 @@ csrf_check__read_post() {
 	[ "$CONTENT_LENGTH" -gt 1048576 ] 2>/dev/null && csrf_error '413 Content Too Large' 'Form data too large.'
 	[ -n "$_CGI_POST_FILE" ] && return
 
+	[ -d /var/run/webcfg ] || mkdir -p -m 700 /var/run/webcfg || csrf_error '503 Service Unavailable' 'Cannot read form data.'
 	_CGI_POST_FILE="/var/run/webcfg/post.$$"
 	[ -e "$_CGI_POST_FILE" ] && csrf_error '503 Service Unavailable' 'Cannot read form data.'
 	export _CGI_POST_FILE
