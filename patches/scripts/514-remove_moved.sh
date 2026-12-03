@@ -3,10 +3,14 @@ echo1 "removing moved files"
 
 rm_files \
   "${FILESYSTEM_MOD_DIR}/usr/bin/moved" \
-  "${FILESYSTEM_MOD_DIR}/lib/libmoved.so*" \
   "${FILESYSTEM_MOD_DIR}/usr/share/moved" \
   "${FILESYSTEM_MOD_DIR}/usr/lua/wizard_boxmove_*_data.lua"
 # libmove_helper and libmovetrace are still needed by ctlmgr
+
+# on older fritzos libmoved is needed if libmove_helper does not exist
+if [ -f "${FILESYSTEM_MOD_DIR}/lib/libmove_helper.so" -o -f "${FILESYSTEM_MOD_DIR}/lib/libmove_helper.so.0" ]; then
+	rm_files "${FILESYSTEM_MOD_DIR}/lib/libmoved.so*"
+fi
 
 for oem in $(supported_brandings) all; do
 	www="${FILESYSTEM_MOD_DIR}/usr/www/${oem}"
