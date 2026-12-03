@@ -33,12 +33,12 @@ Bei neueren Geräten mit `webgui_pass` nutzt `new-login` das AVM-Gerätepasswort
 ##### Standardloginverfahren ändern
 Falls man keinen Zugriff auf das Webif hat kann man es so dauerhaft via Telnet/SSH ändern.
 
-  - Um von new-login nach old-login zu wechseln:
+  - Um von new-login nach old-login zu wechseln:<br>
     `modconf set mod MOD_HTTPD_NEWLOGIN=no`<br>
     `modsave`<br>
     `rc.webcfg restart`<br>
 
-  - Um von old-login nach new-login zu wechseln:
+  - Um von old-login nach new-login zu wechseln:<br>
     `modconf set mod MOD_HTTPD_NEWLOGIN=yes`<br>
     `modsave`<br>
     `rc.webcfg restart`<br>
