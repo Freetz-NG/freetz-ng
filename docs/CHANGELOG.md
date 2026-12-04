@@ -174,7 +174,7 @@ Latest changes
     * harfbuzz 15.2.0
     * libconfuse 3.4
     * libdeflate 1.27
-    * libffi 3.8.2
+    * libffi 3.8.3
     * libgcrypt 1.12.4
     * libgpg-error 1.61
     * libpcap 1.11.1
