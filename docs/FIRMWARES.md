@@ -290,6 +290,7 @@ Currently supported devices and firmwares
     - 258.07.59 rev114650 {ALL} [MOVE21NL2]
     - 258.08.03 rev119185 {ALL} [Smart24 P1 NL1]
     - 258.08.25 rev134451 {ALL} [Smart24 P2 NL1]
+    - 258.08.51 rev138799 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 6850 5G v2 (UNTESTED)__
     - 312.08.25 rev134687 {ALL} [Smart24 P2 NL1]
 
