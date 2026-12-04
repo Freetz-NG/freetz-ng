@@ -46,7 +46,7 @@ $(PKG)_EXCLUDED += $(if $(FREETZ_ADD_AVM_INFO),,usr/lib/cgi-bin/mod/avm_info.cgi
 $(PKG)_EXCLUDED += $(if $(FREETZ_ADD_MOD_INFO),,usr/lib/cgi-bin/mod/do_download_config.cgi usr/lib/cgi-bin/mod/info.cgi)
 $(PKG)_EXCLUDED += $(if $(FREETZ_ADD_FLASH_INFO),,usr/lib/cgi-bin/mod/flash_info.cgi)
 $(PKG)_EXCLUDED += $(if $(FREETZ_ADD_JUIS_CHECK),,usr/mww/cgi-bin/system_juis.cgi usr/mww/cgi-bin/exec.d/juis_check.sh usr/bin/juis)
-$(PKG)_EXCLUDED += $(if $(FREETZ_AVM_HAS_FWLAYOUT_1),usr/mww/cgi-bin/system_lfs.cgi usr/mww/cgi-bin/exec.d/linux_fs_start.sh)
+$(PKG)_EXCLUDED += $(if $(and $(FREETZ_AVM_HAS_FWLAYOUT_1),$(call not-y,$(FREETZ_SYSTEM_TYPE_PUMA5))),usr/mww/cgi-bin/system_lfs.cgi usr/mww/cgi-bin/exec.d/linux_fs_start.sh)
 
 
 $(pkg):

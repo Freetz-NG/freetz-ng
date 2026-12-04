@@ -31,9 +31,15 @@
 ##############################################################################
 
 [ -r /etc/options.cfg ] && . /etc/options.cfg
+[ "$FREETZ_TYPE_CABLE" == "y" ] && [ "$FREETZ_AVM_HAS_FWLAYOUT_1" == "y" ] && LFS_PUMA5=y || LFS_PUMA5=n
 [ "$1" == "startup" ] && VISUALIZE='no' || VISUALIZE='yes'
 
 get_partition_by_name() {
+	if [ "$LFS_PUMA5" == "y" ]; then
+		name=$1${2:+_}$2
+		sed -n -e "s|mtd\([0-9]\{1,2\}\): [0-9a-f]\{8\} [0-9a-f]\{8\} \"${name}\"|\1|p" /proc/mtd
+		return
+	fi
 	if [ "$FREETZ_TYPE_CABLE" != "y" ]; then
 		name=$2${2:+-}$1
 		sed -n -e "s|mtd\([0-9]\{1,2\}\): [0-9a-f]\{8\} [0-9a-f]\{8\} \"${name}\"|\1|p" /proc/mtd
@@ -107,6 +113,7 @@ resmnt() {
 	mkdir $OUTER
 	[ -d /wrapper ] && fst=yaffs2 || fst=squashfs
 	[ "$FREETZ_TYPE_CABLE" != "y" ] && DEV=mtdblock || DEV=mmcblk0p
+	[ "$LFS_PUMA5" == "y" ] && DEV=mtdblock
 	[ ! -b "/dev/$DEV$DEAD" ] && DEV=ubiblock0_ && DEAD="$(grep -l "^avm_filesys_${LFS_DEAD}$" /sys/class/ubi/ubi0/ubi0_*/name 2>/dev/null | sed 's|.*_||;s|/.*||')"
 	mount -t $fst -o ro /dev/$DEV$DEAD $OUTER || mount -o ro /dev/$DEV$DEAD $OUTER
 	MNT=$OUTER
