@@ -664,6 +664,7 @@ Currently supported devices and firmwares
   * __FRITZ!Repeater 600 v2 (DEVELOPER)__
     - 263.07.58 rev111614 {ALL} [MOVE21NL1]
     - 263.08.25 rev130616 {ALL} [Smart24 P2 NL1]
+    - 263.08.51 rev138712 {ALL} [MyFRITZOS P1]
   * __Fritz!Repeater 1200__
     - 172.07.14 rev73941 {ALL} [MESH18 NL4]
     - 172.07.29 rev93267 {ALL} [PSQ19P2NL4]
