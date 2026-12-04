@@ -135,7 +135,7 @@ Latest changes
     * Nmap 4.76/5.51/7.993
     * OpenSSH 9.3p2/10.6p2
     * OpenSSL 0.9.8zh/1.0.2u/1.1.1w/3.0.22/3.5.10
-    * OpenVPN 2.4.12/2.5.11/2.6.23/2.7.9
+    * OpenVPN 2.4.12/2.5.11/2.6.23/2.7.10
     * Patchelf 0.19.3
     * PCP/NAT-PMP client 1.0.0
     * PCSC-lite 1.9.5/2.5.3
