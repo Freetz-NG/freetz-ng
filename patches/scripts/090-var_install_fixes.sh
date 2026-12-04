@@ -21,3 +21,9 @@ echo '"'"'    fi'"'"' >> /var/post_install' "${var_install_file}"
 
 fi
 
+# Puma downloader
+if [ "$FREETZ_TYPE_CABLE" == "y" ] && [ -f "${FIRMWARE_MOD_DIR}/var/cm_dl_cert" ]; then
+	echo2 "removing obsolete docsis certificate downloader (https://c4.avm.de:51443)"
+ 	rm -f "${FIRMWARE_MOD_DIR}/var/cm_dl_cert"
+fi
+
