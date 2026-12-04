@@ -1,4 +1,4 @@
-# XZ 5.8.4 (binary only)
+# XZ 5.8.5 (binary only)
   - Homepage: [https://tukaani.org/xz/](https://tukaani.org/xz/)
   - Changelog: [https://git.tukaani.org/?p=xz.git;a=blob_plain;f=NEWS;hb=HEAD](https://git.tukaani.org/?p=xz.git;a=blob_plain;f=NEWS;hb=HEAD)
   - Repository: [https://git.tukaani.org/?p=xz.git](https://git.tukaani.org/?p=xz.git)
