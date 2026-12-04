@@ -1,4 +1,5 @@
 #!/bin/sh
+. /usr/lib/libmodcgi.sh
 . /usr/lib/libmodredir.sh
 if [ -s /etc/nzbget.conf ]; then
 	ngport="$(sed -n 's/^ControlPort=//p' /etc/nzbget.conf)"
