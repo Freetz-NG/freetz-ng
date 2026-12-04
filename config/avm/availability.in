@@ -483,7 +483,6 @@ config FREETZ_AVM_HAS_FIRMWARE_07_5X_PLUS
 	default y
 	depends on \
 		( (FREETZ_TYPE_LANG_DE||FREETZ_TYPE_LANG_EN) && ( \
-			FREETZ_TYPE_7490 || \
 			FREETZ_TYPE_xxxx \
 		))
 
