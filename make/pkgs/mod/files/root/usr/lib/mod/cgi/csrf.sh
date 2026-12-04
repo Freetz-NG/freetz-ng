@@ -38,8 +38,10 @@ csrf_init() (
 )
 
 csrf_load() {
-	[ -s "$_CGI_CSRF_FILE" ] || csrf_init || csrf_error '503 Service Unavailable' 'Cannot create CSRF token.'
-	_CGI_CSRF_TOKEN="$(cat "$_CGI_CSRF_FILE" 2>/dev/null)"
+	if [ "$WEBIF" != "mww" ] || [ "$MOD_HTTPD_NEWLOGIN" != "yes" ]; then
+		[ -s "$_CGI_CSRF_FILE" ] || csrf_init || csrf_error '503 Service Unavailable' 'Cannot create CSRF token.'
+		_CGI_CSRF_TOKEN="$(cat "$_CGI_CSRF_FILE" 2>/dev/null)"
+	fi
 	case $_CGI_CSRF_TOKEN in
 		''|*[!0123456789abcdef]*) csrf_error '503 Service Unavailable' 'CSRF token data invalid. Restart webcfg.' ;;
 	esac

@@ -22,12 +22,22 @@ lastacc="$(date -r "$sidfile.tmp" +%s 2>/dev/null)"
 [ -n "$lastacc" ] && lastacc=$(( $(date +%s) - lastacc ))
 
 if [ -n "$SID" ] && [ -n "$lastacc" ] && [ "$lastacc" -ge 0 ] && [ "$lastacc" -lt 600 ] && [ "$REMOTE_ADDR" = "$IP" ] && [ "$LOGIN_HASH" = "$myhash" ]; then
+	. /usr/lib/mod/cgi/csrf.sh
+	token="$(csrf_generate)"
+	[ "${#token}" == "64" ] || csrf_error '503 Service Unavailable' 'Cannot create CSRF token.'
+	umask 077
+	session_dir="$sidfile.sid.$$"
+	mkdir "$session_dir" || csrf_error '503 Service Unavailable' 'Cannot create login session.'
+	session_file="$session_dir/session"
+	trap 'rm -f "$session_file"; rmdir "$session_dir"' EXIT
 	{
+		echo "CSRF=$token"
 		echo -n "TICK=" ; date +%s
 		echo -n "DATE=" ; date '+%Y-%m-%dT%H:%M:%S%z'
 		echo "HOST=$REMOTE_ADDR"
 		echo "USER=$HTTP_USER_AGENT"
-	} > "$sidfile.sid"
+	} > "$session_file" || csrf_error '503 Service Unavailable' 'Cannot create login session.'
+	ln "$session_file" "$sidfile.sid" 2>/dev/null || [ -s "$sidfile.sid" ] || csrf_error '503 Service Unavailable' 'Cannot create login session.'
 	rm -f "$sidfile.tmp"
 else
 	SENDSID=""
