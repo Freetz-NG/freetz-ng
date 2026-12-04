@@ -1,0 +1,37 @@
+--- src/ctx.c
++++ src/ctx.c
+@@ -190,7 +190,7 @@
+     }
+ }
+ 
+-#if OPENSSL_VERSION_NUMBER>=0x10000000L && !defined(LIBRESSL_VERSION_NUMBER)
++#if OPENSSL_VERSION_NUMBER>=0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+ NOEXPORT char *ui_prompt_constructor(UI *ui,
+         const char *phrase_desc, const char *object_name) {
+     PW_CB_DATA *cb_data=UI_get0_user_data(ui);
+@@ -205,7 +205,7 @@
+         object_name=cb_data->prompt_info;
+     return UI_construct_prompt(NULL, phrase_desc, object_name);
+ }
+-#endif /* OPENSSL_VERSION_NUMBER>=0x10000000L */
++#endif /* OPENSSL_VERSION_NUMBER>=0x30000000L */
+ 
+ NOEXPORT int ui_caching_reader(UI *ui, UI_STRING *uis) {
+     PW_CB_DATA *cb_data=UI_get0_user_data(ui);
+@@ -266,14 +266,14 @@
+         ssl_error(NULL, "UI_create_method");
+         return 1; /* FAILED */
+     }
+-#if OPENSSL_VERSION_NUMBER>=0x10000000L && !defined(LIBRESSL_VERSION_NUMBER)
++#if OPENSSL_VERSION_NUMBER>=0x30000000L && !defined(LIBRESSL_VERSION_NUMBER)
+     ui_result=UI_method_set_prompt_constructor(ui_stunnel,
+         ui_prompt_constructor);
+     if(ui_result<0) {
+         ssl_error(NULL, "UI_method_set_prompt_constructor");
+         return 1; /* FAILED */
+     }
+-#endif /* OPENSSL_VERSION_NUMBER>=0x10000000L */
++#endif /* OPENSSL_VERSION_NUMBER>=0x30000000L */
+     ui_result=UI_method_set_opener(ui_stunnel, ui_get_opener());
+     if(ui_result<0) {
+         ssl_error(NULL, "UI_method_set_opener");
