@@ -370,6 +370,7 @@ config FREETZ_DL_SOURCE
 	#
 	default "FRITZ.Repeater_600-07.58.image"                                                      if FREETZ_TYPE_0600_V1                           && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Repeater_600-08.25.image"                                                      if FREETZ_TYPE_0600_V1                           && FREETZ_TYPE_FIRMWARE_08_2X
+	default "FRITZ.Repeater_600-08.51.image"                                                      if FREETZ_TYPE_0600_V1                           && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Repeater_600v2-07.58.image"                                                    if FREETZ_TYPE_0600_V2                           && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Repeater_600v2-08.25.image"                                                    if FREETZ_TYPE_0600_V2                           && FREETZ_TYPE_FIRMWARE_08_2X
