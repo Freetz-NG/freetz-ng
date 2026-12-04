@@ -1,4 +1,4 @@
 [ "$EXTERNAL_FREETZ_PACKAGE_XZ" == "y" ] && EXTERNAL_FILES+=" /usr/bin/xz"
 
-[ "$EXTERNAL_FREETZ_LIB_liblzma" == "y" ] && EXTERNAL_FILES+=" ${FREETZ_LIBRARY_DIR}/liblzma.so.5.8.4"
+[ "$EXTERNAL_FREETZ_LIB_liblzma" == "y" ] && EXTERNAL_FILES+=" ${FREETZ_LIBRARY_DIR}/liblzma.so.5.8.5"
 

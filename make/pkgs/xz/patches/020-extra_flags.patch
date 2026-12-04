@@ -1,6 +1,6 @@
 --- src/liblzma/Makefile.in
 +++ src/liblzma/Makefile.in
-@@ -696,7 +696,7 @@
+@@ -703,7 +703,7 @@
  CCASDEPMODE = @CCASDEPMODE@
  CCASFLAGS = @CCASFLAGS@
  CCDEPMODE = @CCDEPMODE@

@@ -75,6 +75,7 @@ Latest changes
     * cmake 4.4.5
     * gawk 5.4.2
     * kconfig 7.3
+    * lzma2 5.8.5
     * openssl 3.5.10
     * patchelf 0.14.5/0.19.3
     * python3 3.15.2
@@ -162,6 +163,7 @@ Latest changes
     * vnStat 1.18/2.14
     * Voicemail-XML parser 1.0
     * Wget 1.21.2/1.25.0
+    * XZ 5.8.5
 
   - Libraries:
     * expat 2.7.5/2.11.0
