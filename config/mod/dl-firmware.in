@@ -656,6 +656,7 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Box_6850_LTE-07.59.image"                                                      if FREETZ_TYPE_6850_4G_V1                        && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Box_6850_LTE-08.03.image"                                                      if FREETZ_TYPE_6850_4G_V1                        && FREETZ_TYPE_FIRMWARE_08_0X
 	default "FRITZ.Box_6850_LTE-08.25.image"                                                      if FREETZ_TYPE_6850_4G_V1                        && FREETZ_TYPE_FIRMWARE_08_2X
+	default "FRITZ.Box_6850_LTE-08.51.image"                                                      if FREETZ_TYPE_6850_4G_V1                        && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Box_6850_4G-08.25.image"                                                       if FREETZ_TYPE_6850_4G_V2                        && FREETZ_TYPE_FIRMWARE_08_2X
 	#
