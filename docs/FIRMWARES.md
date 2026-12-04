@@ -572,6 +572,7 @@ Currently supported devices and firmwares
 
   * __Fritz!Box 7620 (UNTESTED)__
     - 310.08.26 rev134699 {ALL} [Smart24 P2 NL1]
+    - 310.08.51 rev138984 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 7630 (UNTESTED)__
     - 304.08.25 rev134148 {ALL} [Smart24 P2 NL1]
     - 304.08.51 rev137939 {ALL} [MyFRITZOS P1]
