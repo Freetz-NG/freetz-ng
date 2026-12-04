@@ -154,7 +154,7 @@ Latest changes
     * Subversion 1.9.12/1.15.0
     * tcpdump 4.99.7
     * tmux 3.8
-    * Tor 0.4.8.25/0.4.9.17
+    * Tor 0.4.8.25/0.4.9.18
     * Transmission 3.00/4.1.4
     * Unbound 1.26.2
     * UnRAR 6.1.7/7.3.2
