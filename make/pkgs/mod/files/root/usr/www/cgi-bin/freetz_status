@@ -17,7 +17,7 @@ show_log() {
 }
 
 status=$(/mod/etc/init.d/rc.webcfg status)
-[ "$status" = "running" -o "$status" = "inetd" ] || \
+[ "$MOD_HTTPD" != "no" ] && [ "$status" != "running" ] && [ "$status" != "inetd" ] && \
 	log=$(/mod/etc/init.d/rc.webcfg start 2>&1)
 
 redirect "http://$(self_host):$MOD_HTTPD_PORT/" "Freetz-NG" show_log
