@@ -1,0 +1,36 @@
+
+  NGINX: proxy_set_header X-Forwarded-For $remote_addr;
+
+--- networking/httpd.c
++++ networking/httpd.c
+@@ -416,6 +416,7 @@ struct globals {
+ 	IF_FEATURE_HTTPD_CGI(char *host;)
+ 	IF_FEATURE_HTTPD_CGI(char *http_accept;)
+ 	IF_FEATURE_HTTPD_CGI(char *http_accept_language;)
++	IF_FEATURE_HTTPD_CGI(char *forwarded_for;)
+ 
+ 	off_t file_size;        /* -1 - unknown */
+ #if ENABLE_FEATURE_HTTPD_RANGES
+@@ -1543,6 +1544,10 @@ static void send_cgi_and_exit(
+ 		setenv1("HTTP_ACCEPT", G.http_accept);
+ 	if (G.http_accept_language)
+ 		setenv1("HTTP_ACCEPT_LANGUAGE", G.http_accept_language);
++	if (G.forwarded_for && *G.forwarded_for)
++		setenv1("HTTP_X_FORWARDED_FOR", G.forwarded_for);
++	else
++		unsetenv("HTTP_X_FORWARDED_FOR");
+ 	if (post_len)
+ 		putenv(xasprintf("CONTENT_LENGTH=%d", post_len));
+ 	if (cookie)
+@@ -2338,6 +2343,11 @@ static void handle_incoming_and_exit(const len_and_sockaddr *fromAddr)
+ 			} else if (STRNCASECMP(iobuf, "Accept-Language:") == 0) {
+ 				if (!G.http_accept_language)
+ 					G.http_accept_language = xstrdup(skip_whitespace(iobuf + sizeof("Accept-Language:")-1));
++			} else if (STRNCASECMP(iobuf, "X-Forwarded-For:") == 0) {
++				if (!G.forwarded_for)
++					G.forwarded_for = xstrdup(skip_whitespace(iobuf + sizeof("X-Forwarded-For:")-1));
++				else
++					G.forwarded_for[0] = '\0'; /* ambiguous header */
+ 			}
+ #endif
+ #if ENABLE_FEATURE_HTTPD_BASIC_AUTH
