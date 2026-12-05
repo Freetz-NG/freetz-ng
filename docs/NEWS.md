@@ -1,5 +1,11 @@
 # Neuigkeiten
 
+### 2026-12-06
+Es folgte auf die kaputten Uploads von Release-Firmware noch ein kaputter Upload der Sourcen für 7620 von AVM, diese Datei hat auf osp.avm.de 0 Bytes.<br>
+Ob AVM auch beim Downloadserver den Speicher halbiert hat?<br>
+
+  - Siehe [source-files-FRITZ.Box_7620-miami-08.51.tar.gz](https://osp.avm.de/fritzbox/fritzbox-7620/source-files-FRITZ.Box_7620-miami-08.51.tar.gz)<br>
+
 ### 2026-12-05
 Bei AVM scheint nicht nur die Qualitätskontrolle "zu kurz zu kommen", sondern Firmwareupdates selbst auch - diese 3 .image-Dateien sind unvollständig und abgeschnitten.<br>
 `tar tvf` meldet: `tar: Unerwartetes Dateiende im Archiv.` - `tar: Error is not recoverable: exiting now`<br>
