@@ -118,6 +118,7 @@ else
 fi
 
 # default functions for $package.save
+pkg_modcgi() { modcgi "$@"; }
 #apply
 pkg_pre_save() { :; }
 pkg_apply_save() { :; }
@@ -165,7 +166,7 @@ if [ -r "/mod/etc/default.$package/$package.cfg" ]; then
 			vars="${vars:+$vars:}${var#$prefix}"
 		done
 
-		settings=$(modcgi "$vars" "$package")
+		settings=$(pkg_modcgi "$vars" "$package")
 	fi
 fi
 

@@ -1,8 +1,7 @@
 
 # All OpenVPN configurations shall use OPENVPN_<XY> settings, based aon openvpn.cfg regardless their name.
 # So this hack will to force modcgi to package "openvpn" for all "derived" OpenVPN packages.
-
-modcgi() {
-	$(which modcgi) ${1//OPENVPN_/} openvpn
+pkg_modcgi() {
+	modcgi "${1//OPENVPN_/}" openvpn
 }
 
