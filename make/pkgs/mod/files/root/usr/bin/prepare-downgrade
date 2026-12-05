@@ -2,16 +2,20 @@
 # Downgrade mod by supamicha
 # Changes the firmware version to xx.01.01 until next reboot
 # Since FOS 7.20 at least xx.06.90 is required
+# Since FOS 8.00 at least xx.07.00 is required
 #
 echo -n 'Downgrading ... '
 if [ -e /var/tmp/version ]; then
 	echo 'already done.'
 else
 	MAJOR="$(/etc/version -v | sed 's/^[0-9]*\.//;s/\.[0-9]*$//')"
-	[ "$MAJOR" -gt 6 ] 2>/dev/null && FAKEVER="06.90" || FAKEVER="01.01"
+	FAKEVER="01.01"
+	[ "$MAJOR" -gt 6 ] 2>/dev/null && FAKEVER="06.90"
+	[ "$MAJOR" -ge 8 ] 2>/dev/null && FAKEVER="07.00"
 	sed "s/\({CONFIG_VERSION_MAJOR}\)[^\"]*\(.*\)/\1.$FAKEVER\2/" /etc/version > /var/tmp/version
 	chmod +x /var/tmp/version
 	mount -o bind /var/tmp/version /etc/version
 	echo 'done.'
 fi
 echo "Fake firmware version: $(/etc/version -v)"
+
