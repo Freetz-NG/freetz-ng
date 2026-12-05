@@ -7,8 +7,11 @@ Bei AVM scheint nicht nur die Qualitätskontrolle "zu kurz zu kommen", sondern F
 Siehe<br>
 
    - [FRITZ.Powerline_1240_AX.275.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1240-ax/deutschland/fritz.os/FRITZ.Powerline_1240_AX.275.08.51.image) (md5:`b1b2febfde2325d9dd471091b32e0fe9`)
+   - [FRITZ.Powerline_1240_AX.275.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1240-ax/other/fritz.os/FRITZ.Powerline_1240_AX.275.08.51.image) (md5:`b1b2febfde2325d9dd471091b32e0fe9`)
    - [FRITZ.Powerline_1260.249.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1260/deutschland/fritz.os/FRITZ.Powerline_1260.249.08.51.image) (md5:`0a0078fc893fab952aacf1caa08551ab`)
+   - [FRITZ.Powerline_1260.249.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1260/other/fritz.os/FRITZ.Powerline_1260.249.08.51.image) (md5:`0a0078fc893fab952aacf1caa08551ab`)
    - [FRITZ.Powerline_1260E.157.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1260e/deutschland/fritz.os/FRITZ.Powerline_1260E.157.08.51.image) (md5:`4948b9ae847941e7cf6ede73992fdfaf`)
+   - [FRITZ.Powerline_1260E.157.08.51.image](https://download.avm.de/fritzpowerline/fritzpowerline-1260e/other/fritz.os/FRITZ.Powerline_1260E.157.08.51.image) (md5:`f17abe7b040e16d2cecdfa1bdc69b0dc`)
 
 ### 2026-11-29
 Nochmal der Hinweis: Das Standardloginverfahren wurde zum webbasierten `new-login` geändert.<br>
