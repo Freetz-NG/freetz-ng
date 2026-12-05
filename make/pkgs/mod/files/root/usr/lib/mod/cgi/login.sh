@@ -16,15 +16,15 @@ case $token in
 esac
 [ "$MOD_HTTPD_TIMEOUT" -gt 0 ] 2>/dev/null && [ -f "$idfile" ] && lastacc="$(( $(date +%s) - $(date -r "$idfile" +%s 2>/dev/null) ))"
 if [ -z "$SID" ] || [ "${#token}" != "64" ] || [ ! -f "$idfile" ] || { [ "$MOD_HTTPD_TIMEOUT" -gt 0 ] 2>/dev/null && [ $lastacc -gt $(( ${MOD_HTTPD_TIMEOUT#"${MOD_HTTPD_TIMEOUT%%[!0]*}"} * 60 )) ]; }; then
-	isauth="0";
 	[ -n "$SID" ] && [ -e "$idfile" ] && rm "$idfile"
-	SENDSID="$( (date "+%s";echo "$$";cat /etc/.freetz-ng-version /proc/avm/calib/avmzertifikate /proc/sys/urlader/environment 2>/dev/null) | md5sum | sed 's/ *-//')"
-	return 1;
-else
+elif [ -n "$REMOTE_ADDR" ] && [ "$(sed -n 's/^HOST=//p' "$idfile" 2>/dev/null)" = "$REMOTE_ADDR" ]; then
 	touch -c "$idfile"
 	_CGI_CSRF_TOKEN="$token"
 	isauth="1"
+	return 0
 fi
-return 0
+isauth="0"
+SENDSID="$( (date "+%s";echo "$$";cat /etc/.freetz-ng-version /proc/avm/calib/avmzertifikate /proc/sys/urlader/environment 2>/dev/null) | md5sum | sed 's/ *-//')"
+return 1
 }
 
