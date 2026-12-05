@@ -165,7 +165,7 @@ Currently supported devices and firmwares
     - 272.08.25 rev133860 {ALL} [Smart24 P2 NL1]
     - 272.08.51 rev138199 {ALL} [MyFRITZOS P1]
 
-  * __Fritz!Box 5630 (UNTESTED)__
+  * __Fritz!Box 5630__
     - 302.08.50 rev137059 {ALL} [MyFRITZOS P1]
   * __Fritz!Box 5630 XGS (UNTESTED)__
     - 309.08.40 rev135925 {ALL} [MyFRITZOS P1] (Inhaus)

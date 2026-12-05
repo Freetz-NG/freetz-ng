@@ -265,7 +265,7 @@ config FREETZ_AVM_HAS_FIT_FS_SIZE
 	int
 	default 48   if FREETZ_TYPE_1700
 	default 48   if FREETZ_TYPE_2700
-	default 999  if FREETZ_TYPE_5630_NIX
+	default 64   if FREETZ_TYPE_5630_NIX
 	default 999  if FREETZ_TYPE_5630_XGS
 	default 999  if FREETZ_TYPE_5690_XGS
 	default 0
