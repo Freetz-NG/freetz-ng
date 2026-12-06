@@ -170,7 +170,7 @@ Currently supported devices and firmwares
   * __Fritz!Box 5630 XGS (UNTESTED)__
     - 309.08.40 rev135925 {ALL} [MyFRITZOS P1] (Inhaus)
 
-  * __Fritz!Box 5690 (UNTESTED)__
+  * __Fritz!Box 5690__
     - 298.08.04 rev119423 {ALL} [Smart24 P1 FCS]
     - 298.08.25 rev134002 {ALL} [Smart24 P2 NL1]
     - 298.08.51 rev138198 {ALL} [MyFRITZOS P1]
