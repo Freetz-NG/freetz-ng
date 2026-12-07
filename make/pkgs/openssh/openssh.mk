@@ -77,6 +77,7 @@ $($(PKG)_BIN_BINARIES_BUILD_DIR) $($(PKG)_SBIN_BINARIES_BUILD_DIR) $($(PKG)_LIB_
 	$(SUBMAKE) -C $(OPENSSH_DIR) \
 		EXTRA_CFLAGS="$(OPENSSH_EXTRA_CFLAGS)" \
 		EXTRA_LDFLAGS="$(OPENSSH_EXTRA_LDFLAGS)" \
+		-o ssh-sk-helper \
 		all
 
 $(foreach binary,$($(PKG)_BIN_BINARIES_BUILD_DIR),$(eval $(call INSTALL_BINARY_STRIP_RULE,$(binary),/usr/bin)))
