@@ -65,7 +65,7 @@ _emmc_slots() {
 
 		part="$(readlink /dev/disk/by-partlabel/$label 2>/dev/null)"
 		part="${part##*/}"
-		[ -n "$part"] || continue
+		[ -n "$part" ] || continue
 
 		size="$(cat /sys/class/block/$part/size 2>/dev/null)"
 		[ -n "$size" ] || continue
