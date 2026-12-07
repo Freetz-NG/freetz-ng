@@ -1,0 +1,8 @@
+CAPTION='SSH: id_mldsa44_ed25519'
+DESCRIPTION="$(lang de:"Privater ML-DSA-44/Ed25519-Schl&uuml;ssel" en:"Private ML-DSA-44/Ed25519 key")"
+
+CONFIG_FILE='/tmp/flash/authorized_keys_root/id_mldsa44_ed25519'
+CONFIG_SAVE='chmod 600 /tmp/flash/authorized_keys_root/id_mldsa44_ed25519; modsave flash'
+CONFIG_TYPE='text'
+
+TEXT_ROWS=15

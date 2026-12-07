@@ -15,6 +15,7 @@ case $1 in
 			else
 				id_files="       id_rsa id_ed25519 id_ecdsa"
 			fi
+			[ "$FREETZ_PACKAGE_OPENSSH_VERSION_ABANDON" != y ] && id_files="$id_files id_mldsa44_ed25519"
 		fi
 		for ak_file in authorized_keys known_hosts $id_files; do
 			modreg file authorized-keys $ak_file "$ak_file" 0 $ak_file
