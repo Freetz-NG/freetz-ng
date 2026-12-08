@@ -1,5 +1,10 @@
 #!/bin/sh
 
+. /mod/etc/conf/mod.cfg
+. /usr/lib/mod/cgi/validation.sh
+. /usr/lib/mod/cgi/login.sh
+login_set_ip
+
 WRONGPW=0
 
 SID="$(echo "$HTTP_COOKIE" | sed -n "s%.*SID=\([^\; ]*\).*%\1%p")"
@@ -21,7 +26,7 @@ myhash="$(echo -n "$SID$UPWHASH" | md5sum | sed 's/ .*//')"
 lastacc="$(date -r "$sidfile.tmp" +%s 2>/dev/null)"
 [ -n "$lastacc" ] && lastacc=$(( $(date +%s) - lastacc ))
 
-if [ -n "$SID" ] && [ -n "$lastacc" ] && [ "$lastacc" -ge 0 ] && [ "$lastacc" -lt 600 ] && [ "$REMOTE_ADDR" = "$IP" ] && [ "$LOGIN_HASH" = "$myhash" ]; then
+if [ -n "$SID" ] && [ -n "$lastacc" ] && [ "$lastacc" -ge 0 ] && [ "$lastacc" -lt 600 ] && [ "$login_ip" == "$IP" ] && [ "$LOGIN_HASH" == "$myhash" ]; then
 	. /usr/lib/mod/cgi/csrf.sh
 	token="$(csrf_generate)"
 	[ "${#token}" == "64" ] || csrf_error '503 Service Unavailable' 'Cannot create CSRF token.'
@@ -34,7 +39,7 @@ if [ -n "$SID" ] && [ -n "$lastacc" ] && [ "$lastacc" -ge 0 ] && [ "$lastacc" -l
 		echo "CSRF=$token"
 		echo -n "TICK=" ; date +%s
 		echo -n "DATE=" ; date '+%Y-%m-%dT%H:%M:%S%z'
-		echo "HOST=$REMOTE_ADDR"
+		echo "HOST=$login_ip"
 		echo "USER=$HTTP_USER_AGENT"
 	} > "$session_file" || csrf_error '503 Service Unavailable' 'Cannot create login session.'
 	ln "$session_file" "$sidfile.sid" 2>/dev/null || [ -s "$sidfile.sid" ] || csrf_error '503 Service Unavailable' 'Cannot create login session.'

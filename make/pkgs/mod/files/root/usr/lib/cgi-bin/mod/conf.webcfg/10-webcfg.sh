@@ -26,11 +26,12 @@ sec_begin "$(lang de:"Authentifizierung" en:"Authentification")"
 cgi_print_radiogroup_multiline "httpd_newlogin" "$MOD_HTTPD_NEWLOGIN" "$(lang de:"Anmeldeverfahren" en:"Login method"):" "" \
 	"no::$(lang de:"Alter Login: HTTP Basic Auth" en:"Old login: HTTP Basic Auth")" \
 	"yes::$(lang de:"Neuer Login: Webbasiert mit Sessions und Timeout" en:"New login: Web-based with sessions and timeout")"
-if [ "$MOD_HTTPD_NEWLOGIN" == yes ]; then
+if [ "$MOD_HTTPD_NEWLOGIN" == "yes" ]; then
 echo "<p>"
 cgi_print_textline "httpd_timeout" "$MOD_HTTPD_TIMEOUT" 4 "$(lang de:"Abmeldung bei Inaktivit&auml;t:" en:"Logout on inactivity:") " " $(lang de:"Minuten (0 = kein Timeout)" en:"minutes (0 = no timeout)")"
 echo "</p>"
 cgi_print_checkbox_p "httpd_locking" "$MOD_HTTPD_LOCKING" "$(lang de:"Session an Anmelde-IP binden" en:"Lock session to login IP")"
+cgi_print_textline_p "httpd_trusted" "$MOD_HTTPD_TRUSTED" 26/45 "$(lang de:"IP von vertrauensw&uuml;rdigem Proxy" en:"IP of trusted proxy") (X-Forwarded-For):"
 fi
 
 sec_end
