@@ -405,6 +405,7 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Powerline_1260E.157.07.29.image"                                               if FREETZ_TYPE_1260_V1                           && FREETZ_TYPE_FIRMWARE_07_2X
 	default "FRITZ.Powerline_1260E.157.07.58.image"                                               if FREETZ_TYPE_1260_V1                           && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Powerline_1260E.157.08.25.image"                                               if FREETZ_TYPE_1260_V1                           && FREETZ_TYPE_FIRMWARE_08_2X
+	default "FRITZ.Powerline_1260E.157.08.51.image"                                               if FREETZ_TYPE_1260_V1                           && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Powerline_1260.249.07.29-Release.image"                                        if FREETZ_TYPE_1260_V2                           && FREETZ_TYPE_FIRMWARE_07_2X
 	default "FRITZ.Powerline_1260.249.07.58.image"                                                if FREETZ_TYPE_1260_V2                           && FREETZ_TYPE_FIRMWARE_07_5X

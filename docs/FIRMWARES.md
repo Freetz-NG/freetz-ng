@@ -621,6 +621,7 @@ Currently supported devices and firmwares
     - 157.07.29 rev93269 {ALL} [PSQ19P2NL4]
     - 157.07.58 rev113255 {ALL} [MOVE21NL1]
     - 157.08.25 rev133711 {ALL} [Smart24 P2 NL1]
+    - 157.08.51 rev138811 {ALL} [MyFRITZOS P1]
   * __Fritz!Powerline 1260 v2 (UNTESTED)__
     - 249.07.29 rev93271 {ALL} [PSQ19P2NL4]
     - 249.07.58 rev113256 {ALL} [MOVE21NL1]
