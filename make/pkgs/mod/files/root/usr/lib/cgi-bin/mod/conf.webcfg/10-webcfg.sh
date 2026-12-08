@@ -28,6 +28,7 @@ if [ "$MOD_HTTPD_NEWLOGIN" == yes ]; then
 echo "<p>"
 cgi_print_textline "httpd_timeout" "$MOD_HTTPD_TIMEOUT" 4 "$(lang de:"Abmeldung bei Inaktivit&auml;t:" en:"Logout on inactivity:") " " $(lang de:"Minuten (0 = kein Timeout)" en:"minutes (0 = no timeout)")"
 echo "</p>"
+cgi_print_checkbox_p "httpd_locking" "$MOD_HTTPD_LOCKING" "$(lang de:"Session an Anmelde-IP binden" en:"Lock session to login IP")"
 fi
 
 sec_end
