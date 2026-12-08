@@ -128,7 +128,7 @@ Latest changes
     * GnuTLS 3.7.11/3.8.13
     * HAProxy 2.6.35
     * htpdate 2.1.0
-    * ImageMagick 7.1.0-62/7.1.2-36
+    * ImageMagick 7.1.0-62/7.1.2-37
     * iPerf3 3.3/3.22.1
     * lsof 4.99.7
     * LAME 4.0
