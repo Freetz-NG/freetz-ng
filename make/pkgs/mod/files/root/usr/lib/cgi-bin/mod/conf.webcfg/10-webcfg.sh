@@ -23,7 +23,9 @@ fi
 sec_end
 sec_begin "$(lang de:"Authentifizierung" en:"Authentification")"
 
-cgi_print_checkbox "httpd_newlogin" "$MOD_HTTPD_NEWLOGIN" "$(lang de:"Neue Loginversion mit Session-ID" en:"New login with session id")"
+cgi_print_radiogroup_multiline "httpd_newlogin" "$MOD_HTTPD_NEWLOGIN" "$(lang de:"Anmeldeverfahren" en:"Login method"):" "" \
+	"no::$(lang de:"Alter Login: HTTP Basic Auth" en:"Old login: HTTP Basic Auth")" \
+	"yes::$(lang de:"Neuer Login: Webbasiert mit Sessions und Timeout" en:"New login: Web-based with sessions and timeout")"
 if [ "$MOD_HTTPD_NEWLOGIN" == yes ]; then
 echo "<p>"
 cgi_print_textline "httpd_timeout" "$MOD_HTTPD_TIMEOUT" 4 "$(lang de:"Abmeldung bei Inaktivit&auml;t:" en:"Logout on inactivity:") " " $(lang de:"Minuten (0 = kein Timeout)" en:"minutes (0 = no timeout)")"
