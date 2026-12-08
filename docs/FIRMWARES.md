@@ -625,6 +625,7 @@ Currently supported devices and firmwares
     - 249.07.29 rev93271 {ALL} [PSQ19P2NL4]
     - 249.07.58 rev113256 {ALL} [MOVE21NL1]
     - 249.08.25 rev133712 {ALL} [Smart24 P2 NL1]
+    - 249.08.51 rev138812 {ALL} [MyFRITZOS P1]
 
 ### Fritz!Repeater
 
