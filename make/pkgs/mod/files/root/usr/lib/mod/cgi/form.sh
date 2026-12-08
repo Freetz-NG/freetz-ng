@@ -41,6 +41,19 @@ select() suffix=_sel checked=" selected" _check "$@"
 #     text: HTML text for this entry
 cgi_print_radiogroup()
 {
+	_cgi_print_radiogroup "" "$@"
+}
+
+cgi_print_radiogroup_multiline()
+{
+	_cgi_print_radiogroup "multiline" "$@"
+}
+
+_cgi_print_radiogroup()
+{
+	local row_begin= row_end=
+	local multiline=$1
+	shift
 	local name=$1
 	local value=$2
 	local h2=$3
@@ -51,8 +64,14 @@ cgi_print_radiogroup()
 	if [ -n "$h2" ]; then
 		echo "<h2>$h2</h2>"
 	fi
-	echo "<p>"
-	echo "$p"
+	if [ -z "$multiline" ]; then
+		echo "<p>"
+		echo "$p"
+	else
+		row_begin="<p>"
+		row_end="</p>"
+		[ -n "$p" ] && echo "<p>$p</p>"
+	fi
 	nr_chk=0
 	nr=1
 	for i; do
@@ -82,10 +101,10 @@ cgi_print_radiogroup()
 		else
 			chk=
 		fi
-		echo "<input id=\"$id\" type=\"radio\" name=\"$name\" value=\"$val\"$chk><label for=\"$id\">$text</label>"
+		echo "$row_begin<input id=\"$id\" type=\"radio\" name=\"$name\" value=\"$val\"$chk><label for=\"$id\">$text</label>$row_end"
 		nr=$((nr+1))
 	done
-	echo "</p>"
+	[ -z $multiline ] && echo "</p>"
 }
 
 # Print a radiogroup for the starttype of a service
