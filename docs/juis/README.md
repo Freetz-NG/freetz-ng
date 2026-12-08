@@ -123,7 +123,7 @@ Content: [FOS-Release](#fos-release) - [FOS-Labor](#fos-labor) - [FOS-Inhaus](#f
   - HWR 268: [FRITZ.Repeater_1200_AX-08.54-139193-Inhaus.image](http://download.example.com/inhaus/MyFRITZOSP1NL1/1200AX/FRITZ.Repeater_1200_AX-08.54-139193-Inhaus.image)
   - HWR 270: [FRITZ.Repeater_3000_AX-08.54-139209-Inhaus.image](http://download.example.com/inhaus/MyFRITZOSP1NL1/3000AX/FRITZ.Repeater_3000_AX-08.54-139209-Inhaus.image)
   - HWR 271: [FRITZ.Box_7510-08.54-138994-Inhaus.image](http://download.example.com/inhaus/MyFRITZOSP1NL1/7510/FRITZ.Box_7510-08.54-138994-Inhaus.image)
-  - HWR 272: [FRITZ.Box_5590_Fiber-08.54-138604-Inhaus.image](http://download.example.com/inhaus/MyFRITZOSP1NL1/5590Fiber/FRITZ.Box_5590_Fiber-08.54-138604-Inhaus.image)
+  - HWR 272: [FRITZ.Box_5590_Fiber-08.54-139116-Inhaus.image](http://download.example.com/inhaus/MyFRITZOSP1NL1/5590Fiber/FRITZ.Box_5590_Fiber-08.54-139116-Inhaus.image)
   - HWR 275: [FRITZ.Powerline_1240_AX-08.40-138581-Inhaus.image](http://download.example.com/inhaus/MyFRITZOSP1/1240AX/FRITZ.Powerline_1240_AX-08.40-138581-Inhaus.image)
   - HWR 276: [FRITZ.Box_7520_B-08.25-138714-Inhaus.image](http://download.example.com/inhaus/Smart24P2NL1WU25/7520B/FRITZ.Box_7520_B-08.25-138714-Inhaus.image)
 
@@ -145,7 +145,7 @@ Content: [FOS-Release](#fos-release) - [FOS-Labor](#fos-labor) - [FOS-Inhaus](#f
   - MHW 06.12: [06.12.05.45.avm.de.upd](http://download.avm.de/dect/0612/FW_05.45/06.12.05.45.avm.de.upd)
   - MHW 06.13: [06.13.03.58.avm.de.upd](http://download.avm.de/dect/0613/Smart24/06.13.03.58.avm.de.upd)
   - MHW 06.14: [06.14.03.76.avm.de.upd](http://download.avm.de/dect/0614/FW_03.76/06.14.03.76.avm.de.upd)
-  - MHW 06.16: [06.16.05.02.avm.de.upd](http://download.avm.de/dect/0616/FW_05.02/06.16.05.02.avm.de.upd)
+  - MHW 06.16: [06.16.05.04.avm.de.upd](http://download.avm.de/dect/0616/FW_05.04/06.16.05.04.avm.de.upd)
   - MHW 07.01: [07.01.04.25.avm.de.upd](http://download.avm.de/dect/0701/07.01.04.25.avm.de.upd)
   - MHW 07.02: [07.02.04.32.avm.de.upd](http://download.avm.de/dect/0702/FW_04.32/07.02.04.32.avm.de.upd)
   - MHW 07.03: [07.03.04.25.avm.de.upd](http://download.avm.de/dect/0703/move21/07.03.04.25.avm.de.upd)
@@ -160,7 +160,8 @@ Content: [FOS-Release](#fos-release) - [FOS-Labor](#fos-labor) - [FOS-Inhaus](#f
 
 ### Dect-Labor
   - MHW 06.04: [06.04.03.54.avm.de.upd](http://download.avm.de/dect/0604/p15/06.04.03.54.avm.de.upd)
-  - MHW 06.16: [06.16.05.04.avm.de.upd](http://download.avm.de/dect/0616/FW_05.04/06.16.05.04.avm.de.upd)
+  - MHW 06.06: [06.06.05.35.avm.de.upd](http://download.avm.de/dect/0606/FW_05.35/06.06.05.35.avm.de.upd)
+  - MHW 06.07: [06.07.05.35.avm.de.upd](http://download.avm.de/dect/0607/FW_05.35/06.07.05.35.avm.de.upd)
   - MHW 08.01: [08.01.05.11.avm.de.upd](http://download.avm.de/dect/0801/smart24p1/08.01.05.11.avm.de.upd)
   - MHW 08.02: [08.02.05.11.avm.de.upd](http://download.avm.de/dect/0802/smart24p1/08.02.05.11.avm.de.upd)
   - MHW 08.03: [08.03.05.12.avm.de.upd](http://download.avm.de/dect/0803/smart24p1/08.03.05.12.avm.de.upd)
