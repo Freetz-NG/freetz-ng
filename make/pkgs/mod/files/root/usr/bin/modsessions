@@ -1,0 +1,49 @@
+#!/bin/sh
+
+show() {
+	local file line  NOW IPVX SID STATE END EXPIRE LOGIN  CSRF TICK DATE HOST USER
+
+#	MOD_HTTPD_TIMEOUT=10
+	[ -r /mod/etc/conf/mod.cfg ] && . /mod/etc/conf/mod.cfg
+
+	NOW="$(date +%s)"
+	echo "  Login              ||  Expire             || State || SID                              ||  IP address     ||  User agent"
+	echo "---------------------++---------------------++-------++----------------------------------++-----------------++-----------------------"
+	ls -1t /tmp/.webcfg.mod.*.sid 2>/dev/null | while read -r file; do
+
+		CSRF= TICK= DATE= HOST= USER=
+		while IFS= read -r line; do
+			case "$line" in
+#				CSRF=*) CSRF="${line#*=}" ;;
+				TICK=*) TICK="${line#*=}" ;;
+#				DATE=*) DATE="${line#*=}" ;;
+				HOST=*) HOST="${line#*=}" ;;
+				USER=*) USER="${line#*=}" ;;
+			esac
+		done < "$file"
+
+		IPVX="${HOST}"
+		while [ "${#IPVX}" -lt 15 ]; do
+			IPVX="$IPVX "
+		done
+
+		SID="${file}"
+		SID="${SID%.sid}"
+		SID="${SID##*.}"
+		[ "$1" == "logs" ] && SID="${SID:0:8}........................"
+
+		END="$(( $(stat -c %Y "$file") + MOD_HTTPD_TIMEOUT * 60 ))"
+		[ "$NOW" -lt "$END" ] && STATE="valid" || STATE="stale"
+
+		EXPIRE="$(date -d "@$END" +'$(lang de:"%d.%m.%Y" en:"%m/%d/%Y") %H:%M:%S')"
+		LOGIN="$(date -d "@$TICK" +'$(lang de:"%d.%m.%Y" en:"%m/%d/%Y") %H:%M:%S')"
+
+#		EXPIRE="$(date -d "@$END" +'%d.%m.%Y %H:%M:%S')"
+#		LOGIN="$(date -d "@$TICK" +'%d.%m.%Y %H:%M:%S')"
+
+		echo " $LOGIN || $EXPIRE || $STATE || $SID || $IPVX || $USER"
+	done
+
+}
+show "$@"
+

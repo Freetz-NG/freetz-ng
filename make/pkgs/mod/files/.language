@@ -8,6 +8,7 @@ files
 	etc/init.d/rc.mod
 	etc/uimods.conf
 	usr/bin/modreg
+	usr/bin/modsessions
 	usr/lib/cgi-bin/conf*/*.sh
 	usr/lib/cgi-bin/mod.cgi
 	usr/lib/cgi-bin/mod/*.cgi
