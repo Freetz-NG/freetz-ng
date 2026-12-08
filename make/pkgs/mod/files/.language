@@ -20,6 +20,7 @@ files
 	usr/lib/mww/*.sh
 	usr/lib/mww/cgi/*.sh
 	usr/lib/mww/page.d/*/*.sh
+	usr/lib/mww/rudi/*.cgi
 	usr/mww/cgi-bin/*.cgi
 	usr/mww/cgi-bin/*.sh
 	usr/mww/cgi-bin/backup/*.cgi

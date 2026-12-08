@@ -1,4 +1,4 @@
-#!/usr/bin/haserl -u 10000 -U /var/tmp
+#!/usr/bin/haserl
 <%in /usr/lib/mww/rudi_auth.cgi %><%#
 
 %><% if [ "$FORM_dl" = "true" ]; then
