@@ -10,6 +10,13 @@ config FREETZ_PACKAGE_STUNNEL
 
 if FREETZ_PACKAGE_STUNNEL
 
+	config FREETZ_PACKAGE_STUNNEL_XFFOR
+		bool "always send X-Forwarded-For header"
+		default y
+		help
+			Building stunnel with X-Forwarded-For support enables
+			reliable ip locking for new-login sessions.
+
 	config FREETZ_PACKAGE_STUNNEL_BOXCERT
 		bool "build with support for FRITZ!OS certificate"
 		depends on FREETZ_BOX_CERTIFICATE_SUPPORT_AVAILABLE

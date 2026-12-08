@@ -1,0 +1,141 @@
+--- src/client.c
++++ src/client.c
+@@ -1029,8 +1029,78 @@ NOEXPORT void print_cipher(CLI *c) { /* print negotiated cipher */
+ #endif
+ }
+ 
++/* Set X-Forwarded-For once per connection for the Freetz WebIF. */
++#define XFF_RESERVE 160
++
++/* Return 0 while a possible HTTP request header is incomplete. */
++NOEXPORT int xff_inject(CLI *c) {
++    static const char *const methods[]={
++        "GET ", "POST ", "HEAD ", "PUT ", "DELETE ", "OPTIONS ",
++        "PATCH ", "TRACE ", "CONNECT ", NULL};
++    static const char xff[]="X-Forwarded-For:";
++    char method[sizeof "OPTIONS "-1], host[128], hdr[XFF_RESERVE], *pct;
++    char *buf=c->ssl_buff, *end=buf+c->ssl_ptr;
++    char *first, *headers_end, *line, *next, *out;
++    size_t i, method_len=0, hlen, tail;
++
++    /* BusyBox httpd ignores CR when reading request lines and headers. */
++    for(i=0; i<c->ssl_ptr && method_len<sizeof method; ++i) {
++        if(buf[i]=='\r')
++            continue;
++        method[method_len++]=buf[i];
++        if(buf[i]==' ')
++            break;
++    }
++    for(i=0; methods[i]; ++i)
++        if(!strncasecmp(method, methods[i], method_len))
++            break;
++    if(!methods[i])
++        return 1; /* pass other protocols through */
++
++    first=memchr(buf, '\n', c->ssl_ptr);
++    if(!first)
++        return 0;
++    ++first;
++    for(headers_end=first; ; headers_end=next+1) {
++        next=memchr(headers_end, '\n', (size_t)(end-headers_end));
++        if(!next)
++            return 0;
++        for(line=headers_end; line<next && *line=='\r'; ++line)
++            ;
++        if(line==next)
++            break;
++    }
++
++    if(getnameinfo(&c->peer_addr.sa, c->peer_addr_len,
++            host, (socklen_t)sizeof host, NULL, 0, NI_NUMERICHOST))
++        throw_exception(c, 1);
++    pct=strchr(host, '%'); /* strip IPv6 scope id */
++    if(pct)
++        *pct='\0';
++    if(!strncasecmp(host, "::ffff:", 7) && strchr(host+7, '.')) /* IPv4-mapped */
++        (void)memmove(host, host+7, strlen(host+7)+1);
++    hlen=(size_t)snprintf(hdr, sizeof hdr, "%s %s\r\n", xff, host);
++
++    /* Remove client XFF fields and add ours last for BusyBox CGI. */
++    out=first;
++    for(line=first; line<headers_end; line=next) {
++        next=(char *)memchr(line, '\n', (size_t)(headers_end-line))+1;
++        if((size_t)(next-line)>=sizeof xff &&
++                !strncasecmp(line, xff, sizeof xff-1))
++            continue;
++        (void)memmove(out, line, (size_t)(next-line));
++        out+=next-line;
++    }
++    tail=(size_t)(end-headers_end);
++    (void)memmove(out+hlen, headers_end, tail);
++    (void)memcpy(out, hdr, hlen);
++    c->ssl_ptr=(size_t)(out-buf)+hlen+tail;
++    return 1;
++}
++
+ /****************************** transfer TCP data */
+ NOEXPORT void transfer_tcp(CLI *c) {
++    int xff_pending=!c->opt->option.client;
+     int timeout; /* s_poll_wait timeout in seconds */
+     int pending; /* either processed on unprocessed TLS data */
+ #if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
+@@ -1074,7 +1144,8 @@ NOEXPORT void transfer_tcp(CLI *c) {
+         if(sock_open_rd && c->sock_ptr<(size_t)BUFFSIZE)
+             s_poll_add(c->fds, c->sock_rfd->fd, 1, 0);
+         if(sock_open_wr) /* always watch HUP/ERR on a socket open for write */
+-            s_poll_add(c->fds, c->sock_wfd->fd, 0, c->ssl_ptr>0U);
++            s_poll_add(c->fds, c->sock_wfd->fd, 0,
++                !xff_pending && c->ssl_ptr>0U);
+         /* poll TLS file descriptors unless TLS shutdown was completed */
+         if(SSL_get_shutdown(c->ssl)!=
+                 (SSL_SENT_SHUTDOWN|SSL_RECEIVED_SHUTDOWN)) {
+@@ -1201,7 +1272,7 @@ NOEXPORT void transfer_tcp(CLI *c) {
+         }
+ 
+         /****************************** write to socket */
+-        if(sock_open_wr && sock_can_wr) {
++        if(sock_open_wr && sock_can_wr && !xff_pending) {
+             ssize_t num=writesocket(c->sock_wfd->fd, c->ssl_buff, c->ssl_ptr);
+             switch(num) {
+             case -1: /* error */
+@@ -1313,18 +1384,27 @@ NOEXPORT void transfer_tcp(CLI *c) {
+                 /* it may be possible to read some pending data after
+                  * writesocket() above made some room in c->ssl_buff */
+                 (read_wants_write && ssl_can_wr)) {
+-            size_t available=(size_t)BUFFSIZE-c->ssl_ptr;
++            size_t limit=xff_pending ?
++                (size_t)BUFFSIZE-XFF_RESERVE : (size_t)BUFFSIZE;
++            size_t available=limit-c->ssl_ptr;
+             int read_len=(int)available;
+             int num=SSL_read(c->ssl, c->ssl_buff+c->ssl_ptr, read_len);
+ 
+             read_wants_read=0;
+             read_wants_write=0;
+             switch(err=SSL_get_error(c->ssl, num)) {
+             case SSL_ERROR_NONE:
+                 if(num==0) { /* nothing was read: ignore */
+                     s_log(LOG_DEBUG, "SSL_read returned 0");
+                 } else {
+                     c->ssl_ptr+=(size_t)num;
++                    if(xff_pending) {
++                        xff_pending=!xff_inject(c);
++                        if(xff_pending && c->ssl_ptr==limit) {
++                            s_log(LOG_INFO, "HTTP request headers too large");
++                            throw_exception(c, 1);
++                        }
++                    }
+                     watchdog=0; /* data transferred -> reset the watchdog */
+                 }
+                 break;
+@@ -1446,6 +1526,11 @@ NOEXPORT void transfer_tcp(CLI *c) {
+         }
+ 
+         /****************************** check write shutdown conditions */
++        if(xff_pending && (SSL_get_shutdown(c->ssl)&SSL_RECEIVED_SHUTDOWN)) {
++            if(memchr(c->ssl_buff, '\n', c->ssl_ptr))
++                c->ssl_ptr=0; /* discard an incomplete HTTP header */
++            xff_pending=0;
++        }
+         if(sock_open_wr && SSL_get_shutdown(c->ssl)&SSL_RECEIVED_SHUTDOWN &&
+                 !c->ssl_ptr) {
+             sock_open_wr=0; /* no further write allowed */
