@@ -1,6 +1,6 @@
 --- configure
 +++ configure
-@@ -18909,7 +18909,7 @@
+@@ -18906,7 +18906,7 @@
        GNU_C)
  
                          if test "$compiler_num" -ge "295"; then

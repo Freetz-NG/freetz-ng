@@ -1,6 +1,6 @@
 --- configure
 +++ configure
-@@ -4422,13 +4422,16 @@
+@@ -4419,13 +4419,16 @@
    for xc_word in $CFLAGS; do
      case "$xc_word" in
        -D*)
@@ -20,7 +20,7 @@
          ;;
        -rpath*)
          xc_bad_var_cflags=yes
-@@ -49595,13 +49598,16 @@
+@@ -49587,13 +49590,16 @@
    for xc_word in $CFLAGS; do
      case "$xc_word" in
        -D*)
