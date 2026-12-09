@@ -1,6 +1,6 @@
 --- autosetup/sqlite-config.tcl
 +++ autosetup/sqlite-config.tcl
-@@ -679,16 +679,8 @@
+@@ -680,16 +680,8 @@
      string.h strings.h \
      inttypes.h
  
