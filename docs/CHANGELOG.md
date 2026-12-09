@@ -78,7 +78,7 @@ Latest changes
     * lzma2 5.8.5
     * openssl 3.5.10
     * patchelf 0.14.5/0.19.3
-    * python3 3.15.2
+    * python3 3.15.3
     * U-Boot 2026.10
 
   - AVM sources:
