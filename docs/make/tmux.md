@@ -1,4 +1,4 @@
-# tmux 3.8 (binary only)
+# tmux 3.8a (binary only)
   - Homepage: [https://tmux.github.io](https://tmux.github.io)
   - Manpage: [https://man.openbsd.org/OpenBSD-current/man1/tmux.1](https://man.openbsd.org/OpenBSD-current/man1/tmux.1)
   - Changelog: [https://github.com/tmux/tmux/releases](https://github.com/tmux/tmux/releases)
