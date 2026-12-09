@@ -1,6 +1,6 @@
-$(call PKG_INIT_BIN, 2026.94)
+$(call PKG_INIT_BIN, 2026.95)
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.bz2
-$(PKG)_HASH:=e098034a843699200c8c977a991fff73159735bf795d5f72ef672c41a6b1ae81
+$(PKG)_HASH:=931b8ed5e8f5493951af656bf0e52164e7cc49a073f8942fabb580472680ad36
 $(PKG)_SITE:=https://matt.ucc.asn.au/dropbear/releases,https://dropbear.nl/mirror/releases
 #$(PKG)_SITE:=hg@https://secure.ucc.asn.au/hg/dropbear
 ### WEBSITE:=https://matt.ucc.asn.au/dropbear/dropbear.html

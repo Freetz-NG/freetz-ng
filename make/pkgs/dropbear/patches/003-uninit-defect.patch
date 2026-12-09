@@ -15,7 +15,7 @@ From: Erik Hovland <erik@hovland.org>
 
 --- src/signkey.c
 +++ src/signkey.c
-@@ -567,7 +567,8 @@
+@@ -570,7 +570,8 @@
  
  	sha256_init(&hs);
  	sha256_process(&hs, keyblob, keybloblen);

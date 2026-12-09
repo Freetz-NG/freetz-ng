@@ -13,7 +13,7 @@
  	int forkbg;
 --- src/svr-chansession.c
 +++ src/svr-chansession.c
-@@ -698,7 +698,7 @@
+@@ -700,7 +700,7 @@
  			if ((cmdlen == 4) && strncmp(chansess->cmd, "sftp", 4) == 0) {
  				char *expand_path = expand_homedir_path(SFTPSERVER_PATH);
  				m_free(chansess->cmd);
@@ -35,7 +35,7 @@
  					"-F		Don't fork into background\n"
  					"-e		Pass on server process environment to child process\n"
  #ifdef DISABLE_SYSLOG
-@@ -139,6 +143,9 @@
+@@ -135,6 +139,9 @@
  #if DROPBEAR_ED25519
  					ED25519_PRIV_FILENAME,
  #endif
@@ -45,8 +45,8 @@
  					MAX_AUTH_TRIES,
  					DROPBEAR_MAX_PORTS, DROPBEAR_DEFPORT, DROPBEAR_PIDFILE,
  					DEFAULT_RECV_WINDOW, DEFAULT_KEEPALIVE, DEFAULT_IDLE_TIMEOUT,
-@@ -165,6 +172,9 @@
- 
+@@ -157,6 +164,9 @@
+ 	char c;
  
  	/* see printhelp() for options */
 +#ifdef DROPBEAR_SFTPSERVER
@@ -55,7 +55,7 @@
  	svr_opts.bannerfile = NULL;
  	svr_opts.banner = NULL;
  	svr_opts.forced_command = NULL;
-@@ -247,6 +257,11 @@
+@@ -237,6 +247,11 @@
  				case 'R':
  					svr_opts.delay_hostkey = 1;
  					break;
@@ -67,7 +67,7 @@
  				case 'F':
  					svr_opts.forkbg = 0;
  					break;
-@@ -427,6 +442,12 @@
+@@ -412,6 +427,12 @@
  		svr_opts.portcount = 1;
  	}
  

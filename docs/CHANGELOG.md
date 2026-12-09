@@ -119,6 +119,7 @@ Latest changes
     * CA-bundle 2026-11-05
     * Callmonitor: optional answering machine events and mail actions
     * Curl 8.12.1/8.23.0
+    * Dropbear 2026.95
     * kmod 34.3
     * Empty 0.6.23d
     * endlessh 1.1

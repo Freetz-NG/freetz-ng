@@ -1,6 +1,6 @@
 --- Makefile.in
 +++ Makefile.in
-@@ -120,10 +120,10 @@
+@@ -111,10 +111,10 @@
  RANLIB=@RANLIB@
  STRIP=@STRIP@
  INSTALL=@INSTALL@

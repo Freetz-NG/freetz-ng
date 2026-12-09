@@ -9,7 +9,7 @@
  #endif
 --- src/runopts.h
 +++ src/runopts.h
-@@ -145,6 +145,7 @@
+@@ -138,6 +138,7 @@
  
  	int pass_on_env;
  
@@ -19,7 +19,7 @@
  extern svr_runopts svr_opts;
 --- src/svr-chansession.c
 +++ src/svr-chansession.c
-@@ -1007,11 +1007,7 @@
+@@ -1009,11 +1009,7 @@
  	addnewvar("LOGNAME", ses.authstate.pw_name);
  	addnewvar("HOME", ses.authstate.pw_dir);
  	addnewvar("SHELL", get_user_shell());
@@ -43,7 +43,7 @@
  #ifdef SO_BINDTODEVICE
  					"-l <interface>\n"
  					"		interface to bind on\n"
-@@ -148,6 +150,7 @@
+@@ -144,6 +146,7 @@
  #endif
  					MAX_AUTH_TRIES,
  					DROPBEAR_MAX_PORTS, DROPBEAR_DEFPORT, DROPBEAR_PIDFILE,
@@ -51,7 +51,7 @@
  					DEFAULT_RECV_WINDOW, DEFAULT_KEEPALIVE, DEFAULT_IDLE_TIMEOUT,
  					DEFAULT_MAX_DURATION);
  }
-@@ -196,6 +199,7 @@
+@@ -188,6 +191,7 @@
  	svr_opts.delay_hostkey = 0;
  	svr_opts.pidfile = expand_homedir_path(DROPBEAR_PIDFILE);
  	svr_opts.authorized_keys_dir = "~/.ssh";
@@ -59,7 +59,7 @@
  #if DROPBEAR_SVR_LOCALANYFWD
  	svr_opts.nolocaltcp = 0;
  #endif
-@@ -314,6 +318,9 @@
+@@ -304,6 +308,9 @@
  				case 'P':
  					next = &svr_opts.pidfile;
  					break;
@@ -69,7 +69,7 @@
  #ifdef SO_BINDTODEVICE
  				case 'l':
  					next = &svr_opts.interface;
-@@ -448,6 +455,10 @@
+@@ -433,6 +440,10 @@
  	}
  #endif
  
