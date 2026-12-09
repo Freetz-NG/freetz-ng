@@ -1505,11 +1505,6 @@ endchoice # prompt "Annex" #
 ### Device aliases
 ###
 
-config FREETZ_TYPE_1260
-	bool
-	depends on FREETZ_TYPE_1260_V1 || FREETZ_TYPE_1260_V2
-	default y
-
 config FREETZ_TYPE_3270
 	bool
 	depends on FREETZ_TYPE_3270_V2 || FREETZ_TYPE_3270_V3
