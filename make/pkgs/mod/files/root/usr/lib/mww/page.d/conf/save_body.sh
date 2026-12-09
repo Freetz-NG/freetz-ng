@@ -177,10 +177,15 @@ if [ -r "/mod/etc/default.$package/$package.cfg" ]; then
 	echo
 	if ! $default; then
 		echo -n 'Saving settings ... '
+		if [ "$package" == "mod" ]; then
+			timeout_setting="$(echo "$settings" | sed -n '/^MOD_HTTPD_TIMEOUT=/p')"
+			[ -n "$timeout_setting" ] && [ "$timeout_setting" != "MOD_HTTPD_TIMEOUT='$MOD_HTTPD_TIMEOUT'" ] && mod-sessions clean # dont extend expired sessions
+		fi
 		echo "$settings" | modconf set "$package" -
 		echo 'done.'
 		echo -n "Saving $package.cfg ... "
 		modconf save "$package"
+		[ "$package" == "mod" ] && [ "$MOD_HTTPD_TIMEOUT" != "$(modconf value MOD_HTTPD_TIMEOUT mod)" ] && mod-sessions clean # apply shorter timeout to sessions
 		echo 'done.'
 	else
 		echo -n 'Restoring defaults ... '
