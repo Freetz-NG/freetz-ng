@@ -156,7 +156,7 @@ Latest changes
     * SQLite 3.40.1/3.55.0
     * Subversion 1.9.12/1.15.0
     * tcpdump 4.99.7
-    * tmux 3.8
+    * tmux 3.8a
     * Tor 0.4.8.25/0.4.9.18
     * Transmission 3.00/4.1.5
     * uMurmur 0.2.20/0.5.2
