@@ -44,14 +44,7 @@ if [ -n "$SID" ] && [ -n "$lastacc" ] && [ "$lastacc" -ge 0 ] && [ "$lastacc" -l
 	} > "$session_file" || csrf_error '503 Service Unavailable' 'Cannot create login session.'
 	ln "$session_file" "$sidfile.sid" 2>/dev/null || [ -s "$sidfile.sid" ] || csrf_error '503 Service Unavailable' 'Cannot create login session.'
 	rm -f "$sidfile.tmp"
-	# cleanup expired sessions
-	if [ "$MOD_HTTPD_TIMEOUT" -gt 0 ] 2>/dev/null; then
-		cutoff="$(( $(date +%s) - ${MOD_HTTPD_TIMEOUT#"${MOD_HTTPD_TIMEOUT%%[!0]*}"} * 60 ))"
-		for file in "${sidfile%.*}."*.sid; do
-			mtime="$(date -r "$file" +%s 2>/dev/null)"
-			[ "$mtime" -lt "$cutoff" ] 2>/dev/null && rm -f "$file"
-		done
-	fi
+	_CGI_CSRF_SCOPE="${_CGI_CSRF_SCOPE:-default}" mod-sessions clean
 else
 	SENDSID=""
 	QUERY_STRING=""

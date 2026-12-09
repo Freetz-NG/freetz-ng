@@ -1,10 +1,21 @@
 #!/bin/sh
 
-show() {
-	local file line  NOW IPVX SID STATE END EXPIRE LOGIN  CSRF TICK DATE HOST USER
+[ -r /mod/etc/conf/mod.cfg ] && . /mod/etc/conf/mod.cfg
 
-#	MOD_HTTPD_TIMEOUT=10
-	[ -r /mod/etc/conf/mod.cfg ] && . /mod/etc/conf/mod.cfg
+clean() {
+	[ "$MOD_HTTPD_TIMEOUT" -gt 0 ] 2>/dev/null || return 0
+	local cutoff file mtime
+	cutoff="$(( $(date +%s) - ${MOD_HTTPD_TIMEOUT#"${MOD_HTTPD_TIMEOUT%%[!0]*}"} * 60 ))"
+	for file in /tmp/.webcfg."${_CGI_CSRF_SCOPE:-mod}".*.sid; do
+		mtime="$(date -r "$file" +%s 2>/dev/null)"
+		[ "$mtime" -lt "$cutoff" ] 2>/dev/null || continue
+		rm -f "$file"
+	done
+}
+
+show() {
+	local redacted="$1"
+	local file line  NOW IPVX SID STATE END EXPIRE LOGIN  CSRF TICK DATE HOST USER
 
 	NOW="$(date +%s)"
 	echo "  Login              ||  Expire             || State || SID                              ||  IP address     ||  User agent"
@@ -30,7 +41,7 @@ show() {
 		SID="${file}"
 		SID="${SID%.sid}"
 		SID="${SID##*.}"
-		[ "$1" == "logs" ] && SID="${SID:0:8}........................"
+		[ -n "$redacted" ] && SID="${SID:0:8}........................"
 
 		END="$(( $(stat -c %Y "$file") + MOD_HTTPD_TIMEOUT * 60 ))"
 		[ "$NOW" -lt "$END" ] && STATE="valid" || STATE="stale"
@@ -45,5 +56,17 @@ show() {
 	done
 
 }
-show "$@"
 
+usage() {
+	echo "Usage: ${0##*/} <c|clean|s|show|r|redacted>" >&2
+	exit 1
+}
+
+case "$1" in
+	c|clean)	clean ;;
+	s|show)		show ;;
+	r|redacted)	show redacted ;;
+	*)		usage ;;
+esac
+
+exit 0

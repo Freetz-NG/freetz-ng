@@ -99,7 +99,7 @@ case "$3" in
 		do_log /var/log/mod_mount.log
 		do_log /var/log/mod_net.log
 
-		mod-sessions logs > /tmp/.logs.mod-sessions
+		mod-sessions redacted > /tmp/.logs.mod-sessions
 		do_log /tmp/.logs.mod-sessions "MOD-Sessions"
 		rm -f /tmp/.logs.mod-sessions
 
