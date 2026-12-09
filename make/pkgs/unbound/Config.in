@@ -1,5 +1,5 @@
 menuconfig FREETZ_PACKAGE_UNBOUND
-	bool "Unbound 1.26.2"
+	bool "Unbound 1.26.3"
 	depends on FREETZ_KERNEL_VERSION_2_6_39_MIN
 	select FREETZ_LIB_libssl
 	select FREETZ_LIB_libcrypto
