@@ -1597,6 +1597,14 @@ if [ "$DO_MOD" -gt 0 ]; then
 						echo2 "${tagging_file}"
 						if [ -n "$tagging_tag" ]; then
 							[ -s "$tagging_tag" ] || continue
+							if [ "$4" == "fritz" ]; then
+								local tagging_viewbox="$(sed -n '1s/.* \(viewBox="[0-9. -]\+"\).*/\1/p' "$tagging_tag")"
+								if [ -n "$tagging_viewbox" ]; then
+									sed "0,/<svg[^>]*>/{s/\(<svg[^>]*[ \t]\)viewBox=\"[^\"]*\"/\1$tagging_viewbox/;}" -i "$tagging_file"
+									local tagging_css="${tagging_file%/assets/logos/*}/css/rd/illustrations.css"
+									[ -f "$tagging_css" ] && sed 's/\(\.illu--cable-web-activation>\.browser-window--intern-tab \.page__header>img{[^}]*margin-top:\)\.5rem/\1.3125rem/' -i "$tagging_css"
+								fi
+							fi
 							sed '0,/<svg[^>]*>/{s//&<svg>/;}' -i "$tagging_file"
 							echo "<svg>$(tail -n+2 "$tagging_tag")</svg>" >> $tagging_file
 							continue
