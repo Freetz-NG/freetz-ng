@@ -989,12 +989,12 @@ choice
 			For more details see <http://www.avm.de/Labor/>.
 
 	config FREETZ_TYPE_FIRMWARE_08_5X
-		bool "FRITZ!OS 08.50+ - EXPERIMENTAL"
+		bool "FRITZ!OS 08.50+"
 		select FREETZ_AVM_VERSION_08_5X
 		depends on FREETZ_AVM_HAS_FIRMWARE_08_5X
 
 	config FREETZ_TYPE_FIRMWARE_08_5X_PLUS
-		bool "FRITZ!OS 08.50+ Plus - EXPERIMENTAL"
+		bool "FRITZ!OS 08.50+ Plus"
 		select FREETZ_AVM_VERSION_08_5X
 		depends on FREETZ_AVM_HAS_FIRMWARE_08_5X_PLUS && FREETZ_SHOW_EXPERT
 		help
