@@ -26,7 +26,7 @@ cat << EOF
 <strong style="font-size: 2em; line-height: 1.2; margin-bottom: 12px;">Freetz-NG</strong>
 <span style="font-size: 1.15em; margin-bottom: 16px;">$(lang de:"Anmeldung erforderlich" en:"Login required")</span>
 <label for="inp_pw" style="margin-bottom: 4px;">$(lang de:"Passwort" en:"Password"):</label>
-<input type="password" id="inp_pw" maxlength="45" style="text-align: center;">
+<input type="password" id="inp_pw" style="text-align: center;">
 <input type="submit" name="go" id="id_go" value="$(lang de:"Anmelden" en:"Login")" style="margin-top: 22px; min-height: 88px; font-weight: bold;">
 EOF
 subpage="$(echo "${REQUEST_URI}" | sed -n 's/.*\?subpage=//p' | sed 's/^\/*//;s/&.*//;s/[^-_a-zA-Z0-9\.\/]//g;s/\.\.//g')"
