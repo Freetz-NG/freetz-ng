@@ -12,7 +12,7 @@ Paket stellt einen kleinen HTTP Proxy mit Filterfunktionen bereit.
 ### Proxy auto-config (pac)
 
 The complete URL for the default settings is:
-[http://fritz.box:88/cgi-bin/proxy.cgi](http://fritz.box:88/cgi-bin/proxy.cgi)
+[http://fritz.box:92/cgi-bin/proxy.cgi](http://fritz.box:92/cgi-bin/proxy.cgi)
 
 See also
 [wikipedia](http://en.wikipedia.org/wiki/Proxy_auto-config).
