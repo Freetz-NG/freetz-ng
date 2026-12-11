@@ -42,10 +42,10 @@ if FREETZ_PACKAGE_PYTHON3
 		depends on FREETZ_PACKAGE_PYTHON3_PYC
 		default y
 		help
-			Causes all *.pyc files usually residing in /usr/lib/python3.14
-			to be compressed into one large file, /usr/lib/python314.zip.
+			Causes all *.pyc files usually residing in /usr/lib/python3.15
+			to be compressed into one large file, /usr/lib/python315.zip.
 			Thereafter, only *.so files and some small text data are left in
-			/usr/lib/python3.14, while Python will (efficiently) read all
+			/usr/lib/python3.15, while Python will (efficiently) read all
 			*.pyc files from the zip archive.
 			Leaving this option enabled saves you about 50% of space at
 			virtually no cost.

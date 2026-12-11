@@ -60,7 +60,7 @@ $(PKG)_CONFIGURE_ENV += ac_cv_have_long_long_format=yes
 $(PKG)_CONFIGURE_ENV += ac_cv_buggy_getaddrinfo=no
 $(PKG)_CONFIGURE_ENV += ac_cv_file__dev_ptmx=no
 $(PKG)_CONFIGURE_ENV += ac_cv_file__dev_ptc=no
-# CPython 3.14 builds this module even when process_vm_readv is unavailable.
+# CPython 3.15 builds this module even when process_vm_readv is unavailable.
 $(PKG)_CONFIGURE_ENV += py_cv_module__remote_debugging=n/a
 $(PKG)_CONFIGURE_ENV += OPT="-fno-inline"
 
