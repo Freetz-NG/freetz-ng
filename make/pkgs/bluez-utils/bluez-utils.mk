@@ -20,6 +20,8 @@ $(PKG)_CONFIGURE_OPTIONS += --with-usb=no
 $(PKG)_AC_VARIABLES := header_usb_h lib_usb_usb_open lib_usb_usb_get_busses lib_usb_usb_interrupt_read header_fuse_h lib_fuse_fuse_main
 $(PKG)_CONFIGURE_ENV += $(foreach variable,$($(PKG)_AC_VARIABLES),ac_cv_$(variable)=no)
 
+$(PKG)_CONFIGURE_ENV += CFLAGS="$(filter-out --std=gnu99,$(TARGET_CFLAGS))"
+
 # bluez-utils code is not C99 compliant
 $(PKG)_CONFIGURE_ENV += ac_cv_prog_cc_stdc=no
 
