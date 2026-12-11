@@ -1393,8 +1393,17 @@ graphit() {
 				  s/^dvb$/FRITZ!Box Cable/;\
 				  s/^csl0$/Cable segment load/;s/^csl1$/Cable segment load - lower frequencies/;s/^csl2$/Cable segment load - upper frequencies/;\
 				  s/^arris0$/Arris TM - basic/;s/^arris1$/Arris TM - System Uptime/;s/^arris2/Arris TM - Downstream Frequency/;s/^arris3$/Arris TM - Upstream Frequency/;\
-				  s/^diskio1$/$RRDSTATS_DISK_NAME1/;s/^diskio2$/$RRDSTATS_DISK_NAME2/;s/^diskio3$/$RRDSTATS_DISK_NAME3/;s/^diskio4$/$RRDSTATS_DISK_NAME4/;\
-				  s/^if1$/$RRDSTATS_NICE_NAME1/;s/^if2$/$RRDSTATS_NICE_NAME2/;s/^if3$/$RRDSTATS_NICE_NAME3/;s/^if4$/$RRDSTATS_NICE_NAME4/;s/^one$/DigiTemp/;s/^aha.*$/SmartHome/")
+				  s/^one$/DigiTemp/;s/^aha.*$/SmartHome/")
+				case $graph in
+					diskio1)	heading=$RRDSTATS_DISK_NAME1 ;;
+					diskio2)	heading=$RRDSTATS_DISK_NAME2 ;;
+					diskio3)	heading=$RRDSTATS_DISK_NAME3 ;;
+					diskio4)	heading=$RRDSTATS_DISK_NAME4 ;;
+					if1)		heading=$RRDSTATS_NICE_NAME1 ;;
+					if2)		heading=$RRDSTATS_NICE_NAME2 ;;
+					if3)		heading=$RRDSTATS_NICE_NAME3 ;;
+					if4)		heading=$RRDSTATS_NICE_NAME4 ;;
+				esac
 			else
 				heading="$(echo $GROUP_PERIOD | sed "s/StromstXrke/Stromst${AUML}rke/")"
 				[ "$graph" == "aha_pdev" ] && heading="$(sed -n "s/^$GROUP_PERIOD|//p" /tmp/flash/rrdstats/smarthome.alias 2>/dev/null)"
@@ -1475,12 +1484,11 @@ graphit() {
 
 					if [ "$REQUEST_METHOD" == "POST" -a -n "$AIN_ARG" ]; then
 						csrf_check required
-						echo "<center><br><b>Processing ...</b><br><br><font size=1>"
+						echo "<center><br><b>Processing ...</b><br><br></center>"
 						/usr/bin/aha.sh docmd "$AIN_ARG" "$STATE_ARG" >/dev/null
 						sleep 1
-						echo '<font style="opacity:0">'
-						. /usr/lib/libmodredir.sh
-						redirect "$SCRIPT_NAME?pdev=$pdev$refresh" 2>/dev/null
+						echo "<meta http-equiv=\"refresh\" content=\"0;url=$(html "$SCRIPT_NAME?pdev=$pdev$refresh")\">"
+						cgi_end
 						exit
 					fi
 
@@ -1526,7 +1534,8 @@ EOF
 						[ "$state" == 1 ] && buttstate=lightgreen || buttstate=mediumvioletred
 						[ "$lock" == 1 ] && buttlock=disabled || buttlock=enabled
 						[ -z "$state" ] && buttstate=yellow
-						butact="onclick=\"if (confirm('$name schalten?')==true) csrfPost('$SCRIPT_NAME?pdev=$pdev$refresh&ain=$ain&state=$(( ($state+1)%2 ))')\""
+						name="$(echo " $name" | sed '1s/^ //;s/"/\&quot;/g;s/</\&lt;/g;s/>/\&gt;/g')"
+						butact="onclick=\"if (confirm(this.getAttribute('data-name') + ' schalten?')) csrfPost('$SCRIPT_NAME?pdev=$pdev$refresh&ain=$ain&state=$(( ($state+1)%2 ))')\""
 						[ -z "$state" ] && butact="onclick=\"val = prompt('Solltemperatur (8-28|253|254):');if (val) csrfPost('$SCRIPT_NAME?pdev=$pdev$refresh&ain=$ain&state='+(parseFloat(val) < 253 ? parseFloat(val.replace(',','.'))*2 : parseFloat(val)))\""
 						if [ -n "$celsius" ]; then
 							grad="$(echo $celsius | sed 's/.$/,&/g')"
@@ -1541,7 +1550,7 @@ EOF
 						else
 							temps=""
 						fi
-						echo "&nbsp;<input type=\"button\" class=\"btn-colored_$buttlock\" style=\"background-color:$buttstate\" value=\"&nbsp;$name$temps&nbsp;\" $butact $buttlock />&nbsp"
+						echo "&nbsp;<input type=\"button\" class=\"btn-colored_$buttlock\" style=\"background-color:$buttstate\" data-name=\"$name\" value=\"&nbsp;$name$temps&nbsp;\" $butact $buttlock />&nbsp"
 					done
 					echo -n "<br></center>"
 
