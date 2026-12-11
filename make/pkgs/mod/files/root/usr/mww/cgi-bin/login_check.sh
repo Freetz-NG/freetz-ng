@@ -21,13 +21,21 @@ if [ "$UPWHASH" == "465d0ff27bb239292778dc3a0c2f28d9" ]; then
 	WGPASS="$(sed -n 's/^webgui_pass[\t ]*//p' /proc/sys/urlader/environment)"
 	[ -n "$WGPASS" ] && UPWHASH="$(echo -n "$WGPASS" | md5sum | sed 's/ .*//')"
 fi
-myhash="$(echo -n "$SID$UPWHASH" | md5sum | sed 's/ .*//')"
 
 lastacc="$(date -r "$sidfile.tmp" +%s 2>/dev/null)"
 [ -n "$lastacc" ] && lastacc=$(( $(date +%s) - lastacc ))
 
-if [ -n "$SID" ] && [ -n "$lastacc" ] && [ "$lastacc" -ge 0 ] && [ "$lastacc" -lt 600 ] && [ "$login_ip" == "$IP" ] && [ "$LOGIN_HASH" == "$myhash" ]; then
-	. /usr/lib/mod/cgi/csrf.sh
+. /usr/lib/mod/cgi/csrf.sh
+
+login_check_password() {
+	flock -n 9 || csrf_error '429 Too Many Requests' 'Please try again later.'
+	local myhash="$(echo -n "$SID$UPWHASH" | md5sum | sed 's/ .*//')"
+	[ -n "$myhash" ] && [ "$LOGIN_HASH" == "$myhash" ] && return 0
+	sleep 1
+	return 1
+} 9>>"/tmp/.webcfg.${_CGI_CSRF_SCOPE:-default}.lock"
+
+if [ -n "$SID" ] && [ -n "$lastacc" ] && [ "$lastacc" -ge 0 ] && [ "$lastacc" -lt 600 ] && [ "$login_ip" == "$IP" ] && login_check_password; then
 	token="$(csrf_generate)"
 	[ "${#token}" == "64" ] || csrf_error '503 Service Unavailable' 'Cannot create CSRF token.'
 	umask 077
