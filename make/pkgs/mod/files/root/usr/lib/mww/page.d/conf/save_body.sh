@@ -33,22 +33,29 @@ apply_changes() {
 			start_stop $startORstop websrv "$OLDSTATUS_websrv"
 			;;
 		mod)
-			start_stop $startORstop rudi "$OLDSTATUS_rudi"
-			start_stop $startORstop swap "$OLDSTATUS_swap"
-			# external
-			if [ -x /mod/etc/init.d/rc.external ]; then
-				if [ "$startORstop" == "stop" ]; then
-					NEW_EXTERNAL_DIRECTORY="$(echo "$settings" | sed -ne "/MOD_EXTERNAL_DIRECTORY/s/MOD_EXTERNAL_DIRECTORY='\(.*\)'/\1/p")"
-					[ "$MOD_EXTERNAL_DIRECTORY" != "$NEW_EXTERNAL_DIRECTORY" ] && RELOAD_external="true"
-					NEW_EXTERNAL_BEHAVIOUR="$(echo "$settings" | sed -ne "/MOD_EXTERNAL_BEHAVIOUR/s/MOD_EXTERNAL_BEHAVIOUR='\(.*\)'/\1/p")"
-					[ "$MOD_EXTERNAL_BEHAVIOUR" != "$NEW_EXTERNAL_BEHAVIOUR" ] && RELOAD_external="true"
+			# Einstellungen
+			if $default || [ "$ID" != "webcfg" ]; then
+				start_stop $startORstop swap "$OLDSTATUS_swap"
+				# external
+				if [ -x /mod/etc/init.d/rc.external ]; then
+					$default && RELOAD_external="true"
+					if [ "$startORstop" == "stop" ]; then
+						NEW_EXTERNAL_DIRECTORY="$(echo "$settings" | sed -ne "/MOD_EXTERNAL_DIRECTORY/s/MOD_EXTERNAL_DIRECTORY='\(.*\)'/\1/p")"
+						[ -n "$NEW_EXTERNAL_DIRECTORY" ] && [ "$MOD_EXTERNAL_DIRECTORY" != "$NEW_EXTERNAL_DIRECTORY" ] && RELOAD_external="true"
+						NEW_EXTERNAL_BEHAVIOUR="$(echo "$settings" | sed -ne "/MOD_EXTERNAL_BEHAVIOUR/s/MOD_EXTERNAL_BEHAVIOUR='\(.*\)'/\1/p")"
+						[ -n "$NEW_EXTERNAL_BEHAVIOUR" ] && [ "$MOD_EXTERNAL_BEHAVIOUR" != "$NEW_EXTERNAL_BEHAVIOUR" ] && RELOAD_external="true"
+					fi
+					[ "$RELOAD_external" == "true" ] && start_stop $startORstop external "$OLDSTATUS_external"
 				fi
-				[ "$RELOAD_external" == "true" ] && start_stop $startORstop external "$OLDSTATUS_external"
 			fi
-			#webcfg
-			if [ "$startORstop" == "start" -a "$OLDSTATUS_webcfg" != "stopped" ]; then
-				echo "$(lang de:"Starte das Freetz-NG Webinterface in 9 Sekunden neu" en:"Restarting the Freetz-NG webinterface in 9 seconds")!"
-				/mod/etc/init.d/rc.webcfg force-restart 9 >/dev/null 2>&1 &
+			# Weboberfläche
+			if $default || [ "$ID" == "webcfg" ]; then
+				start_stop $startORstop rudi "$OLDSTATUS_rudi"
+				#webcfg
+				if [ "$startORstop" == "start" ] && [ "$OLDSTATUS_webcfg" != "stopped" ]; then
+					echo "$(lang de:"Starte das Freetz-NG Webinterface in 9 Sekunden neu" en:"Restarting the Freetz-NG webinterface in 9 seconds")!"
+					/mod/etc/init.d/rc.webcfg force-restart 9 >/dev/null 2>&1 &
+				fi
 			fi
 			/usr/lib/mod/reg-status reload
 			/usr/bin/modhosts load
