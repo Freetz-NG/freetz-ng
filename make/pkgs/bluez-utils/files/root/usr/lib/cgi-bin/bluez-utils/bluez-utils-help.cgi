@@ -3,7 +3,7 @@
 
 . /mod/etc/conf/bluez-utils.cfg
 
-echo "Content-type: text/html"
+echo -en 'Content-Type: text/html; charset=ISO-8859-1\r\n\r\n'
 echo "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2//EN\">"
 echo "<html>"
 echo "<body><h1>Bluez Utils Help</h1>"
