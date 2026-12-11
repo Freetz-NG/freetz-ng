@@ -34,10 +34,10 @@ function checkpw(pw1, pw2) {
 
 <h1>$(lang de:"Passwort &auml;ndern" en:"Change password")</h1>
 
-<table>
-<tr><td><label for="old_pw">$(lang de:"Altes Passwort" en:"Old password"):&nbsp;</label></td><td><input type="password" size=20 name="old_pw" id="old_pw"></td></tr>
-<tr><td><label for="inp_pw">$(lang de:"Neues Passwort" en:"New password"):&nbsp;</label></td><td><input type="password" size=20 name="inp_pw" id="inp_pw"></td></tr>
-<tr><td><label for="inp_pw2">$(lang de:"Wiederholung" en:"Retype password"):&nbsp;</label></td><td><input type="password" size=20 name="inp_pw2" id="inp_pw2"></td></tr>
+<table style="border-spacing: 2px 8px;">
+<tr><td><label for="old_pw">$(lang de:"Altes Passwort" en:"Old password"):&nbsp;</label></td><td><input type="password" size="40" name="old_pw" id="old_pw"></td></tr>
+<tr><td><label for="inp_pw">$(lang de:"Neues Passwort" en:"New password"):&nbsp;</label></td><td><input type="password" size="40" name="inp_pw" id="inp_pw"></td></tr>
+<tr><td><label for="inp_pw2">$(lang de:"Wiederholung" en:"Retype password"):&nbsp;</label></td><td><input type="password" size="40" name="inp_pw2" id="inp_pw2"></td></tr>
 EOF
 [ "$WRONGPW" = 1 ] && echo "<tr><td colspan=2><p><b><font color=red>$(lang de:"Das alte Passwort war falsch!" en:"The old password was wrong!")</font></b></p></td></tr>"
 cat << EOF
