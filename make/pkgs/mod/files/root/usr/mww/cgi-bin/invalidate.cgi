@@ -1,4 +1,13 @@
 #!/bin/sh
+
+. /mod/etc/conf/mod.cfg
+if [ "$MOD_HTTPD_NEWLOGIN" == "yes" ]; then
+	echo -en "Status: 403 Forbidden\r\n"
+	echo -en "Content-Type: text/plain\r\n\r\n"
+	echo "This request is not allowed."
+	exit 0
+fi
+
 . /usr/lib/libmodredir.sh
 
 echo -en "Content-Type: text/html\r\n\r\n"
