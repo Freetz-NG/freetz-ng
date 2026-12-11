@@ -44,6 +44,7 @@ patchutils
 perl
 pkg-config
 pv
+rpcsvc-proto
 rsync
 sharutils
 sqlite3
@@ -56,4 +57,3 @@ uuid-dev
 wget
 zip
 zlib1g-dev
-rpcsvc-proto
