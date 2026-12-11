@@ -13,33 +13,37 @@ echo "Set-Cookie: SID=$SENDSID; Path=/; HttpOnly; SameSite=Strict"
 echo 'X-Freetz-Login-Required: 1'
 
 cgi_begin "$(lang de:"Anmelden" en:"Login")"
-
-if [ "$(cat /tmp/flash/mod/webmd5 2>/dev/null)" == "465d0ff27bb239292778dc3a0c2f28d9" ]; then
-	WGPASS="$(sed -n 's/^webgui_pass[\t ]*//p' /proc/sys/urlader/environment)"
-	[ -n "$WGPASS" ] && echo "<p>$(lang de:"Bitte das AVM-Ger&auml;tekennwort vom Typenschild verwenden." en:"Please use the AVM device password printed on the label.")</p>"
-fi
+echo '<div style="text-align: center;">'
 
 . /usr/mww/cgi-bin/md5hash.sh
 
 cat << EOF
 <br><br>
-<form id="login" action="/cgi-bin/login.cgi" method="POST" onsubmit="document.getElementById('login_hash').value=makemd5(document.getElementById('inp_pw').value,'$SENDSID')">
+<form id="login" action="/cgi-bin/login.cgi" method="POST"
+	style="display: inline-flex; flex-direction: column; width: 350px; max-width: 100%;"
+	onsubmit="document.getElementById('login_hash').value=makemd5(document.getElementById('inp_pw').value,'$SENDSID')">
 <input type="hidden" name="hash" id="login_hash">
-$(lang de:"Passwort" en:"Password"): <input type="password" id="inp_pw" maxlength="45">
-&nbsp;
-<input type="submit" name="go" id="id_go" value="$(lang de:"Anmelden" en:"Login")">
+<strong style="font-size: 2em; line-height: 1.2; margin-bottom: 12px;">Freetz-NG</strong>
+<span style="font-size: 1.15em; margin-bottom: 16px;">$(lang de:"Anmeldung erforderlich" en:"Login required")</span>
+<label for="inp_pw" style="margin-bottom: 4px;">$(lang de:"Passwort" en:"Password"):</label>
+<input type="password" id="inp_pw" maxlength="45" style="text-align: center;">
+<input type="submit" name="go" id="id_go" value="$(lang de:"Anmelden" en:"Login")" style="margin-top: 22px; min-height: 88px; font-weight: bold;">
 EOF
 subpage="$(echo "${REQUEST_URI}" | sed -n 's/.*\?subpage=//p' | sed 's/^\/*//;s/&.*//;s/[^-_a-zA-Z0-9\.\/]//g;s/\.\.//g')"
 [ -z "$subpage" ] && subpage="${REQUEST_URI%%\?*}" || subpage="/$subpage"
 echo "<input type='hidden' name='subpage' value='$(html "$subpage")'>"
 echo '</form>'
 echo "<script> document.getElementById(\"inp_pw\").focus(); </script>"
-echo '<br><br>'
 
 # Waren wir schonmal hier? Dann war was falsch!
 if [ "$WRONGPW" == "1" ]; then
-	echo "<p><b><font color=red>$(lang de:"Passwort falsch!" en:"Wrong password!")</font></b></p></b>"
-	echo "<p><a href='https://freetz-ng.github.io/freetz-ng/make/mod/#passwort-zurucksetzen' target='_blank'>$(lang de:"Passwort vergessen? Dann diesen Link &ouml;ffnen." en:"Forgot password? Then open this link.")</a></p>"
+	echo "<p><b><font color=red>$(lang de:"Passwort falsch!" en:"Wrong password!")</font></b></p>"
+	if [ "$(cat /tmp/flash/mod/webmd5 2>/dev/null)" == "465d0ff27bb239292778dc3a0c2f28d9" ]; then
+		WGPASS="$(sed -n 's/^webgui_pass[\t ]*//p' /proc/sys/urlader/environment)"
+		[ -n "$WGPASS" ] && echo "<p><font color=red>$(lang de:"Bitte das AVM-Ger&auml;tekennwort vom Typenschild verwenden." en:"Please use the AVM device password printed on the label.")</b></p>"
+	fi
+	echo "<p><a href='https://freetz-ng.github.io/freetz-ng/make/mod/#passwort-zurucksetzen' target='_blank'>$(lang de:"Passwort vergessen?" en:"Forgot password?")</a></p>"
 fi
 
+echo '</div>'
 cgi_end
