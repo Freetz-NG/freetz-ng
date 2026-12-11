@@ -255,7 +255,7 @@ Workaround: Deinstallation von uutil-Coreutils und gleichzeitige Installation vo
 sudo apt-get remove --allow-remove-essential coreutils-from-uutils
 ```
 
-  - Ubuntu 23/24/25/26 64-Bit:
+  - Ubuntu 23/24/25/26/27 64-Bit:
 ```
 sudo apt-get -y install \
   autopoint bc binutils bison bsdmainutils bzip2 ccache cmake curl ecj flex ftp g++ gawk gcc \
