@@ -46,8 +46,8 @@ Falls man keinen Zugriff auf das Webif hat kann man es so dauerhaft via Telnet/S
     `rc.webcfg restart`<br>
 
 ##### Session an Anmelde-IP binden
-Wenn die Client IPv6 mit Privacy Extension verwendet kann es zu unerwünschem Ausloggen kommen. Dies kann durch Deaktivieren dieser Option oder der Privacy Extension verhindert werden.<br>
-Falls ein (HTTPS-)Proxy verwendet wird sollte dieser unter "IP von vertrauenswürdigem Proxy" eingetragen werden wodurch von diesem `X-Forwarded-For header` ausgewertet wird.<br>
+Wenn der Client IPv6 mit Privacy Extension verwendet kann es zu unerwünschem Ausloggen kommen. Dies kann durch Deaktivieren dieser Option oder der Privacy Extension verhindert werden.<br>
+Falls ein (HTTPS-)Proxy verwendet wird sollte dieser unter "IP von vertrauenswürdigem Proxy" eingetragen werden wodurch von diesem `X-Forwarded-For` header ausgewertet wird.<br>
 
 ### swap
 
