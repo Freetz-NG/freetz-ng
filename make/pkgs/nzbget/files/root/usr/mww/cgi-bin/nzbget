@@ -8,3 +8,4 @@ if [ -s /etc/nzbget.conf ]; then
 fi
 
 redirect "http://${nguser}${ngpass}$(self_host):${ngport:-6789}/" "nzbget"
+

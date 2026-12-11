@@ -1,4 +1,6 @@
 #!/bin/sh
+. /usr/lib/libmodcgi.sh
 . /usr/lib/libmodredir.sh
 
 redirect "http://$(self_host)/" "AVM"
+
