@@ -1,0 +1,16 @@
+--- networking/httpd.c
++++ networking/httpd.c
+@@ -2419,6 +2419,13 @@
+ 		send_headers_and_exit(HTTP_UNAUTHORIZED);
+ #endif
+ 
++	if (ENABLE_FEATURE_HTTPD_CGI
++	 && (strcmp(urlcopy, "/cgi-bin") == 0 || is_prefixed_with(urlcopy, "/cgi-bin/"))
++	 && is_directory(urlcopy + 1, 1)) {
++		found_moved_temporarily = "";
++		g_query = NULL;
++	}
++
+ 	if (found_moved_temporarily) {
+ 		send_headers_and_exit(HTTP_MOVED_TEMPORARILY);
+ 	}
