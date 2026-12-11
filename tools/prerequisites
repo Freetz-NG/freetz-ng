@@ -131,7 +131,7 @@ install_requisite() {
 
 list_linux() {
 	echo -e "\n\tAvailable names for 'linux+version' parameter:"
-	for x in "$PACKAGES/"*; do echo -e "\t  ${x##*/}"; done
+	for x in "$PACKAGES/"*; do [ -f "$x" ] && echo -e "\t  ${x##*/}"; done
 	echo
 }
 
