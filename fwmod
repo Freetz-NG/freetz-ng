@@ -1563,6 +1563,8 @@ if [ "$DO_MOD" -gt 0 ]; then
 		[ "$FREETZ_ADD_FLASH_INFO" == "y" ] && echo1 "integrated Flash-Info"
 		# Rudi-Shell
 		[ "$FREETZ_ADD_RUDI_SHELL" == "y" ] && echo1 "integrated Rudi-Shell"
+		# Easter-Egg
+		[ "$FREETZ_ADD_EASTER_EGG" == "y" ] && echo1 "integrated Easter-Egg"
 
 		# .config
 		if [ "$FREETZ_DOT_CONFIG_DONOTADD" == "y" ]; then

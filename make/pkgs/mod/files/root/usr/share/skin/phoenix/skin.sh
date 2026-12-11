@@ -26,10 +26,12 @@ EOF
 
 skin_body_begin() {
 	local title=$1 id=$2
+	local about='&ndash;'
+	[ -f /usr/mww/cgi-bin/about.cgi ] && about='<a id="about" href="/cgi-bin/about.cgi" target="_blank">&ndash;</a>'
 	cat << EOF
 <div id="world">
 <div id="header">
-<h1><a href="https://freetz-ng.github.io" target="_blank" class="logo">Freetz-NG</a>&nbsp;<a id="about" href="/cgi-bin/about.cgi" target="_blank">&ndash;</a>&nbsp;<span class="title">$title</span></h1>
+<h1><a href="https://freetz-ng.github.io" target="_blank" class="logo">Freetz-NG</a>&nbsp;$about&nbsp;<span class="title">$title</span></h1>
 EOF
 if [ -n "$_CGI_HELP" ]; then
 	echo "<a class='help' href='$(html "$_CGI_HELP")'>$(lang de:"Hilfe" en:"Help")</a>"

@@ -33,6 +33,12 @@ menu "Web Interface"
 		help
 			Adds Rudi shell to the web interface.
 
+	config FREETZ_ADD_EASTER_EGG
+		bool "Add Easter-Egg"
+		default y
+		help
+			Adds easter egg to the web interface.
+
 	choice
 		prompt "Freetz language"
 		default FREETZ_LANG_DE if FREETZ_TYPE_LANG_DE || FREETZ_TYPE_LANG_A_CH

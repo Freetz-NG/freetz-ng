@@ -29,6 +29,8 @@ skin_body_begin() {
 	[              -n "$pkg" ] && ver="$(cut /etc/packages.lst -d ' ' -f 3,4 | sed -n "s/^${pkg//_/.} / /p")"
 	[ -z "$ver" -a -n "$pkg" ] && ver="$(cut /etc/packages.lst -d ' ' -f 2,4 | sed -n "s/^${pkg//_/.} / /p")"
 	[ -n "$ver" ] && title="$title $ver"
+	local about='&ndash;'
+	[ -f /usr/mww/cgi-bin/about.cgi ] && about='<a id="about" href="/cgi-bin/about.cgi" target="_blank">&ndash;</a>'
 	cat << EOF
 <table id="edge" border="0" cellspacing="0" cellpadding="0" width="$_cgi_total_width">
 <colgroup><col width="20"><col width="*"><col width="20"></colgroup>
@@ -36,7 +38,7 @@ skin_body_begin() {
 <td id="edge-top-left"></td>
 <td id="edge-top">
 <div class="version">$(html < /etc/.freetz-version)</div>
-<div class="titlebar"><a href="https://freetz-ng.github.io" target="_blank" class="logo">Freetz-NG</a>&nbsp;${hname}<a href="/cgi-bin/about.cgi" target="_blank">&ndash;</a>&nbsp;<span class="title">$title</span>$help</div>
+<div class="titlebar"><a href="https://freetz-ng.github.io" target="_blank" class="logo">Freetz-NG</a>&nbsp;$hname$about&nbsp;<span class="title">$title</span>$help</div>
 </td>
 <td id="edge-top-right"></td>
 </tr>
