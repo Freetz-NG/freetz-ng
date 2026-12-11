@@ -20,7 +20,7 @@ Es gibt folgende Möglichkeiten die benötigten Pakete (prerequisites) zu instal
   - Alle AArch64/ARM64 (yf-akcarea-host bitness)
   - Gentoo
   - NixOS
-  - Ubuntu 25.10+26.04 (uutils-coreutils clone)
+  - Ubuntu ab 25.10 (uutils-coreutils clone)
   - WSL/WSL2
 
 ### Alle anderen Distributionen
@@ -172,7 +172,12 @@ Workaround: Deinstallation von uutil-Coreutils und gleichzeitige Installation vo
 sudo apt-get remove --allow-remove-essential coreutils-from-uutils
 ```
 
-  - Ubuntu 23/24/25/26/27 64-Bit:
+  - Ubuntu 26/27 64-Bit:
+```
+sudo apt-get -y install %%Ubuntu-26%%
+```
+
+  - Ubuntu 23/24/25 64-Bit:
 ```
 sudo apt-get -y install %%Ubuntu-23%%
 ```
