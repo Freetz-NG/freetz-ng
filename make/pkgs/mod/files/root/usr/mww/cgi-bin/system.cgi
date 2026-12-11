@@ -16,8 +16,8 @@ stat_button() {
 cgi --id=system
 cgi_begin 'System'
 
-[ -e /usr/mww/cgi-bin/system_lfs.cgi  ] && . /usr/mww/cgi-bin/system_lfs.cgi
-[ -e /usr/mww/cgi-bin/system_juis.cgi ] && . /usr/mww/cgi-bin/system_juis.cgi
+[ -e /usr/mww/cgi-bin/system/system_lfs.sh  ] && . /usr/mww/cgi-bin/system/system_lfs.sh
+[ -e /usr/mww/cgi-bin/system/system_juis.sh ] && . /usr/mww/cgi-bin/system/system_juis.sh
 
 echo "<h1>$(lang de:"Box neustarten" en:"Restart box")</h1>"
 stat_button reboot "$(lang de:"Reboot" en:"Reboot")" "$(lang de:"Reboot" en:"Reboot")"

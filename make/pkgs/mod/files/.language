@@ -24,12 +24,8 @@ files
 	usr/lib/mww/rudi/*.cgi
 	usr/mww/cgi-bin/*.cgi
 	usr/mww/cgi-bin/*.sh
-	usr/mww/cgi-bin/backup/*.cgi
-	usr/mww/cgi-bin/exec.d/*.sh
-	usr/mww/cgi-bin/shell/*.cgi
-	usr/mww/cgi-bin/status.d/*.sh
-	usr/mww/cgi-bin/support/*.cgi
-	usr/mww/cgi-bin/update/*.cgi
+	usr/mww/cgi-bin/*/*.cgi
+	usr/mww/cgi-bin/*/*.sh
 	usr/share/skin/*/skin.sh
 }
 
