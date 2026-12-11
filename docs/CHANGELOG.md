@@ -147,7 +147,7 @@ Latest changes
     * Privoxy 4.2.0
     * procps-ng 4.0.7
     * ProxyChains-NG 4.18
-    * Python3 3.14.8
+    * Python3 3.15.3
     * rpcbind 1.3.1
     * rsync 3.4.1/3.5.2
     * Screen 4.9.1/5.0.3
