@@ -137,9 +137,9 @@ jobs:
               sed -i 's/^# *de_DE\.UTF-8 UTF-8/de_DE.UTF-8 UTF-8/' /etc/locale.gen && \
               locale-gen;
             fi
-            if ls --version 2>&1 | grep -q 'uutils'; then
-              apt-get remove -y --allow-remove-essential coreutils-from-uutils
-            fi
+            #if ls --version 2>&1 | grep -q 'uutils'; then
+            #  apt-get remove -y --allow-remove-essential coreutils-from-uutils
+            #fi
           elif [ -x "$(command -v dnf)" ]; then
             dnf -y install glibc-locale-source && \
             localedef -i en_US -f UTF-8 en_US.UTF-8 && localedef -i de_DE -f UTF-8 de_DE.UTF-8;
