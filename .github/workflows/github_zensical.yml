@@ -30,6 +30,12 @@ jobs:
         uses: actions/checkout@v7
       - name: Fixing Zensical shortcomings
         run: sed -i 's|<|\&lt;|g;s|>|\&gt;|g' docs/FIRMWARES.md
+      - name: Cache Pip packages
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: ${{ github.workflow }}-pip-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('zensical.txt') }}
+          restore-keys: ${{ github.workflow }}-pip-${{ runner.os }}-${{ runner.arch }}-
       - name: Install dependencies
         run: pip install -r ./zensical.txt
       - name: Setup Pages
