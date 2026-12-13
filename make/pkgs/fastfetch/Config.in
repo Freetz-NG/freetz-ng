@@ -1,0 +1,17 @@
+config FREETZ_PACKAGE_FASTFETCH
+	bool "Fastfetch 2.72.0"
+	depends on FREETZ_TARGET_GCC_13
+	default n
+	help
+		Fastfetch displays system information in a terminal.
+		This version requires a target compiler with C23 support.
+
+config FREETZ_PACKAGE_FASTFETCH_FULL_MODULES
+	bool "Enable optional Fastfetch modules"
+	depends on FREETZ_PACKAGE_FASTFETCH
+	default n
+	help
+		Most optional modules do not provide useful information on a FRITZ!Box
+		and are disabled by default to reduce the binary size. This option
+		enables them again. GPU detection remains disabled because its Windows
+		compatibility source does not build with the Freetz-NG target toolchain.
