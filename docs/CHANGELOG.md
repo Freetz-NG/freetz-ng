@@ -124,6 +124,7 @@ Latest changes
     * kmod 34.3
     * Empty 0.6.23d
     * endlessh 1.1
+    * fastfetch 2.72
     * FFmpeg 5.1.10/7.1.5
     * Fontconfig 2.17.1/2.18.4
     * Git 2.26.2/2.56.1
@@ -4198,6 +4199,6 @@ Features:
 
 ```
 
-Latest change of this file: $Id$
+Latest change of this file: $Id: 57da9c8ed540db24e463a1ff394df8d1778b71c8 $
 ```
 
