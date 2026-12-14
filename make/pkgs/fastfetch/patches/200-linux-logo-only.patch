@@ -1,0 +1,22 @@
+--- CMakeLists.txt
++++ CMakeLists.txt
+@@ -483,7 +483,7 @@
+ # Ascii image data #
+ ####################
+ 
+-file(GLOB LOGO_FILES CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/logo/ascii/[a-z_]/*.txt")
++set(LOGO_FILES "${CMAKE_CURRENT_SOURCE_DIR}/src/logo/ascii/l/linux.txt")
+ set(LOGO_BUILTIN_H "#pragma once\n#pragma GCC diagnostic ignored \"-Wtrigraphs\"\n\n")
+ foreach(file ${LOGO_FILES})
+     fastfetch_load_text("${file}" content)
+--- src/logo/builtin.c
++++ src/logo/builtin.c
+@@ -4,7 +4,7 @@
+ 
+ const FFlogo ffLogoUnknown = {
+     .names = { "unknown" },
+-    .lines = FASTFETCH_DATATEXT_LOGO_UNKNOWN,
++    .lines = "",
+     .colors = {
+         FF_COLOR_FG_DEFAULT,
+     },
