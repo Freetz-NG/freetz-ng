@@ -1,0 +1,184 @@
+--- doc/json_schema.json
++++ doc/json_schema.json
+@@ -3875,6 +3875,7 @@
+                                                         "emerge",
+                                                         "eopkg",
+                                                         "flatpak",
++                                                        "freetz",
+                                                         "guix",
+                                                         "hpkg",
+                                                         "installrelease",
+--- src/detection/os/os_linux.c
++++ src/detection/os/os_linux.c
+@@ -364,6 +364,54 @@
+     }
+ }
+ 
++static bool detectFreetzNG(FFOSResult* os) {
++    FF_STRBUF_AUTO_DESTROY freetzVersion = ffStrbufCreate();
++    if (!ffReadFileBuffer(FASTFETCH_TARGET_DIR_ETC "/.freetz-ng-version", &freetzVersion)) {
++        return false;
++    }
++    ffStrbufTrimRightSpace(&freetzVersion);
++    if (freetzVersion.length == 0) {
++        return false;
++    }
++
++    ffStrbufSetStatic(&os->id, "freetz-ng");
++    ffStrbufSetStatic(&os->idLike, "linux");
++    ffStrbufSetStatic(&os->name, "FRITZ!OS");
++    if (ffProcessAppendStdOut(&os->versionID, (char* const[]) {
++                                                FASTFETCH_TARGET_DIR_ETC "/version",
++                                                "--version",
++                                                nullptr,
++                                            }) == nullptr) {
++        ffStrbufSubstrAfterFirstC(&os->versionID, '.');
++    } else {
++        ffStrbufClear(&os->versionID);
++    }
++    ffStrbufSet(&os->version, &os->versionID);
++
++    FF_STRBUF_AUTO_DESTROY project = ffStrbufCreate();
++    if (os->version.length > 0 &&
++        ffProcessAppendStdOut(&project, (char* const[]) {
++                                           FASTFETCH_TARGET_DIR_ETC "/version",
++                                           "--project",
++                                           nullptr,
++                                       }) == nullptr &&
++        project.length > 0) {
++        ffStrbufAppendF(&os->version, " rev%s", project.chars);
++    }
++
++    const char* revision = freetzVersion.chars;
++    if (ffStrbufStartsWithS(&freetzVersion, "freetz-ng-")) {
++        revision += strlen("freetz-ng-");
++    }
++    ffStrbufSetS(&os->buildID, revision);
++    ffStrbufSet(&os->prettyName, &os->name);
++    if (os->version.length > 0) {
++        ffStrbufAppendF(&os->prettyName, " %s", os->version.chars);
++    }
++    ffStrbufAppendF(&os->prettyName, " / Freetz-NG %s", revision);
++    return true;
++}
++
+ static void detectOS(FFOSResult* os) {
+ #ifdef FF_CUSTOM_OS_RELEASE_PATH
+     parseOsRelease(FF_STR(FF_CUSTOM_OS_RELEASE_PATH), os);
+@@ -373,6 +421,10 @@
+     return;
+ #endif
+ 
++    if (detectFreetzNG(os)) {
++        return;
++    }
++
+ #ifdef __linux__
+     if (detectBedrock(os)) {
+         return;
+--- src/detection/packages/packages.h
++++ src/detection/packages/packages.h
+@@ -18,6 +18,7 @@
+     uint32_t eopkg;
+     uint32_t flatpakSystem;
+     uint32_t flatpakUser;
++    uint32_t freetz;
+     uint32_t guixHome;
+     uint32_t guixSystem;
+     uint32_t guixUser;
+--- src/detection/packages/packages_linux.c
++++ src/detection/packages/packages_linux.c
+@@ -484,6 +484,9 @@
+ }
+ 
+ static void getPackageCounts(FFstrbuf* baseDir, FFPackagesResult* packageCounts, FFPackagesOptions* options) {
++    if (FF_PACKAGES_IS_ENABLED(options, FREETZ)) {
++        packageCounts->freetz += getNumStrings(baseDir, "/etc/static.pkg", "\n", "freetz");
++    }
+     if (FF_PACKAGES_IS_ENABLED(options, APK)) {
+         packageCounts->apk += getNumStrings(baseDir, "/lib/apk/db/installed", "C:Q", "apk");
+     }
+--- src/modules/packages/option.h
++++ src/modules/packages/option.h
+@@ -43,6 +43,7 @@
+     FF_PACKAGES_FLAG_INSTALLRELEASE_BIT = UINT64_C(1) << 36U,
+     FF_PACKAGES_FLAG_CRUX_BIT = UINT64_C(1) << 37U,
+     FF_PACKAGES_FLAG_RUM_BIT = UINT64_C(1) << 38U,
++    FF_PACKAGES_FLAG_FREETZ_BIT = UINT64_C(1) << 39U,
+ } FFPackagesFlags;
+ static_assert(sizeof(FFPackagesFlags) == sizeof(uint64_t), "");
+ 
+--- src/modules/packages/packages.c
++++ src/modules/packages/packages.c
+@@ -75,6 +75,7 @@
+         } else {
+             FF_PRINT_PACKAGE_NAME(flatpakSystem, "flatpak")
+         }
++        FF_PRINT_PACKAGE(freetz)
+         if (options->combined) {
+             FF_PRINT_PACKAGE_ALL(guix);
+         } else {
+@@ -204,6 +205,7 @@
+                 FF_ARG(hpkgAll, "hpkg-all"),
+                 FF_ARG(nixAll, "nix-all"),
+                 FF_ARG(counts.all, "all"),
++                FF_ARG(counts.freetz, "freetz"),
+             }));
+     }
+ 
+@@ -278,6 +280,7 @@
+                             if (false)
+                                 ;
+                             FF_TEST_PACKAGE_NAME(FLATPAK)
++                            FF_TEST_PACKAGE_NAME(FREETZ)
+                             break;
+                         case 'G':
+                             if (false)
+@@ -402,6 +405,7 @@
+     FF_TEST_PACKAGE_NAME(EMERGE)
+     FF_TEST_PACKAGE_NAME(EOPKG)
+     FF_TEST_PACKAGE_NAME(FLATPAK)
++    FF_TEST_PACKAGE_NAME(FREETZ)
+     FF_TEST_PACKAGE_NAME(GUIX)
+     FF_TEST_PACKAGE_NAME(HPKG)
+     FF_TEST_PACKAGE_NAME(KISS)
+@@ -466,6 +470,7 @@
+     FF_APPEND_PACKAGE_COUNT(eopkg)
+     FF_APPEND_PACKAGE_COUNT(flatpakSystem)
+     FF_APPEND_PACKAGE_COUNT(flatpakUser)
++    FF_APPEND_PACKAGE_COUNT(freetz)
+     FF_APPEND_PACKAGE_COUNT(guixHome)
+     FF_APPEND_PACKAGE_COUNT(guixSystem)
+     FF_APPEND_PACKAGE_COUNT(guixUser)
+@@ -609,6 +614,7 @@
+         { "Total number of all hpkg packages", "hpkg-all" },
+         { "Total number of all nix packages", "nix-all" },
+         { "Number of all packages", "all" },
++        { "Number of freetz packages", "freetz" },
+     })),
+     .defaultOrder = 14,
+ };
+--- src/logo/ascii/f.inc
++++ src/logo/ascii/f.inc
+@@ -283,6 +283,21 @@
+         .colorTitle = FF_COLOR_FG_DEFAULT,
+     },
+     #endif
++    // Freetz-NG
++    {
++        .names = { "Freetz-NG", "Freetz" },
++        .lines =
++            "\n\n\n\n"
++            "$1         Freetz\n"
++            "\n"
++            "$1  ███╗   ██╗ ██████╗\n"
++            "$1  ████╗  ██║██╔════╝\n"
++            "$1  ██╔██╗ ██║██║  ███╗\n"
++            "$1  ██║╚██╗██║██║   ██║\n"
++            "$1  ██║ ╚████║╚██████╔╝\n"
++            "$1  ╚═╝  ╚═══╝ ╚═════╝",
++        .colors = { FF_COLOR_FG_DEFAULT },
++    },
+     // LAST
+     {},
+ };
