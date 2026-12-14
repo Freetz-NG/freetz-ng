@@ -197,7 +197,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### F
 
-  * **[Fastfetch 2.72.0](fastfetch.md)<a id='fastfetch'></a>**<br>
+  * **[Fastfetch 2.72.0 (binary only)](fastfetch.md)<a id='fastfetch'></a>**<br>
     Fastfetch displays system information in a terminal. This version requires a target compiler with C23 support.
 
   * **[FFmpeg 5.1.10/7.1.5](ffmpeg.md)<a id='ffmpeg'></a>**<br>
