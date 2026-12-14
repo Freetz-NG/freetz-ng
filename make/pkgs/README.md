@@ -283,6 +283,8 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### F
 
+  * **[Fastfetch 2.72.0](../../docs/make/fastfetch.md)<a id='fastfetch'></a>**<br>
+
   * **[FFmpeg 5.1.10/7.1.5](../../docs/make/ffmpeg.md)<a id='ffmpeg'></a>**<br>
     FFmpeg is a complete, cross-platform solution to record, convert and stream audio and video.
 
