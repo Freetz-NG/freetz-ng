@@ -1,0 +1,25 @@
+--- src/detection/localip/localip_linux.c
++++ src/detection/localip/localip_linux.c
+@@ -12,7 +12,6 @@
+ #ifdef __linux__
+     #include <linux/ethtool.h>
+     #include <linux/sockios.h>
+-    #include <linux/if.h>
+     #include <linux/if_addr.h>
+ #endif
+ 
+@@ -70,9 +69,13 @@
+     FF_LOCALIP_NIFLAG(AUTOMEDIA),
+     FF_LOCALIP_NIFLAG(DYNAMIC),
+ #endif
+-#ifdef __linux__
++#ifdef IFF_LOWER_UP
+     FF_LOCALIP_NIFLAG(LOWER_UP),
++#endif
++#ifdef IFF_DORMANT
+     FF_LOCALIP_NIFLAG(DORMANT),
++#endif
++#ifdef IFF_ECHO
+     FF_LOCALIP_NIFLAG(ECHO),
+ #endif
+ #if defined(__FreeBSD__) || defined(__APPLE__) || defined(__OpenBSD__) || defined(__NetBSD__)
