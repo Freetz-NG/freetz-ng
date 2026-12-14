@@ -5,3 +5,4 @@ config EXTERNAL_FREETZ_PACKAGE_FASTFETCH
 	help
 		externals the following file(s):
 		 /usr/bin/fastfetch
+
