@@ -4199,6 +4199,6 @@ Features:
 
 ```
 
-Latest change of this file: $Id: 57da9c8ed540db24e463a1ff394df8d1778b71c8 $
+Latest change of this file: $Id$
 ```
 
