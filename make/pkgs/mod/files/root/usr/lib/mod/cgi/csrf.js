@@ -26,4 +26,3 @@ function csrfPost(url, params, target, features) {
 	return false;
 }
 </script>
-
