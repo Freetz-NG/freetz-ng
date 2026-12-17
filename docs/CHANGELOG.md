@@ -145,7 +145,7 @@ Latest changes
     * Patchelf 0.19.3
     * PCP/NAT-PMP client 1.0.0
     * PCSC-lite 1.9.5/2.5.3
-    * PHP 5.6.40/8.2.36/8.3.37/8.4.28/8.5.13/8.6.0
+    * PHP 5.6.40/8.2.37/8.3.38/8.4.29/8.5.14/8.6.1
     * Privoxy 4.2.0
     * procps-ng 4.0.7
     * ProxyChains-NG 4.18
