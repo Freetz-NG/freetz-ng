@@ -11,7 +11,7 @@
  /*
   * Some Posix/Win32 differences.
   */
-@@ -1067,32 +1071,58 @@
+@@ -1071,32 +1075,58 @@
  static inline int
  link_socket_read(struct link_socket *sock,
                   struct buffer *buf,
@@ -74,7 +74,7 @@
  }
  
  /*
-@@ -1184,8 +1214,34 @@
+@@ -1188,8 +1218,34 @@
  static inline int
  link_socket_write(struct link_socket *sock,
                    struct buffer *buf,

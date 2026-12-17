@@ -12,7 +12,7 @@
  
      if (socket_connection_reset(c->c2.link_socket, status))
      {
-@@ -1837,7 +1840,7 @@
+@@ -1846,7 +1849,7 @@
                  socks_preprocess_outgoing_link(c, &to_addr, &size_delta);
  
                  /* Send packet */
