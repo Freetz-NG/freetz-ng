@@ -16,6 +16,14 @@ und dafür wird das Zertifikat von FritzOS mitgenutzt.<br>
 Für die Sitzungsverwaltung von `new-login` sollte für Stunnel im menuconfig die Option `always send X-Forwarded-For header` aktiviert bleiben (default)
 damit die Sitzungsverwaltung die Client-IP erhält und nicht die IP des Stunnel-Proxys (127.0.0.1).<br>
 
+##### HTTPS erzwingen
+Mit new-login kann die Anmeldung auf HTTPS begrenzt werden. Falls man den HTTPS-Proxy verloren haben sollte...<br>
+
+  - HTTP Zugriff wieder erlauben:<br>
+    `modconf set mod MOD_HTTPD_SECURE=no`<br>
+    `modsave`<br>
+    `rc.webcfg restart`<br>
+
 ##### Passwort zurücksetzen
 Falls das Passwort vergessen wurde, kann es so über Telnet/SSH wieder auf 'freetz' zurückgesetzt werden.<br>
 Bei neueren Geräten mit `webgui_pass` nutzt `new-login` das AVM-Gerätepasswort (welches sich auf dem Label am Boden des Gerätes befindet) als Standardpasswort.<br>
@@ -47,7 +55,7 @@ Falls man keinen Zugriff auf das Webif hat kann man es so dauerhaft via Telnet/S
 
 ##### Session an Anmelde-IP binden
 Wenn der Client IPv6 mit Privacy Extension verwendet kann es zu unerwünschem Ausloggen kommen. Dies kann durch Deaktivieren dieser Option oder der Privacy Extension verhindert werden.<br>
-Falls ein (HTTPS-)Proxy verwendet wird sollte dieser unter "IP von vertrauenswürdigem Proxy" eingetragen werden wodurch von diesem `X-Forwarded-For` header ausgewertet wird.<br>
+Falls ein (HTTPS-)Proxy verwendet wird sollte dieser unter "IP von vertrauenswürdigem Proxy" eingetragen werden wodurch von diesem der `X-Forwarded-For` Header ausgewertet wird.<br>
 
 ### swap
 
