@@ -20,8 +20,8 @@ Content: [FritzBox](#fritzbox) - [FritzPowerline](#fritzpowerline) - [FritzSmart
     - deutschland: [FRITZ.Box_4040-08.03.image](https://download.avm.de/fritzbox/fritzbox-4040/deutschland/fritz.os/FRITZ.Box_4040-08.03.image)
     - other: [FRITZ.Box_4040-08.03.image](https://download.avm.de/fritzbox/fritzbox-4040/other/fritz.os/FRITZ.Box_4040-08.03.image)
   * fritzbox-4050/
-    - deutschland: [FRITZ.Box_4050-08.51.image](https://download.avm.de/fritzbox/fritzbox-4050/deutschland/fritz.os/FRITZ.Box_4050-08.51.image)
-    - other: [FRITZ.Box_4050-08.51.image](https://download.avm.de/fritzbox/fritzbox-4050/other/fritz.os/FRITZ.Box_4050-08.51.image)
+    - deutschland: [FRITZ.Box_4050-08.55.image](https://download.avm.de/fritzbox/fritzbox-4050/deutschland/fritz.os/FRITZ.Box_4050-08.55.image)
+    - other: [FRITZ.Box_4050-08.55.image](https://download.avm.de/fritzbox/fritzbox-4050/other/fritz.os/FRITZ.Box_4050-08.55.image)
   * fritzbox-4060/
     - deutschland: [FRITZ.Box_4060-08.25.image](https://download.avm.de/fritzbox/fritzbox-4060/deutschland/fritz.os/FRITZ.Box_4060-08.25.image)
     - other: [FRITZ.Box_4060-08.25.image](https://download.avm.de/fritzbox/fritzbox-4060/other/fritz.os/FRITZ.Box_4060-08.25.image)
@@ -50,8 +50,8 @@ Content: [FritzBox](#fritzbox) - [FritzPowerline](#fritzpowerline) - [FritzSmart
     - deutschland: [FRITZ.Box_5690-08.51.image](https://download.avm.de/fritzbox/fritzbox-5690/deutschland/fritz.os/FRITZ.Box_5690-08.51.image)
     - other: [FRITZ.Box_5690-08.51.image](https://download.avm.de/fritzbox/fritzbox-5690/other/fritz.os/FRITZ.Box_5690-08.51.image)
   * fritzbox-5690-pro/
-    - deutschland: [FRITZ.Box_5690_Pro-08.51.image](https://download.avm.de/fritzbox/fritzbox-5690-pro/deutschland/fritz.os/FRITZ.Box_5690_Pro-08.51.image)
-    - other: [FRITZ.Box_5690_Pro-08.51.image](https://download.avm.de/fritzbox/fritzbox-5690-pro/other/fritz.os/FRITZ.Box_5690_Pro-08.51.image)
+    - deutschland: [FRITZ.Box_5690_Pro-08.55-Release.image](https://download.avm.de/fritzbox/fritzbox-5690-pro/deutschland/fritz.os/FRITZ.Box_5690_Pro-08.55-Release.image)
+    - other: [FRITZ.Box_5690_Pro-08.55-Release.image](https://download.avm.de/fritzbox/fritzbox-5690-pro/other/fritz.os/FRITZ.Box_5690_Pro-08.55-Release.image)
   * fritzbox-5690-xgs/
     - deutschland: [FRITZ.Box_5690_XGS-08.51.image](https://download.avm.de/fritzbox/fritzbox-5690-xgs/deutschland/fritz.os/FRITZ.Box_5690_XGS-08.51.image)
     - other: [FRITZ.Box_5690_XGS-08.51.image](https://download.avm.de/fritzbox/fritzbox-5690-xgs/other/fritz.os/FRITZ.Box_5690_XGS-08.51.image)
@@ -196,11 +196,11 @@ Content: [FritzBox](#fritzbox) - [FritzPowerline](#fritzpowerline) - [FritzSmart
   * fritzbox-7620/
     - deutschland: [FRITZ.Box_7620-08.51.image](https://download.avm.de/fritzbox/fritzbox-7620/deutschland/fritz.os/FRITZ.Box_7620-08.51.image)
   * fritzbox-7630/
-    - deutschland: [FRITZ.Box_7630-08.51.image](https://download.avm.de/fritzbox/fritzbox-7630/deutschland/fritz.os/FRITZ.Box_7630-08.51.image)
-    - other: [FRITZ.Box_7630-08.51.image](https://download.avm.de/fritzbox/fritzbox-7630/other/fritz.os/FRITZ.Box_7630-08.51.image)
+    - deutschland: [FRITZ.Box_7630-08.55.image](https://download.avm.de/fritzbox/fritzbox-7630/deutschland/fritz.os/FRITZ.Box_7630-08.55.image)
+    - other: [FRITZ.Box_7630-08.55.image](https://download.avm.de/fritzbox/fritzbox-7630/other/fritz.os/FRITZ.Box_7630-08.55.image)
   * fritzbox-7630-b/
-    - deutschland: [FRITZ.Box_7630_B-08.51.image](https://download.avm.de/fritzbox/fritzbox-7630-b/deutschland/fritz.os/FRITZ.Box_7630_B-08.51.image)
-    - other: [FRITZ.Box_7630_B-08.51.image](https://download.avm.de/fritzbox/fritzbox-7630-b/other/fritz.os/FRITZ.Box_7630_B-08.51.image)
+    - deutschland: [FRITZ.Box_7630_B-08.55.image](https://download.avm.de/fritzbox/fritzbox-7630-b/deutschland/fritz.os/FRITZ.Box_7630_B-08.55.image)
+    - other: [FRITZ.Box_7630_B-08.55.image](https://download.avm.de/fritzbox/fritzbox-7630-b/other/fritz.os/FRITZ.Box_7630_B-08.55.image)
   * fritzbox-7632/
     - deutschland: [FRITZ.Box_7632-08.51.image](https://download.avm.de/fritzbox/fritzbox-7632/deutschland/fritz.os/FRITZ.Box_7632-08.51.image)
     - other: [FRITZ.Box_7632-08.51.image](https://download.avm.de/fritzbox/fritzbox-7632/other/fritz.os/FRITZ.Box_7632-08.51.image)
