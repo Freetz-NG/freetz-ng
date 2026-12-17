@@ -37,7 +37,7 @@ echo "<input type='hidden' name='subpage' value='$(html "$subpage")'>"
 echo '</form>'
 
 if [ "$MOD_HTTPD_SECURE" == "yes" ]; then
-	echo "<p id='login_https' hidden><font color=red><a href='https://freetz-ng.github.io/freetz-ng/make/mod/#https-erzwingen' target='_blank'>$(lang de:"Anmeldung ben&ouml;tigt HTTPS!" en:"Login requires HTTPS!")</a></font></p>"
+	echo "<p id='login_https' hidden><a href='https://freetz-ng.github.io/freetz-ng/make/mod/#https-erzwingen' target='_blank'><font color=red>$(lang de:"Anmeldung ben&ouml;tigt HTTPS!" en:"Login requires HTTPS!")</font></a></p>"
 	echo "<script>if (location.protocol != 'https:') {document.getElementById('login_https').hidden=false; document.getElementById('inp_pw').disabled=true; document.getElementById('id_go').disabled=true;}</script>"
 fi
 echo "<script> document.getElementById(\"inp_pw\").focus(); </script>"
