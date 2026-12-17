@@ -168,7 +168,7 @@
 +    {
 +        .names = { "Freetz-NG", "Freetz" },
 +        .lines =
-+            "\n\n\n\n"
++            "\n\n"
 +            "$1         Freetz\n"
 +            "\n"
 +            "$1  ███╗   ██╗ ██████╗\n"
