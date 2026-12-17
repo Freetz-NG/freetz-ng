@@ -5,7 +5,7 @@
  host_triplet = @host@
  TESTS = $(am__EXEEXT_6) $(am__EXEEXT_7) RunTest $(am__append_43)
 -bin_PROGRAMS = $(am__EXEEXT_1) pcre2test$(EXEEXT)
-+bin_PROGRAMS = $(am__EXEEXT_1)
++bin_PROGRAMS =
  noinst_PROGRAMS = $(am__EXEEXT_2) $(am__EXEEXT_3) $(am__EXEEXT_4) \
 -	$(am__EXEEXT_5) $(am__EXEEXT_6) $(am__EXEEXT_7)
 +	$(am__EXEEXT_5)
