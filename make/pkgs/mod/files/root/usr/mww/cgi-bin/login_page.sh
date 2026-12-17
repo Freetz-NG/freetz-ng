@@ -9,7 +9,8 @@ echo "$SENDSID#${login_ip-$REMOTE_ADDR}" > "/tmp/.webcfg.${_CGI_CSRF_SCOPE:-defa
 
 # Schicken wir dem Browser eine SessionID, gueltig fuer alle Pfade. Dazu nicht
 # via JS auslesbar und nicht mitsenden bei Anfragen anderer Websites ans Webif.
-echo "Set-Cookie: SID=$SENDSID; Path=/; HttpOnly; SameSite=Strict"
+[ "$MOD_HTTPD_SECURE" == "yes" ] && SECURE="; Secure" || SECURE=""
+echo "Set-Cookie: SID=$SENDSID; Path=/; HttpOnly; SameSite=Strict$SECURE"
 echo 'X-Freetz-Login-Required: 1'
 echo 'Cache-Control: no-store'
 
