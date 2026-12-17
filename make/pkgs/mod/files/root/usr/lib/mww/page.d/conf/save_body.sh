@@ -199,6 +199,7 @@ if [ -r "/mod/etc/default.$package/$package.cfg" ]; then
 		modconf default "$package"
 		echo 'done.'
 	fi
+	[ "$package" == "mod" ] && [ "${MOD_HTTPD_SECURE:-no}" != "$(modconf value MOD_HTTPD_SECURE mod)" ] && mod-sessions erase # invalidate sessions after https-force switch
 	echo
 	{
 		apply_changes start "$package"

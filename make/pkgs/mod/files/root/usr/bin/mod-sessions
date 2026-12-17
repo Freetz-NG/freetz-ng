@@ -2,6 +2,10 @@
 
 [ -r /mod/etc/conf/mod.cfg ] && . /mod/etc/conf/mod.cfg
 
+erase() {
+	rm -f /tmp/.webcfg."${_CGI_CSRF_SCOPE:-mod}".*.sid  /tmp/.webcfg."${_CGI_CSRF_SCOPE:-mod}".*.tmp
+}
+
 clean() {
 	[ "$MOD_HTTPD_TIMEOUT" -gt 0 ] 2>/dev/null || return 0
 	local cutoff file mtime
@@ -61,11 +65,12 @@ show() {
 }
 
 usage() {
-	echo "Usage: ${0##*/} <c|clean|s|show|r|redacted>" >&2
+	echo "Usage: ${0##*/} <e|erase|c|clean|s|show|r|redacted>" >&2
 	exit 1
 }
 
 case "$1" in
+	e|erase)	erase ;;
 	c|clean)	clean ;;
 	s|show)		show ;;
 	r|redacted)	show redacted ;;
