@@ -11,6 +11,7 @@ echo "$SENDSID#${login_ip-$REMOTE_ADDR}" > "/tmp/.webcfg.${_CGI_CSRF_SCOPE:-defa
 # via JS auslesbar und nicht mitsenden bei Anfragen anderer Websites ans Webif.
 echo "Set-Cookie: SID=$SENDSID; Path=/; HttpOnly; SameSite=Strict"
 echo 'X-Freetz-Login-Required: 1'
+echo 'Cache-Control: no-store'
 
 cgi_begin "$(lang de:"Anmelden" en:"Login")"
 echo '<div style="text-align: center;">'
