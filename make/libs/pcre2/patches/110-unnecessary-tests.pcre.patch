@@ -1,29 +1,29 @@
 --- configure
 +++ configure
-@@ -16772,6 +16772,7 @@
- rm -f core conftest.err conftest.$ac_objext conftest.beam \
-     conftest$ac_exeext conftest.$ac_ext
+@@ -17966,6 +17966,7 @@
+ ac_compiler_gnu=$ac_cv_c_compiler_gnu
  
-+if test "$enable_pcregrep_libz" = "yes"; then
+ 
++if test "$enable_pcre2grep_libz" = "yes"; then
  # Check for the availability of libz (aka zlib)
  
         for ac_header in zlib.h
-@@ -16823,8 +16824,10 @@
+@@ -18025,8 +18026,10 @@
  then :
    HAVE_LIBZ=1
  fi
 +fi
  
  
-+if test "$enable_pcregrep_libbz2" = "yes"; then
++if test "$enable_pcre2grep_libbz2" = "yes"; then
  # Check for the availability of libbz2. Originally we just used AC_CHECK_LIB,
  # as for libz. However, this had the following problem, diagnosed and fixed by
  # a user:
-@@ -16885,6 +16888,7 @@
- rm -f core conftest.err conftest.$ac_objext conftest.beam \
-     conftest$ac_exeext conftest.$ac_ext
- LIBS="$OLD_LIBS"
+@@ -18112,6 +18115,7 @@
+ ac_compile='$CC -c $CFLAGS $CPPFLAGS conftest.$ac_ext >&5'
+ ac_link='$CC -o conftest$ac_exeext $CFLAGS $CPPFLAGS $LDFLAGS conftest.$ac_ext $LIBS >&5'
+ ac_compiler_gnu=$ac_cv_c_compiler_gnu
 +fi
  
- # Check for the availability of libreadline
  
+ # Check for the availability of libreadline

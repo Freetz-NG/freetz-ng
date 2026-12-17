@@ -190,7 +190,7 @@ Latest changes
     * libzip 1.12.1
     * lz4 1.11.1
     * MbedTLS 2.7.19/2.28.10/3.6.8
-    * pcre2 10.49
+    * pcre2 10.50
     * utf8proc 2.12.0
     * zlib 1.4
 

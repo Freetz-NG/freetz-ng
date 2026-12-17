@@ -1,0 +1,14 @@
+--- Makefile.in
++++ Makefile.in
+@@ -96,9 +96,9 @@
+ build_triplet = @build@
+ host_triplet = @host@
+ TESTS = $(am__EXEEXT_6) $(am__EXEEXT_7) RunTest $(am__append_43)
+-bin_PROGRAMS = $(am__EXEEXT_1) pcre2test$(EXEEXT)
++bin_PROGRAMS = $(am__EXEEXT_1)
+ noinst_PROGRAMS = $(am__EXEEXT_2) $(am__EXEEXT_3) $(am__EXEEXT_4) \
+-	$(am__EXEEXT_5) $(am__EXEEXT_6) $(am__EXEEXT_7)
++	$(am__EXEEXT_5)
+ @WITH_REBUILD_CHARTABLES_TRUE@am__append_1 = pcre2_dftables
+ @WITH_PCRE2_8_TRUE@am__append_2 = libpcre2-8.la
+ @WITH_PCRE2_16_TRUE@am__append_3 = libpcre2-16.la

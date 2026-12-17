@@ -1,12 +1,13 @@
 --- Makefile.in
 +++ Makefile.in
-@@ -3882,8 +3882,8 @@
+@@ -4096,9 +4096,9 @@
  
  info-am:
  
 -install-data-am: install-dist_docDATA install-dist_htmlDATA \
--	install-includeHEADERS install-man \
 +install-data-am: \
+ 	install-dist_htmlcssDATA install-dist_htmlimagesDATA \
+-	install-includeHEADERS install-man \
 +	install-includeHEADERS \
  	install-nodist_includeHEADERS install-pkgconfigDATA
  

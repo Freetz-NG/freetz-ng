@@ -37,10 +37,10 @@
    ;;
  esac
  
-@@ -79,15 +81,15 @@
-       echo @PACKAGE_VERSION@
+@@ -80,16 +82,16 @@
        ;;
      --cflags)
+       includes=
 -      if test @includedir@ != /usr/include ; then
 -        includes=-I@includedir@
 +      if test ${includedir} != /usr/include ; then
@@ -50,6 +50,7 @@
        ;;
      --cflags-posix)
        if test @enable_pcre2_8@ = yes ; then
+         includes=
 -        if test @includedir@ != /usr/include ; then
 -          includes=-I@includedir@
 +        if test ${includedir} != /usr/include ; then
