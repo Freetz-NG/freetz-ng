@@ -13,7 +13,7 @@ echo "<div id='result'>"
 ( source "$HANDLER_DIR/save_body.sh" )
 echo "</div>"
 
-if [ "$PACKAGE" != mod ] || [ "$MOD_HTTPD_NEWLOGIN" == "$(modconf value MOD_HTTPD_NEWLOGIN mod)" ]; then
+if [ "$PACKAGE" != mod ] || { [ "$MOD_HTTPD_NEWLOGIN" == "$(modconf value MOD_HTTPD_NEWLOGIN mod)" ] && [ "${MOD_HTTPD_SECURE:-no}" == "$(modconf value MOD_HTTPD_SECURE mod)" ]; }; then
 	( source "$HANDLER_DIR/edit_body.sh" )
 fi
 
