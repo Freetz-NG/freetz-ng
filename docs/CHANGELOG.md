@@ -132,7 +132,7 @@ Latest changes
     * HAProxy 2.6.35
     * htpdate 2.1.0
     * ImageMagick 7.1.0-62/7.1.2-38
-    * iPerf3 3.3/3.22.1
+    * iPerf3 3.3/3.22.2
     * lsof 4.99.7
     * LAME 4.0
     * Lua 5.1.5/5.5.1
