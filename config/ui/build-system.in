@@ -14,7 +14,7 @@ menu "Build system options"
 
 	config FREETZ_MENUCONFIG_NEWS261129
 		bool "Hide news 2026-11-29"
-		default n
+		default y
 
 	config FREETZ_MENUCONFIG_REVISION
 		bool "Show revision info in menuconfig"
