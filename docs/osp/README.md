@@ -597,8 +597,6 @@ Content: [FritzBox](#fritzbox) - [FritzDect](#fritzdect) - [FritzPowerline](#fri
   * fritzbox-7630/
     - [source-files-FRITZ.Box_7630-08.25.tar.gz](https://osp.avm.de/fritzbox/fritzbox-7630/source-files-FRITZ.Box_7630-08.25.tar.gz)
     - [source-files-FRITZ.Box_7630-08.51.tar.gz](https://osp.avm.de/fritzbox/fritzbox-7630/source-files-FRITZ.Box_7630-08.51.tar.gz)
-  * fritzbox-7630-b/
-    - [source-files-FRITZ.Box_7630_B-08.51.tar.gz](https://osp.avm.de/fritzbox/fritzbox-7630-b/source-files-FRITZ.Box_7630_B-08.51.tar.gz)
   * fritzbox-7632/
     - [source-files-FRITZ.Box_7632-08.25.tar.gz](https://osp.avm.de/fritzbox/fritzbox-7632/source-files-FRITZ.Box_7632-08.25.tar.gz)
     - [source-files-FRITZ.Box_7632-08.51.tar.gz](https://osp.avm.de/fritzbox/fritzbox-7632/source-files-FRITZ.Box_7632-08.51.tar.gz)
