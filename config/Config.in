@@ -4,8 +4,6 @@ config FREETZ_HAVE_DOT_CONFIG
 	bool
 	default y
 
-source "config/ui/news.in"
-
 comment "Freetz revision ------------------------------------------"
 	depends on FREETZ_MENUCONFIG_REVISION
 comment " $(shell,tools/freetz_revision 2>&1)"
