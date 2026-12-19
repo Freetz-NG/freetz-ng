@@ -50,6 +50,7 @@ config FREETZ_KERNEL_AVMDIFF_AVAILABLE
 	def_bool y
 	depends on !(FREETZ_KERNEL_VERSION_4_1_38   && FREETZ_AVM_SOURCE_FOR_SYSTEM_TYPE_BCM63138)                                  # 07_1X-final  7581+7582           (07.18)
 	depends on !(FREETZ_KERNEL_VERSION_4_4_60   && FREETZ_AVM_SOURCE_FOR_SYSTEM_TYPE_MAPLE)                                     # 07_2X-final  7510+1209           (07.30)
+	depends on !(FREETZ_KERNEL_VERSION_5_4_302  && !FREETZ_TYPE_5630_NIX && !FREETZ_TYPE_5630_XGS && !FREETZ_TYPE_5690_XGS)     # 08_5X-final  CVE-2026-98432      (08.55)
 	help
 		There are corrupt or no avm sources at all of this kernel version and thus no avmdiff, so unpatched vanilla is used.
 
