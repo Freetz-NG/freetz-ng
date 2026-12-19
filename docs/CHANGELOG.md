@@ -146,7 +146,7 @@ Latest changes
     * OpenVPN 2.4.12/2.5.11/2.6.24/2.7.10
     * Patchelf 0.19.3
     * PCP/NAT-PMP client 1.0.0
-    * PCSC-lite 1.9.5/2.5.3
+    * PCSC-lite 1.9.5/2.5.5
     * PHP 5.6.40/8.2.37/8.3.38/8.4.29/8.5.14/8.6.1
     * Privoxy 4.2.0
     * procps-ng 4.0.7
