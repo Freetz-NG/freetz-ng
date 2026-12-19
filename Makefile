@@ -298,8 +298,8 @@ endif
 endif
 # check ubuntu for uutils' coreutils
 ifeq ($(shell ls --version | grep -q uutils && echo y),y)
-$(warning You have uutils-coreutils installed. The build may fail!)
-$(warning If you encounter issues, run: apt remove --allow-remove-essential coreutils-from-uutils)
+$(info You have uutils-coreutils installed. The build may fail!)
+$(info If you encounter issues, run: apt remove --allow-remove-essential coreutils-from-uutils)
 endif
 # check cpu for x86_64
 ifneq ($(shell uname -m),x86_64)
