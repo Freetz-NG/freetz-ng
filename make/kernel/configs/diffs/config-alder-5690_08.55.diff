@@ -1,0 +1,35 @@
+--- avm/config-alder-5690_08.55
++++ freetz/config-alder-5690_08.55
+@@ -4,12 +4,11 @@
+ #
+ 
+ #
+-# Compiler: arm-buildroot-linux-musleabi-gcc.br_real (Buildroot -g80f0b795) 8.4.0
++# Compiler: arm-unknown-linux-gnueabi-gcc (GCC) 8.4.0
+ #
+ CONFIG_CC_IS_GCC=y
+ CONFIG_GCC_VERSION=80400
+ CONFIG_CLANG_VERSION=0
+-CONFIG_CC_CAN_LINK=y
+ CONFIG_CC_HAS_ASM_GOTO=y
+ CONFIG_CC_HAS_ASM_INLINE=y
+ CONFIG_IRQ_WORK=y
+@@ -664,8 +663,9 @@
+ CONFIG_ARCH_HAS_GCOV_PROFILE_ALL=y
+ # end of GCOV-based kernel profiling
+ 
+-CONFIG_PLUGIN_HOSTCC=""
++CONFIG_PLUGIN_HOSTCC="g++"
+ CONFIG_HAVE_GCC_PLUGINS=y
++# CONFIG_GCC_PLUGINS is not set
+ # end of General architecture-dependent options
+ 
+ CONFIG_RT_MUTEXES=y
+@@ -2621,7 +2621,6 @@
+ CONFIG_TFFS_PANIC_LOG_ID=96
+ CONFIG_TFFS_USER_LOG=y
+ # CONFIG_TFFS_COMPANION_UARTLOG is not set
+-CONFIG_TFFS_SYSCTL_DEPRECATED=y
+ # end of TFFS
+ 
+ CONFIG_TTY=y
