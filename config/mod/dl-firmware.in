@@ -386,11 +386,11 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Repeater_1200_AX-07.31.image"                                                  if FREETZ_TYPE_1200_W6_V1                        && FREETZ_TYPE_FIRMWARE_07_2X
 	default "FRITZ.Repeater_1200_AX-07.58.image"                                                  if FREETZ_TYPE_1200_W6_V1                        && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Repeater_1200_AX-08.25.image"                                                  if FREETZ_TYPE_1200_W6_V1                        && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Repeater_1200_AX-08.51.image"                                                  if FREETZ_TYPE_1200_W6_V1                        && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Repeater_1200_AX-08.55.image"                                                  if FREETZ_TYPE_1200_W6_V1                        && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Repeater_1200_AX_v2-08.03.image"                                               if FREETZ_TYPE_1200_W6_V2                        && FREETZ_TYPE_FIRMWARE_08_0X
 	default "FRITZ.Repeater_1200_AX_v2-08.26.image"                                               if FREETZ_TYPE_1200_W6_V2                        && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Repeater_1200_AX_v2-08.51.image"                                               if FREETZ_TYPE_1200_W6_V2                        && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Repeater_1200_AX_v2-08.55.image"                                               if FREETZ_TYPE_1200_W6_V2                        && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Powerline_1240E.06.92.image"                                                   if FREETZ_TYPE_1240_W5                           && FREETZ_TYPE_FIRMWARE_06_9X
 	default "FRITZ.Powerline_1240E.150.07.01.image"                                               if FREETZ_TYPE_1240_W5                           && FREETZ_TYPE_FIRMWARE_07_0X
@@ -452,7 +452,7 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Repeater_3000_AX-07.58.image"                                                  if FREETZ_TYPE_3000_W6                           && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Repeater_3000_AX-08.03.image"                                                  if FREETZ_TYPE_3000_W6                           && FREETZ_TYPE_FIRMWARE_08_0X
 	default "FRITZ.Repeater_3000_AX-08.26.image"                                                  if FREETZ_TYPE_3000_W6                           && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Repeater_3000_AX-08.51.image"                                                  if FREETZ_TYPE_3000_W6                           && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Repeater_3000_AX-08.55.image"                                                  if FREETZ_TYPE_3000_W6                           && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "fritz.box_wlan_3030.21.04.34.image"                                                  if FREETZ_TYPE_3030                              && FREETZ_TYPE_FIRMWARE_04_XX
 	#
@@ -509,7 +509,7 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Box_4050-07.58.image"                                                          if FREETZ_TYPE_4050                              && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Box_4050-08.02.image"                                                          if FREETZ_TYPE_4050                              && FREETZ_TYPE_FIRMWARE_08_0X
 	default "FRITZ.Box_4050-08.25.image"                                                          if FREETZ_TYPE_4050                              && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Box_4050-08.51.image"                                                          if FREETZ_TYPE_4050                              && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Box_4050-08.55.image"                                                          if FREETZ_TYPE_4050                              && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Box_4060-07.30.image"                                                          if FREETZ_TYPE_4060                              && FREETZ_TYPE_FIRMWARE_07_2X
 	default "FRITZ.Box_4060-07.59.image"                                                          if FREETZ_TYPE_4060                              && FREETZ_TYPE_FIRMWARE_07_5X
@@ -517,7 +517,7 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Box_4060-08.25.image"                                                          if FREETZ_TYPE_4060                              && FREETZ_TYPE_FIRMWARE_08_2X
 	#
 	default "FRITZ.Box_4630-08.25.image"                                                          if FREETZ_TYPE_4630                              && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Box_4630-08.51.image"                                                          if FREETZ_TYPE_4630                              && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Box_4630-08.55.image"                                                          if FREETZ_TYPE_4630                              && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Box_4690-08.03.image"                                                          if FREETZ_TYPE_4690                              && FREETZ_TYPE_FIRMWARE_08_0X
 	default "FRITZ.Box_4690-08.25.image"                                                          if FREETZ_TYPE_4690                              && FREETZ_TYPE_FIRMWARE_08_2X
@@ -562,7 +562,7 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Box_5690_Pro-07.62.image"                                                      if FREETZ_TYPE_5690_PRO                          && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Box_5690_Pro-08.03.image"                                                      if FREETZ_TYPE_5690_PRO                          && FREETZ_TYPE_FIRMWARE_08_0X
 	default "FRITZ.Box_5690_Pro-08.25.image"                                                      if FREETZ_TYPE_5690_PRO                          && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Box_5690_Pro-08.51.image"                                                      if FREETZ_TYPE_5690_PRO                          && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Box_5690_Pro-08.55.image"                                                      if FREETZ_TYPE_5690_PRO                          && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Box_5690_XGS-08.25.image"                                                      if FREETZ_TYPE_5690_XGS                          && FREETZ_TYPE_FIRMWARE_08_2X
 	default "FRITZ.Box_5690_XGS-08.51.image"                                                      if FREETZ_TYPE_5690_XGS                          && FREETZ_TYPE_FIRMWARE_08_5X
@@ -570,7 +570,7 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Repeater_6000-07.31-V2.image/FRITZ.Repeater_6000-07.31.image"                  if FREETZ_TYPE_6000                              && FREETZ_TYPE_FIRMWARE_07_2X
 	default "FRITZ.Repeater_6000-07.58.image"                                                     if FREETZ_TYPE_6000                              && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Repeater_6000-08.25.image"                                                     if FREETZ_TYPE_6000                              && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Repeater_6000-08.51.image"                                                     if FREETZ_TYPE_6000                              && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Repeater_6000-08.55.image"                                                     if FREETZ_TYPE_6000                              && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Box_6320_Cable.104.06.03.image"                                                if FREETZ_TYPE_6320_V1                           && FREETZ_TYPE_FIRMWARE_06_0X
 	#
@@ -890,21 +890,21 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Box_7590-07.59.image"                                                          if FREETZ_TYPE_7590_W5                           && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Box_7590-08.03.image"                                                          if FREETZ_TYPE_7590_W5                           && FREETZ_TYPE_FIRMWARE_08_0X
 	default "FRITZ.Box_7590-08.25.image"                                                          if FREETZ_TYPE_7590_W5                           && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Box_7590-08.51.image"                                                          if FREETZ_TYPE_7590_W5                           && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Box_7590-08.55.image"                                                          if FREETZ_TYPE_7590_W5                           && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Box_7590_AX-07.31.image"                                                       if FREETZ_TYPE_7590_W6                           && FREETZ_TYPE_FIRMWARE_07_2X
 	default "FRITZ.Box_7590_AX-07.57.image"                                                       if FREETZ_TYPE_7590_W6                           && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Box_7590_AX-08.02.image"                                                       if FREETZ_TYPE_7590_W6                           && FREETZ_TYPE_FIRMWARE_08_0X
 	default "FRITZ.Box_7590_AX-08.25.image"                                                       if FREETZ_TYPE_7590_W6                           && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Box_7590_AX-08.51.image"                                                       if FREETZ_TYPE_7590_W6                           && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Box_7590_AX-08.55.image"                                                       if FREETZ_TYPE_7590_W6                           && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Box_7620-08.26.image"                                                          if FREETZ_TYPE_7620                              && FREETZ_TYPE_FIRMWARE_08_2X
 	default "FRITZ.Box_7620-08.51.image"                                                          if FREETZ_TYPE_7620                              && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Box_7630-08.25.image"                                                          if FREETZ_TYPE_7630_V1                           && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Box_7630-08.51.image"                                                          if FREETZ_TYPE_7630_V1                           && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Box_7630-08.55.image"                                                          if FREETZ_TYPE_7630_V1                           && FREETZ_TYPE_FIRMWARE_08_5X
 	#
-	default "FRITZ.Box_7630_B-08.51.image"                                                        if FREETZ_TYPE_7630_V2                           && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Box_7630_B-08.55.image"                                                        if FREETZ_TYPE_7630_V2                           && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Box_7632-08.25.image"                                                          if FREETZ_TYPE_7632                              && FREETZ_TYPE_FIRMWARE_08_2X
 	default "FRITZ.Box_7632-08.51.image"                                                          if FREETZ_TYPE_7632                              && FREETZ_TYPE_FIRMWARE_08_5X
@@ -916,9 +916,9 @@ config FREETZ_DL_SOURCE
 	default "FRITZ.Box_7690-07.62.image"                                                          if FREETZ_TYPE_7690                              && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Box_7690-08.02.image"                                                          if FREETZ_TYPE_7690                              && FREETZ_TYPE_FIRMWARE_08_0X
 	default "FRITZ.Box_7690-08.25.image"                                                          if FREETZ_TYPE_7690                              && FREETZ_TYPE_FIRMWARE_08_2X
-	default "FRITZ.Box_7690-08.51.image"                                                          if FREETZ_TYPE_7690                              && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Box_7690-08.55.image"                                                          if FREETZ_TYPE_7690                              && FREETZ_TYPE_FIRMWARE_08_5X
 	#
-	default "FRITZ.Box_DSL_Fiber_7-90-08.51-V2.image/FRITZ.Box_DSL_Fiber_7-90-08.51.image"        if FREETZ_TYPE_7695                              && FREETZ_TYPE_FIRMWARE_08_5X
+	default "FRITZ.Box_DSL_Fiber_7-90-08.55.image"                                                if FREETZ_TYPE_7695                              && FREETZ_TYPE_FIRMWARE_08_5X
 	#
 	default "FRITZ.Smart_Gateway-07.63-Release.image"                                             if FREETZ_TYPE_GATE                              && FREETZ_TYPE_FIRMWARE_07_5X
 	default "FRITZ.Smart_Gateway-08.02-Release.image"                                             if FREETZ_TYPE_GATE                              && FREETZ_TYPE_FIRMWARE_08_0X
