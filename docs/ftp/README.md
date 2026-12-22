@@ -280,7 +280,6 @@ Content: [FritzBox](#fritzbox) - [FritzPowerline](#fritzpowerline) - [FritzSmart
     - other: [FRITZ.Repeater_1200-08.25.image](https://download.avm.de/fritzwlan/fritzrepeater-1200/other/fritz.os/FRITZ.Repeater_1200-08.25.image)
   * fritzrepeater-1200-ax/
     - deutschland: [FRITZ.Repeater_1200_AX-08.55.image](https://download.avm.de/fritzwlan/fritzrepeater-1200-ax/deutschland/fritz.os/FRITZ.Repeater_1200_AX-08.55.image)
-    - deutschland-recover: [FRITZ.Repeater_1200_AX-08.55.image](https://download.avm.de/fritzwlan/fritzrepeater-1200-ax/deutschland/recover/FRITZ.Repeater_1200_AX-08.55.image)
     - other: [FRITZ.Repeater_1200_AX-08.55.image](https://download.avm.de/fritzwlan/fritzrepeater-1200-ax/other/fritz.os/FRITZ.Repeater_1200_AX-08.55.image)
   * fritzrepeater-1610-outdoor/
     - deutschland: [FRITZ.Repeater_1610_Outdoor-08.51.image](https://download.avm.de/fritzwlan/fritzrepeater-1610-outdoor/deutschland/fritz.os/FRITZ.Repeater_1610_Outdoor-08.51.image)
