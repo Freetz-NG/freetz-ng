@@ -13,6 +13,8 @@ $(PKG)_TARGET_BINARY:=$($(PKG)_TARGET_DIR)/libffi.so.$($(PKG)_LIB_VERSION)
 
 $(PKG)_DEPENDS_ON += wget-host
 
+$(PKG)_CONFIGURE_PRE_CMDS += $(AUTORECONF)
+
 $(PKG)_CONFIGURE_OPTIONS += --enable-shared
 $(PKG)_CONFIGURE_OPTIONS += --enable-static
 $(PKG)_CONFIGURE_OPTIONS += --disable-docs
