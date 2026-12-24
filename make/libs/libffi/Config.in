@@ -1,5 +1,6 @@
 config FREETZ_LIB_libffi
 	bool "libffi (libffi.so)"
+	select FREETZ_LIB_libpthread if FREETZ_TARGET_UCLIBC_HAS_multiple_libs
 	help
 		libffi is a library that really only provides the lowest, machine
 		dependent layer of a fully featured foreign function interface. A layer
