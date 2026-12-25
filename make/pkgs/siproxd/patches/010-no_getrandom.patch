@@ -1,0 +1,47 @@
+--- config.h.in
++++ config.h.in
+@@ -109,6 +109,9 @@
+ /* Define to 1 if you have the `getpwnam' function. */
+ #undef HAVE_GETPWNAM
+ 
++/* Define to 1 if you have the `getrandom' function. */
++#undef HAVE_GETRANDOM
++
+ /* Define to 1 if you have the `getuid' function. */
+ #undef HAVE_GETUID
+ 
+--- configure
++++ configure
+@@ -15036,7 +15036,7 @@
+ fi
+ done
+ 
+-for ac_func in socket bind select read send sendto fcntl
++for ac_func in socket bind select read send sendto fcntl getrandom
+ do :
+   as_ac_var=`$as_echo "ac_cv_func_$ac_func" | $as_tr_sh`
+ ac_fn_c_check_func "$LINENO" "$ac_func" "$as_ac_var"
+--- src/auth.c
++++ src/auth.c
+@@ -26,7 +26,9 @@
+ #include <string.h>
+ 
+ #include <sys/time.h>
++#ifdef HAVE_GETRANDOM
+ #include <sys/random.h>
++#endif
+ 
+ #include <netinet/in.h>
+ 
+@@ -131,7 +133,11 @@
+    int i;
+ 
+    /* Use POSIX getrandom() - available since POSIX.1-2013 */
++#ifdef HAVE_GETRANDOM
+    if (getrandom(random_bytes, sizeof(random_bytes), 0) == sizeof(random_bytes)) {
++#else
++   if (0) {
++#endif
+       nonce[0] = '"';
+       /* Convert to hex string */
+       for (i = 0; i < 16; i++) {
