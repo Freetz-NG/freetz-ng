@@ -23,11 +23,8 @@ $(PKG)_EXCLUDED += $(patsubst %,$($(PKG)_DEST_DIR)$($(PKG)_MODULES_DIR)/plugin_%
 $(PKG)_EXCLUDED += $(patsubst %,$($(PKG)_DEST_DIR)$($(PKG)_MODULES_DIR)/plugin_%.la,$(filter-out $($(PKG)_MODULES),$($(PKG)_MODULES_ALL)))
 
 $(PKG)_DEPENDS_ON += libosip2 libtool
-$(PKG)_DEPENDS_ON += config-host
 
-$(PKG)_CONFIGURE_PRE_CMDS += $(call PKG_UPDATE_CONFIGS,./scripts/)
 $(PKG)_CONFIGURE_PRE_CMDS += $(call PKG_PREVENT_RPATH_HARDCODING,./configure)
-
 # plugin_blacklist  needs sqlite, dont use it
 $(PKG)_CONFIGURE_PRE_CMDS += $(SED) -i -e 's|plugin_blacklist\.la||g' src/Makefile.in;
 
