@@ -1,6 +1,6 @@
 --- src/client.c
 +++ src/client.c
-@@ -1029,8 +1029,78 @@ NOEXPORT void print_cipher(CLI *c) { /* print negotiated cipher */
+@@ -1047,8 +1047,78 @@
  #endif
  }
  
@@ -79,7 +79,7 @@
      int timeout; /* s_poll_wait timeout in seconds */
      int pending; /* either processed on unprocessed TLS data */
  #if OPENSSL_VERSION_NUMBER >= 0x10100000L && !defined(LIBRESSL_VERSION_NUMBER)
-@@ -1074,7 +1144,8 @@ NOEXPORT void transfer_tcp(CLI *c) {
+@@ -1092,7 +1162,8 @@
          if(sock_open_rd && c->sock_ptr<(size_t)BUFFSIZE)
              s_poll_add(c->fds, c->sock_rfd->fd, 1, 0);
          if(sock_open_wr) /* always watch HUP/ERR on a socket open for write */
@@ -89,7 +89,7 @@
          /* poll TLS file descriptors unless TLS shutdown was completed */
          if(SSL_get_shutdown(c->ssl)!=
                  (SSL_SENT_SHUTDOWN|SSL_RECEIVED_SHUTDOWN)) {
-@@ -1201,7 +1272,7 @@ NOEXPORT void transfer_tcp(CLI *c) {
+@@ -1219,7 +1290,7 @@
          }
  
          /****************************** write to socket */
@@ -98,7 +98,7 @@
              ssize_t num=writesocket(c->sock_wfd->fd, c->ssl_buff, c->ssl_ptr);
              switch(num) {
              case -1: /* error */
-@@ -1313,18 +1384,27 @@ NOEXPORT void transfer_tcp(CLI *c) {
+@@ -1331,7 +1402,9 @@
                  /* it may be possible to read some pending data after
                   * writesocket() above made some room in c->ssl_buff */
                  (read_wants_write && ssl_can_wr)) {
@@ -109,11 +109,7 @@
              int read_len=(int)available;
              int num=SSL_read(c->ssl, c->ssl_buff+c->ssl_ptr, read_len);
  
-             read_wants_read=0;
-             read_wants_write=0;
-             switch(err=SSL_get_error(c->ssl, num)) {
-             case SSL_ERROR_NONE:
-                 if(num==0) { /* nothing was read: ignore */
+@@ -1343,6 +1416,13 @@
                      s_log(LOG_DEBUG, "SSL_read returned 0");
                  } else {
                      c->ssl_ptr+=(size_t)num;
@@ -127,7 +123,7 @@
                      watchdog=0; /* data transferred -> reset the watchdog */
                  }
                  break;
-@@ -1446,6 +1526,11 @@ NOEXPORT void transfer_tcp(CLI *c) {
+@@ -1464,6 +1544,11 @@
          }
  
          /****************************** check write shutdown conditions */

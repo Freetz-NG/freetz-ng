@@ -163,6 +163,7 @@ Latest changes
     * Siproxd 0.8.4
     * sispmctl 4.12
     * strace 4.9/5.0/7.4
+    * Stunnel 5.83
     * SQLite 3.40.1/3.55.0
     * Subversion 1.9.12/1.15.0
     * tcpdump 4.99.7

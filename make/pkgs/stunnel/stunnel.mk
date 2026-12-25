@@ -1,6 +1,6 @@
-$(call PKG_INIT_BIN, 5.82)
+$(call PKG_INIT_BIN, 5.83)
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=8e7438ccd6b3a2ab05182d0846e112a56a7f557ecdee40de07bf67820008bef7
+$(PKG)_HASH:=986a39247ba6531a2c5c460cd2f74beb15160e8f3ce452c37ba3622444701ff2
 $(PKG)_SITE:=https://www.stunnel.org/downloads/archive/5.x
 ### WEBSITE:=https://www.stunnel.org/
 ### MANPAGE:=https://www.stunnel.org/static/stunnel.html

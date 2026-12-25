@@ -17,11 +17,10 @@
  
  #define MAX_ERRORS 10
  #define MAX_ERROR_LEN 256
-@@ -213,6 +223,17 @@
- 
+@@ -221,6 +231,17 @@
      /* NOTE: NULL cb_data value indicates a password that is not supposed
       * to be cached, such as a CKA_ALWAYS_AUTHENTICATE PIN in PKCS#11 */
-+
+ 
 +    /* Supply the device password for FRITZ!OS keys loaded via OSSL_STORE. */
 +    if(cb_data && cb_data->prompt_info &&
 +            UI_get_string_type(uis)==UIT_PROMPT &&
@@ -32,10 +31,11 @@
 +        }
 +        return 1; /* OK */
 +    }
- 
++
      /* return the cached password if available */
      if(cb_data && cb_data->password) {
-@@ -1465,19 +1486,31 @@
+         /* Set user_data password */
+@@ -1606,19 +1627,31 @@
      return 0; /* OK */
  }
  
@@ -52,15 +52,13 @@
  
 -    s_log(LOG_INFO, "Loading private key from file: %s", file);
 -    if(file_permissions(file))
--        return 1; /* FAILED */
--
--    /* try the cached value first */
 +	fritzbox_key=is_fritzbox_key(file);
 +
 +    s_log(LOG_INFO, "Loading private%s key from file: %s", (fritzbox_key ? " FRITZ!Box" : ""), file);
 +    if(!fritzbox_key && file_permissions(file))
-+        return 1; /* FAILED */
-+
+         return 1; /* FAILED */
+ 
+-    /* try the cached value first */
      set_prompt(file);
 +    if (fritzbox_key) {
 +      /* read the Fritz!Box key */
