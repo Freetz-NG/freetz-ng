@@ -289,7 +289,7 @@
  
 --- /dev/null
 +++ base/usr/lib/callmonitor/modules/voicemail.sh
-@@ -0,0 +1,463 @@
+@@ -0,0 +1,465 @@
 +require user
 +
 +# AVM TR-064 OnTel, section 5.2, identifies ports 6 and 40-49 as TAM ports.
@@ -374,19 +374,21 @@
 +_voicemail_fetch() (
 +    set -o pipefail
 +    local parser="$CALLMONITOR_LIBDIR/bin/voicemail-xml" mode=${1:-calls}
-+    local run=${2:-} url uri response cache
++    local run=${2:-} url uri rows cache
 +    [ -x "$parser" ] || exit 1
 +    if [ -z "$run" ] || ! read -r uri 2>/dev/null < "$run/list-uri" ||
-+        ! response=$(_voicemail_http "http://127.0.0.1:49000$uri"); then
++        ! rows=$(_voicemail_http "http://127.0.0.1:49000$uri" | "$parser" "$mode"); then
++        # An expired URL returns an empty redirect. The parser rejects it,
++        # but accepts a valid list without calls.
 +        url=$(_voicemail_soap X_AVM-DE_OnTel x_contact GetCallList '' | "$parser" url) || exit 1
 +        uri=$(_voicemail_list_uri calllist.lua "$url") || exit 1
-+        response=$(_voicemail_http "http://127.0.0.1:49000$uri") || exit 1
++        rows=$(_voicemail_http "http://127.0.0.1:49000$uri" | "$parser" "$mode") || exit 1
 +        if [ -n "$run" ] && cache=$(mktemp "$run/list-uri.XXXXXX"); then
 +            printf '%s\n' "$uri" > "$cache" && mv "$cache" "$run/list-uri"
 +            rm -f "$cache"
 +        fi
 +    fi
-+    printf '%s\n' "$response" | "$parser" "$mode"
++    [ -z "$rows" ] || printf '%s\n' "$rows"
 +)
 +
 +_voicemail_pause() {
