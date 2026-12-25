@@ -157,6 +157,7 @@ Latest changes
     * rsync 3.4.1/3.5.2
     * Screen 4.9.1/5.0.3
     * ser2net 3.5.4/4.6.8
+    * Siproxd 0.8.4
     * sispmctl 4.12
     * strace 4.9/5.0/7.4
     * SQLite 3.40.1/3.55.0

@@ -1,6 +1,6 @@
 --- src/siproxd.c
 +++ src/siproxd.c
-@@ -49,7 +49,6 @@
+@@ -48,7 +48,6 @@
     { "debug_level",         TYP_INT4,   &configuration.debuglevel,		{0, NULL} },
     { "debug_port",          TYP_INT4,   &configuration.debugport,		{0, NULL} },
     { "sip_listen_port",     TYP_INT4,   &configuration.sip_listen_port,		{SIP_PORT, NULL} },
@@ -8,7 +8,7 @@
     { "silence_log",         TYP_INT4,   &configuration.silence_log,		{1, NULL} },
     { "if_inbound",          TYP_STRING, &configuration.inbound_if,		{0, NULL} },
     { "if_outbound",         TYP_STRING, &configuration.outbound_if,		{0, NULL} },
-@@ -106,11 +105,13 @@
+@@ -108,11 +107,13 @@
  "       -d, --debug <pattern>      set debug-pattern\n"
  "       -c, --config <cfgfile>     use the specified config file\n"
  "       -p, --pid-file <pidfile>   create pid file <pidfile>\n"
@@ -22,15 +22,15 @@
  #endif
  "";
  
-@@ -144,6 +145,7 @@
+@@ -146,6 +147,7 @@
     int  config_search=1;                /* search the config file */
     int  cmdline_debuglevel=0;
     char *pidfilename=NULL;
 +   int  run_in_foreground=0;
     struct sigaction act;
  
-    log_init();
-@@ -187,13 +189,14 @@
+ /*
+@@ -195,13 +197,14 @@
        {"config", required_argument, NULL, 'c'},
        {"debug", required_argument, NULL, 'd'},
        {"pid-file", required_argument, NULL,'p'},
@@ -47,7 +47,7 @@
  #endif
        switch (ch1) {
        case 'h': /* help */
-@@ -220,6 +223,10 @@
+@@ -228,6 +231,10 @@
           pidfilename = optarg;
           break;
  
@@ -58,7 +58,7 @@
        default:
           DEBUGC(DBCLASS_CONFIG,"no command line options");
           break; 
-@@ -275,7 +282,7 @@
+@@ -286,7 +293,7 @@
  
  
     /* daemonize if requested to */

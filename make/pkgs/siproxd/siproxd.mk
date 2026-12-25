@@ -1,7 +1,11 @@
-$(call PKG_INIT_BIN, 0.8.1)
+$(call PKG_INIT_BIN, 0.8.4)
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=df2df04faf5bdb4980cbdfd5516a47898fc47ca1ebc2c628aa48305b20a09dad
+$(PKG)_HASH:=ad5b9bf24713aed02906507a503ed0c85e26921c9bea63c72adac4a5ee39e416
 $(PKG)_SITE:=@SF/$(pkg)
+### WEBSITE:=https://siproxd.sourceforge.io/
+### MANPAGE:=https://siproxd.sourceforge.io/?op=odoc
+### CHANGES:=https://siproxd.sourceforge.io/?op=changelog
+### CVSREPO:=https://github.com/hb9xar/siproxd
 
 $(PKG)_BINARY_BUILD_DIR := $($(PKG)_DIR)/src/$(pkg)
 $(PKG)_BINARY_TARGET_DIR := $($(PKG)_DEST_DIR)/usr/bin/$(pkg)
@@ -24,15 +28,22 @@ $(PKG)_DEPENDS_ON += config-host
 $(PKG)_CONFIGURE_PRE_CMDS += $(call PKG_UPDATE_CONFIGS,./scripts/)
 $(PKG)_CONFIGURE_PRE_CMDS += $(call PKG_PREVENT_RPATH_HARDCODING,./configure)
 
-# use system libltdl, not the bundled one
-$(PKG)_CONFIGURE_PRE_CMDS += rm -rf libltdl; $(SED) -i -r -e '/^SUBDIRS( )*=/s,libltdl,,g' Makefile.in;
+# plugin_blacklist  needs sqlite, dont use it
+$(PKG)_CONFIGURE_PRE_CMDS += $(SED) -i -e 's|plugin_blacklist\.la||g' src/Makefile.in;
 
+$(PKG)_CONFIGURE_OPTIONS += --without-included-ltdl
 $(PKG)_CONFIGURE_OPTIONS += --with-libosip-prefix="$(TARGET_TOOLCHAIN_STAGING_DIR)/usr"
 $(PKG)_CONFIGURE_OPTIONS += --enable-shared
 $(PKG)_CONFIGURE_OPTIONS += --disable-debug
+$(PKG)_CONFIGURE_OPTIONS += --disable-doc
+
+$(PKG)_CONFIGURE_ENV += ac_cv_lib_resolv_res_query=no
+$(PKG)_CONFIGURE_ENV += ac_cv_lib_resolv___res_query=no
+$(PKG)_CONFIGURE_ENV += ac_cv_header_resolv_h=no
 
 $(PKG)_CFLAGS := $(TARGET_CFLAGS)
 $(PKG)_CFLAGS += -fcommon
+$(PKG)_CFLAGS += -fno-strict-aliasing -ffunction-sections -fdata-sections
 
 
 $(PKG_SOURCE_DOWNLOAD)

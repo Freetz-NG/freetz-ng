@@ -1,6 +1,6 @@
 --- src/siproxd.c
 +++ src/siproxd.c
-@@ -236,6 +236,18 @@
+@@ -244,6 +244,18 @@
     if (read_config(configfile, config_search, main_cfg_opts, "") == STS_FAILURE) {
        exit(1);
     }
