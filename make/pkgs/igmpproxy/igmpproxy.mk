@@ -1,10 +1,10 @@
-$(call PKG_INIT_BIN, 0.4)
+$(call PKG_INIT_BIN, 0.5)
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=afa4b75a823b82f71ce99f33eae4e8136b906ae8a5ede5caaad93bac38cdae24
-$(PKG)_SITE:=https://github.com/pali/igmpproxy/releases/download/$($(PKG)_VERSION)
-### WEBSITE:=https://github.com/pali/igmpproxy
-### CHANGES:=https://github.com/pali/igmpproxy/releases
-### CVSREPO:=https://github.com/pali/igmpproxy/commits/master
+$(PKG)_HASH:=5f1bc65e51227e96b7bb37695adc50864a7d9ba72063e611dada9b478183f822
+$(PKG)_SITE:=https://github.com/igmpproxy/igmpproxy/releases/download/$($(PKG)_VERSION)
+### WEBSITE:=https://github.com/igmpproxy/igmpproxy
+### CHANGES:=https://github.com/igmpproxy/igmpproxy/releases
+### CVSREPO:=https://github.com/igmpproxy/igmpproxy/commits/master
 ### STEWARD:=fda77
 
 $(PKG)_BINARY:=$($(PKG)_DIR)/src/igmpproxy

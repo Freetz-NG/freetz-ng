@@ -1,5 +1,5 @@
 config FREETZ_PACKAGE_IGMPPROXY
-	bool "IGMPproxy 0.4"
+	bool "IGMPproxy 0.5"
 	select FREETZ_BUSYBOX_START_STOP_DAEMON
 	select FREETZ_AVMDAEMON_DISABLE_IGM
 	default n

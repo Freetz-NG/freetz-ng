@@ -277,6 +277,7 @@ Latest changes
     * HAProxy 2.6.33
     * htop 1.0.3/3.5.3
     * htpdate 2.0.2
+    * IGMPproxy 0.5
     * ImageMagick 7.1.0-62/7.1.2-31
     * iPerf3 3.3/3.21
     * Iptables 1.4.11.1/1.4.21/1.6.2/1.8.13
