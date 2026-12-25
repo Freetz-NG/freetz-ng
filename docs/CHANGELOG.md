@@ -194,6 +194,7 @@ Latest changes
     * lz4 1.11.1
     * MbedTLS 2.7.19/2.28.10/3.6.8
     * pcre2 10.50
+    * protobuf-c 1.5.2
     * utf8proc 2.12.0
     * zlib 1.4
 

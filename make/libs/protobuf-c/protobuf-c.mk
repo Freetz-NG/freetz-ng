@@ -1,8 +1,13 @@
-$(call PKG_INIT_LIB, 1.1.0)
+$(call PKG_INIT_LIB, 1.5.2)
 $(PKG)_LIB_VERSION:=1.0.0
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=9a973fc04aac003f9cf2b5a90ac4b8fa294cacb4e3f0796d3b5a789a5ad46c07
-$(PKG)_SITE:=https://github.com/$(pkg)/$(pkg)/releases/download/v$($(PKG)_VERSION)
+$(PKG)_HASH:=e2c86271873a79c92b58fef7ebf8de1aa0df4738347a8bd5d4e65a80a16d0d24
+$(PKG)_SITE:=https://github.com/protobuf-c/protobuf-c/releases/download/v$($(PKG)_VERSION)
+### WEBSITE:=https://github.com/protobuf-c/protobuf-c/
+### MANPAGE:=https://github.com/protobuf-c/protobuf-c#documentation
+### CHANGES:=https://github.com/protobuf-c/protobuf-c/releases
+### CVSREPO:=https://github.com/protobuf-c/protobuf-c/
+### STEWARD:=fda77
 
 $(PKG)_BINARY:=$($(PKG)_DIR)/protobuf-c/.libs/libprotobuf-c.so.$($(PKG)_LIB_VERSION)
 $(PKG)_STAGING_BINARY:=$(TARGET_TOOLCHAIN_STAGING_DIR)/usr/lib/libprotobuf-c.so.$($(PKG)_LIB_VERSION)
