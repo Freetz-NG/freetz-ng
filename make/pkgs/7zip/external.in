@@ -1,0 +1,7 @@
+config EXTERNAL_FREETZ_PACKAGE_7ZIP
+	depends on EXTERNAL_ENABLED && FREETZ_PACKAGE_7ZIP && EXTERNAL_SUBDIRS
+	bool "7-Zip"
+	default n
+	help
+		externals the following file(s):
+		 /usr/bin/7z
