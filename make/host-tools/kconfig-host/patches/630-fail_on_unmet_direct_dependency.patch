@@ -1,6 +1,6 @@
 --- scripts/kconfig/symbol.c
 +++ scripts/kconfig/symbol.c
-@@ -383,7 +383,7 @@
+@@ -420,7 +420,7 @@
  	struct gstr gs = str_new();
  
  	str_printf(&gs,
@@ -9,7 +9,7 @@
  		   sym->name);
  	str_printf(&gs,
  		   "  Depends on [%c]: ",
-@@ -399,6 +399,7 @@
+@@ -436,6 +436,7 @@
  	fputs(str_get(&gs), stderr);
  	str_free(&gs);
  	sym_warnings++;

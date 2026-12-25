@@ -3,7 +3,7 @@
 
 --- scripts/kconfig/symbol.c
 +++ scripts/kconfig/symbol.c
-@@ -310,13 +310,12 @@
+@@ -347,13 +347,12 @@
  	/* Traverse the list of choice members in the priority order. */
  	list_for_each_entry(sym, &choice->choice_members, choice_link) {
  		sym_calc_visibility(sym);
