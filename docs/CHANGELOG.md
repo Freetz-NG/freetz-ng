@@ -158,7 +158,7 @@ Latest changes
     * Screen 4.9.1/5.0.3
     * ser2net 3.5.4/4.6.8
     * sispmctl 4.12
-    * strace 4.9/5.0/7.3
+    * strace 4.9/5.0/7.4
     * SQLite 3.40.1/3.55.0
     * Subversion 1.9.12/1.15.0
     * tcpdump 4.99.7

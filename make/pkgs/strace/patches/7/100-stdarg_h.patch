@@ -1,6 +1,6 @@
 --- src/defs.h
 +++ src/defs.h
-@@ -409,6 +409,7 @@
+@@ -414,6 +414,7 @@
  # define n_args(tcp) MIN(tcp_sysent(tcp)->nargs, MAX_ARGS)
  
  # include "xlat.h"
