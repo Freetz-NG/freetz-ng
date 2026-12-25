@@ -1,8 +1,8 @@
-$(call PKG_INIT_LIB, 1.11.1)
+$(call PKG_INIT_LIB, 1.12.0)
 $(PKG)_LIB_VERSION:=$($(PKG)_VERSION)
 $(PKG)_SOURCE_DOWNLOAD_NAME:=v$($(PKG)_VERSION).tar.gz
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=683fed08a844ad012196381e40badf80c0bbe4962959761416d41c9e67d77ec7
+$(PKG)_HASH:=90da509d3f0e5d4c6457ab1046a32c986a8e0785ab899086df1cffbcc2220954
 $(PKG)_SITE:=https://github.com/lz4/lz4/archive/refs/tags,https://github.com/lz4/lz4/releases/download/v$($(PKG)_VERSION)
 ### WEBSITE:=http://www.lz4.org
 ### MANPAGE:=https://github.com/lz4/lz4/wiki

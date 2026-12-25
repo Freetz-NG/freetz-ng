@@ -192,7 +192,7 @@ Latest changes
     * libtasn1 4.21.0
     * libyaml 0.2.7
     * libzip 1.12.1
-    * lz4 1.11.1
+    * lz4 1.12.0
     * MbedTLS 2.7.19/2.28.10/3.6.8
     * pcre2 10.50
     * protobuf-c 1.5.2
