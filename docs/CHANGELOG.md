@@ -165,7 +165,7 @@ Latest changes
     * tmux 3.8a
     * Tor 0.4.8.25/0.4.9.18
     * Transmission 3.00/4.1.5
-    * uMurmur 0.2.20/0.5.3
+    * uMurmur 0.2.20/0.6.0
     * Unbound 1.26.3
     * UnRAR 6.1.7/7.3.2
     * Vim 9.2.1302
