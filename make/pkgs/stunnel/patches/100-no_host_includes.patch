@@ -1,6 +1,6 @@
 --- src/Makefile.in
 +++ src/Makefile.in
-@@ -403,7 +403,7 @@
+@@ -404,7 +404,7 @@
  # Red Hat "by design" bug #82369
  
  # Additional preprocessor definitions

@@ -1,11 +1,11 @@
---- configure
-+++ configure
-@@ -9028,7 +9028,7 @@
+--- configure.org	2026-12-25 22:40:10.186364000 +0100
++++ configure	2026-12-25 22:44:27.639587252 +0100
+@@ -8799,7 +8799,7 @@
  
  
  
 -for flag in -fstack-protector-strong; do
 +false && for flag in -fstack-protector-strong; do
-   as_CACHEVAR=`printf '%s\n' "ax_cv_check_cflags__$flag" | sed "$as_sed_sh"`
- { printf '%s\n' "$as_me:${as_lineno-$LINENO}: checking whether the C compiler accepts $flag" >&5
+   as_CACHEVAR=`printf "%s\n" "ax_cv_check_cflags__$flag" | sed "$as_sed_sh"`
+ { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking whether the C compiler accepts $flag" >&5
  printf %s "checking whether the C compiler accepts $flag... " >&6; }
