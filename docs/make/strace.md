@@ -1,4 +1,4 @@
-# strace 4.9/5.0/7.3 (binary only)
+# strace 4.9/5.0/7.4 (binary only)
   - Homepage: [https://www.strace.io/](https://www.strace.io/)
   - Manpage: [https://man7.org/linux/man-pages/man1/strace.1.html](https://man7.org/linux/man-pages/man1/strace.1.html)
   - Changelog: [https://github.com/strace/strace/releases](https://github.com/strace/strace/releases)
