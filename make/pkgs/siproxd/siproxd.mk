@@ -41,7 +41,6 @@ $(PKG)_CONFIGURE_OPTIONS += --disable-doc
 
 $(PKG)_CONFIGURE_ENV += ac_cv_lib_resolv_res_query=no
 $(PKG)_CONFIGURE_ENV += ac_cv_lib_resolv___res_query=no
-$(PKG)_CONFIGURE_ENV += ac_cv_header_resolv_h=no
 
 $(PKG)_CFLAGS := $(TARGET_CFLAGS)
 $(PKG)_CFLAGS += -pthread
