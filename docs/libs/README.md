@@ -325,7 +325,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[popt: libpopt (libpopt.so) 1.19](popt.md)<a id='popt'></a>**<br>
     The popt library exists essentially for parsing command line options.
 
-  * **[protobuf-c: libprotobuf-c (libprotobuf-c.so) 1.1.0](protobuf-c.md)<a id='protobuf-c'></a>**<br>
+  * **[protobuf-c: libprotobuf-c (libprotobuf-c.so) 1.5.2](protobuf-c.md)<a id='protobuf-c'></a>**<br>
     Library providing a flexible, efficient, automated mechanism for serializing structured data.
 
 ### R
