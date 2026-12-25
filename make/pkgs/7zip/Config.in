@@ -1,0 +1,7 @@
+config FREETZ_PACKAGE_7ZIP
+	bool "7-Zip 26.06 (binary only)"
+	depends on !FREETZ_TARGET_GCC_5_MAX
+	select FREETZ_LIB_STDCXXLIB
+	default n
+	help
+		7-Zip is a file archiver with a high compression ratio.
