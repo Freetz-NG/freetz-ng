@@ -222,16 +222,16 @@ jobs:
         if: steps.generate.outputs.ABORT != 'true' && github.repository == 'freetz-ng/freetz-ng'
         with:
           owner: Freetz-NG
-          repo: freetz-ng
-          tag: kernel-symrefs
-          name: kernel-symrefs
-          body: These files are internally used!
-          draft: true
-          prerelease: true
+          repo: dl-mirror
+          tag: symrefs
+          name: symrefs
+          body: .
+          draft: false
+          prerelease: false
           allowUpdates: true
           removeArtifacts: false
           artifacts: "symrefs-*.tar.lzma"
-          token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.FREETZ_DLTOKEN }}
           replacesArtifacts: false
           artifactErrorsFailBuild: false
 
