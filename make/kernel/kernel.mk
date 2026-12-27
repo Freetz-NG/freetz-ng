@@ -75,7 +75,7 @@ KERNEL_VANILLA_SITE:=@KERNEL/linux/kernel/v$(call qstrip,$(FREETZ_KERNEL_VANILLA
 
 KERNEL_AVMDIFF_SOURCE:=$(call qstrip,$(FREETZ_DL_KERNEL_AVMDIFF_SOURCE))
 KERNEL_AVMDIFF_HASH:=$(call qstrip,$(FREETZ_DL_KERNEL_AVMDIFF_HASH))
-KERNEL_SYMREFS_SITE:=https://github.com/Freetz-NG/dl-mirror/releases/download/avmdiff
+KERNEL_AVMDIFF_SITE:=https://github.com/Freetz-NG/dl-mirror/releases/download/avmdiff
 
 KERNEL_SYMREFS_SOURCE:=$(call qstrip,$(FREETZ_DL_KERNEL_SYMREFS_SOURCE))
 KERNEL_SYMREFS_HASH:=$(call qstrip,$(FREETZ_DL_KERNEL_SYMREFS_HASH))
