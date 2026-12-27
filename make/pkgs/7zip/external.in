@@ -4,4 +4,4 @@ config EXTERNAL_FREETZ_PACKAGE_7ZIP
 	default n
 	help
 		externals the following file(s):
-		 /usr/bin/7z
+		 /usr/bin/7zz or /usr/bin/7zzs

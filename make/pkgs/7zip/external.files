@@ -1,1 +1,2 @@
-[ "$EXTERNAL_FREETZ_PACKAGE_7ZIP" == "y" ] && EXTERNAL_FILES+=" /usr/bin/7z"
+[ "$EXTERNAL_FREETZ_PACKAGE_7ZIP" == "y" ] && [ "$FREETZ_PACKAGE_7ZIP_STATIC" != "y" ] && EXTERNAL_FILES+=" /usr/bin/7zz"
+[ "$EXTERNAL_FREETZ_PACKAGE_7ZIP" == "y" ] && [ "$FREETZ_PACKAGE_7ZIP_STATIC" == "y" ] && EXTERNAL_FILES+=" /usr/bin/7zzs"
