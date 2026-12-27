@@ -1,4 +1,4 @@
-menuconfig FREETZ_PACKAGE_7ZIP
+config FREETZ_PACKAGE_7ZIP
 	bool "7-Zip 26.06 (binary only)"
 	depends on !FREETZ_TARGET_GCC_5_MAX
 	select FREETZ_LIB_STDCXXLIB if !FREETZ_PACKAGE_7ZIP_STATIC
@@ -15,3 +15,4 @@ if FREETZ_PACKAGE_7ZIP
 			Causes all libraries 7-Zip depends on to be linked in statically.
 
 endif # FREETZ_PACKAGE_7ZIP
+
