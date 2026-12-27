@@ -1,5 +1,6 @@
 #! /usr/bin/env bash
 [ "$(echo $USER | sha256sum)" != "804d5ac72a104f79eb8b3d4f537ed05207b711f717f4378008486749473ba70f  -" ] && echo "You dont want this" && exit 1
+export LC_ALL=C
 DL_DIR="$HOME/.freetz-dl"
 GITDIR="$HOME/freetz-ng"
 TOOLS_DIR="$GITDIR/tools"
@@ -90,10 +91,10 @@ cat > "$output" <<EOX
 This patch has been created from AVM's opensrc packages: https://osp.avm.de/
     diff -Naur --no-dereference org/linux-$org avm/linux* > this.patch
 
-$(for x in $(find avm/linux* -type d -empty        ); do echo "    #FREETZ# mkdir ${x#avm/linux*/}"               ; done)
-$(for x in $(find avm/linux* -type f -a -executable); do echo "    #FREETZ# chmod ${x#avm/linux*/}"               ; done)
-$(for x in $(find avm/linux* -type l               ); do echo "    #FREETZ# slink ${x#avm/linux*/} $(readlink $x)"; done)
-$(for x in $(find avm/linux* -type f -empty        ); do echo "    #FREETZ# touch ${x#avm/linux*/}"               ; done)
+$(for x in $(find avm/linux* -type d -empty         | sort); do echo "    #FREETZ# mkdir ${x#avm/linux*/}"               ; done)
+$(for x in $(find avm/linux* -type f -a -executable | sort); do echo "    #FREETZ# chmod ${x#avm/linux*/}"               ; done)
+$(for x in $(find avm/linux* -type l                | sort); do echo "    #FREETZ# slink ${x#avm/linux*/} $(readlink $x)"; done)
+$(for x in $(find avm/linux* -type f -empty         | sort); do echo "    #FREETZ# touch ${x#avm/linux*/}"               ; done)
 
 EOX
 	diff -Naur --no-dereference org/linux-$org avm/linux* >> "$output" 2>/dev/null
