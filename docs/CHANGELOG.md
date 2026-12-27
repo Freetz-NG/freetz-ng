@@ -75,6 +75,7 @@ Latest changes
     * cmake 4.5.2
     * gawk 5.4.2
     * kconfig 7.4
+    * kmod 34.3
     * lzma2 5.8.5
     * openssl 3.5.10
     * patchelf 0.14.5/0.19.3
@@ -129,7 +130,6 @@ Latest changes
     * Callmonitor: optional answering machine events and mail actions
     * Curl 8.12.1/8.24.0
     * Dropbear 2026.95
-    * kmod 34.3
     * Empty 0.6.23d
     * endlessh 1.1
     * Fastfetch 2.72
