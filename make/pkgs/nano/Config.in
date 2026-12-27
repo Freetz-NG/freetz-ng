@@ -1,5 +1,5 @@
 menuconfig FREETZ_PACKAGE_NANO
-	bool "Nano 9.2/9.3 (binary only)"
+	bool "Nano 9.2/9.4 (binary only)"
 	depends on FREETZ_KERNEL_VERSION_2_6_28_MIN
 	select FREETZ_LIB_libncurses if !FREETZ_PACKAGE_NANO_UTF8
 	default n
@@ -38,7 +38,7 @@ if FREETZ_PACKAGE_NANO
 			depends on !FREETZ_TARGET_GCC_5_MIN
 
 		config FREETZ_PACKAGE_NANO_VERSION_CURRENT
-			bool "9.3"
+			bool "9.4"
 			depends on FREETZ_TARGET_GCC_5_MIN
 
 	endchoice

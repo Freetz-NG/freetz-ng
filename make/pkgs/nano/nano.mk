@@ -1,9 +1,9 @@
-$(call PKG_INIT_BIN, $(if $(FREETZ_PACKAGE_NANO_VERSION_ABANDON),9.2,9.3))
+$(call PKG_INIT_BIN, $(if $(FREETZ_PACKAGE_NANO_VERSION_ABANDON),9.2,9.4))
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.xz
 $(PKG)_HASH_ABANDON:=05ecb99247b782e8a5b3a25ed4101dd034b0236902f7449bc9795b717642f7e9
-$(PKG)_HASH_CURRENT:=a9affc52c9596ee0682bcdd4ceb3c0b235eb221d83d733dfd9b0dff45897cb0d
+$(PKG)_HASH_CURRENT:=f3b688f50d7458cd6cfcea1200a8dad7405fe92da7036200eb7ecf42480c99be
 $(PKG)_HASH:=$($(PKG)_HASH_$(if $(FREETZ_PACKAGE_NANO_VERSION_ABANDON),ABANDON,CURRENT))
-$(PKG)_SITE:=https://www.nano-editor.org/dist/v$(call GET_MAJOR_VERSION,$($(PKG)_VERSION),1)
+$(PKG)_SITE:=https://www.nano-editor.org/dist/v$(call GET_MAJOR_VERSION,$($(PKG)_VERSION),1),@GNU/$(pkg)
 ### WEBSITE:=https://www.nano-editor.org/
 ### MANPAGE:=https://www.nano-editor.org/docs.php
 ### CHANGES:=https://www.nano-editor.org/dist/v9/NEWS
