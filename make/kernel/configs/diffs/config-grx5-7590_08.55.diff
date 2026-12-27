@@ -1,0 +1,10 @@
+--- avm/config-grx5-7590_08.55
++++ freetz/config-grx5-7590_08.55
+@@ -1852,7 +1852,6 @@
+ CONFIG_TFFS_PANIC_LOG_ID=96
+ CONFIG_TFFS_USER_LOG=y
+ # CONFIG_TFFS_COMPANION_UARTLOG is not set
+-CONFIG_TFFS_SYSCTL_DEPRECATED=y
+ 
+ #
+ # AVM Sammeltreiber
