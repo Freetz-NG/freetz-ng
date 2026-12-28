@@ -1,14 +1,27 @@
 #! /usr/bin/env bash
-export LC_ALL=C
-DL_DIR="$HOME/.freetz-dl"
-GITDIR="$HOME/freetz-ng"
-TOOLS_DIR="$GITDIR/tools"
+
+# ADv1 xz initial
+# ADv2 lzma repack
+# ADv3 repdroducible
+
+export LC_ALL=C TZ=UTC
+
+BASE="${HOME}"
+
+DL_DIR="$BASE/.freetz-dl"
+GITDIR="$BASE/freetz-ng"
+[ -d "$GITDIR" ] || GITDIR="$(realpath .)"
+LZMA1BIN="$GITDIR/tools/lzma"
+FATCHBIN="$GITDIR/tools/freetz_patch"
+
 TEMPDIR="/tmp/avmpack"
-WORKDIR="$HOME/vanilla"
+
+WORKDIR="$BASE/vanilla"
 AVM_DIR="$WORKDIR/avm"
 ORG_DIR="$WORKDIR/org"
 PAK_DIR="$WORKDIR/pak"
-VERSION='ADv2'
+
+VERSION='ADv3'
 
 
 # patches vanilla 2 avm
@@ -18,9 +31,9 @@ vanilla2avm() {
 	[ ! -e "$avmdiff" ] && echo "Usage: $0 vanilla2avm ~/.freetz-dl/avmdiff_*.patch.lzma" && exit 1
 	[ ! -e MAINTAINERS ] && echo "This direcory does not look like an unpacked kernel" && exit 1
 	local KERNEL_SOURCE_DIR='.'
-	"$TOOLS_DIR/freetz_patch" "$KERNEL_SOURCE_DIR" $avmdiff
+	"$FATCHBIN" "$KERNEL_SOURCE_DIR" $avmdiff
 	find "$KERNEL_SOURCE_DIR" -type l -exec rm -f {} ';'
-	"$TOOLS_DIR/lzma" d $avmdiff -so | grep -E '^    #FREETZ# (mkdir|chmod|slink|touch) .*' | while read x a b c; do
+	"$LZMA1BIN" d $avmdiff -so | grep -E '^    #FREETZ# (mkdir|chmod|slink|touch) .*' | while read x a b c; do
 		echo "$a: $b $c"
 		[ "$a" != "mkdir" ] && [ "$b" != "${b%/*}" ] && mkdir -p   "$KERNEL_SOURCE_DIR/${b%/*}"
 		[ "$a" == "mkdir" ] && mkdir -p   "$KERNEL_SOURCE_DIR/${b}"
@@ -61,7 +74,7 @@ vanilla4avm() {
 		ln -sf "$TEMPDIR" "$AVM_DIR"
 		tar xf "$out" -C "$AVM_DIR"
 	fi
-	[ ! -e $AVM_DIR ] && echo "echo Put AVM's kernel sources unpacked into $AVM_DIR" && exit 1
+	[ ! -e $AVM_DIR ] && echo "Put AVM's kernel sources unpacked into $AVM_DIR" && exit 1
 
 	# avms crippled version
 	avm="${avm:-$(get_kernel_version "$AVM_DIR")}"
@@ -77,10 +90,15 @@ vanilla4avm() {
 
 	# check/unpack vanilla
 	if [ ! -e "$ORG_DIR/linux-$avm" ]; then
-		[ ! -e "$DL_DIR/linux-$org.tar.xz" ] && echo "Missing: $DL_DIR/linux-$org.tar.xz" && exit 1
-		echo "Kernel linux-$avm.tar.xz"
+		kxz="linux-${avm}.tar.xz"
+		echo "Kernel $kxz"
 		mkdir -p "$ORG_DIR"
-		tar xf "$DL_DIR/linux-$org.tar.xz" -C "$ORG_DIR"
+		if [ ! -e "$DL_DIR/$kxz" ]; then
+			echo "Missing: $DL_DIR/$kxz"
+			exit 1
+		else
+			tar xf "$DL_DIR/$kxz" -C "$ORG_DIR"
+		fi
 	fi
 
 	# create avmdiff
@@ -105,7 +123,7 @@ EOX
 	du -sh "$output"
 	echo "Packing $packed"
 	rm -f "$packed" 2>/dev/null
-	"$TOOLS_DIR/lzma" e "$output" "$packed" -d25
+	"$LZMA1BIN" e "$output" "$packed" -d25
 	du -sh "$packed"
 	sha256sum "$packed"
 	rm -f "$output" 2>/dev/null
@@ -186,7 +204,7 @@ EOX
 }
 
 
-[ -n "$1" ] && [ ! -x "$TOOLS_DIR/lzma" ] && echo "Tool 'lzma' missing. Run 'make lzma1-host' first." && exit 1
+[ -n "$1" ] && [ ! -x "$LZMA1BIN" ] && echo "Tool 'lzma' missing. Run 'make lzma1-host' first." && exit 1
 
 case "$1" in
 	vanilla2avm)		shift; vanilla2avm "$@" ;;
