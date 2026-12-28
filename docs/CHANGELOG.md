@@ -162,7 +162,7 @@ Latest changes
     * ProxyChains-NG 4.18
     * Python3 3.15.3
     * rpcbind 1.3.1
-    * rsync 3.4.1/3.5.2
+    * rsync 3.4.1/3.5.3
     * Screen 4.9.1/5.0.4
     * ser2net 3.5.4/4.6.8
     * Siproxd 0.8.4
