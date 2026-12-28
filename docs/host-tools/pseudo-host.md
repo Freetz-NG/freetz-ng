@@ -1,4 +1,4 @@
-# pseudo 1.9.11
+# pseudo 1.9.13
   - Homepage: [https://www.yoctoproject.org/software-item/pseudo/](https://www.yoctoproject.org/software-item/pseudo/)
   - Manpage: [https://manpages.debian.org/testing/pseudo/pseudo.1.en.html](https://manpages.debian.org/testing/pseudo/pseudo.1.en.html)
   - Changelog: [https://git.yoctoproject.org/pseudo/log/?h=master](https://git.yoctoproject.org/pseudo/log/?h=master)
