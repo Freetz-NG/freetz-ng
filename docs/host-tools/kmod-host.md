@@ -1,4 +1,4 @@
-# kmod 34.3
+# kmod 34.4
   - Homepage: [https://github.com/kmod-project/kmod](https://github.com/kmod-project/kmod)
   - Manpage: [https://kmod-project.github.io/kmod/man/depmod.8.html](https://kmod-project.github.io/kmod/man/depmod.8.html)
   - Changelog: [https://github.com/kmod-project/kmod/blob/master/NEWS](https://github.com/kmod-project/kmod/blob/master/NEWS)

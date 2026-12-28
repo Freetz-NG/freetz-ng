@@ -58,7 +58,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
   * **[kconfig 7.4](kconfig-host.md)<a id='kconfig-host'></a>**<br>
 
-  * **[kmod 34.3](kmod-host.md)<a id='kmod-host'></a>**<br>
+  * **[kmod 34.4](kmod-host.md)<a id='kmod-host'></a>**<br>
 
 ### L
 
