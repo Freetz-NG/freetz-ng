@@ -1,6 +1,8 @@
 config FREETZ_LIB_libmicrohttpd
 	bool "libmicrohttpd (libmicrohttpd.so)"
+	depends on !(FREETZ_TARGET_UCLIBC_0_9_28 || FREETZ_TARGET_UCLIBC_0_9_29)
 	default n
 	help
 		GNU libmicrohttpd is a small C library for embedding an
 		HTTP server into an application. Built without HTTPS.
+
