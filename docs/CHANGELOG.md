@@ -74,6 +74,7 @@ Latest changes
     * ca-bundle 2026-11-05
     * cmake 4.5.2
     * gawk 5.4.2
+    * genext2fs 1.7.6
     * kconfig 7.4
     * kmod 34.3
     * lzma2 5.8.5
