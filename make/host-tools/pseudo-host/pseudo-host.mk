@@ -1,6 +1,6 @@
 $(call TOOLS_INIT, 26afebdaafa416eefa51553fc28d827719c5aed5)
 $(PKG)_SOURCE:=$(pkg_short)-$($(PKG)_VERSION).tar.xz
-$(PKG)_HASH:=f963fabe6c23df67d24aee6267034fb28928610f00610b2873201872404a1a3a
+$(PKG)_HASH:=7cd4b65a1c0c6101c033f0c003ec0c38cc429ded70c4d1703b80a405c90ad42f
 $(PKG)_SITE:=git@https://git.yoctoproject.org/pseudo
 ### VERSION:=1.9.13
 ### WEBSITE:=https://www.yoctoproject.org/software-item/pseudo/
