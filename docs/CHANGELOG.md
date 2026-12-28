@@ -75,7 +75,7 @@ Latest changes
     * cmake 4.5.2
     * gawk 5.4.2
     * kconfig 7.4
-    * kmod 34.3
+    * kmod 34.4
     * lzma2 5.8.5
     * openssl 3.5.10
     * patchelf 0.14.5/0.19.3
