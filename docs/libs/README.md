@@ -212,6 +212,9 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[libpng: PNG library (libpng.so) 1.6.59](libpng.md)<a id='libpng'></a>**<br>
     libpng is the official PNG reference library. It supports almost all PNG features, is extensible, and has been extensively tested for over 12 years. The home site for development versions (i.e., may be buggy or subject to change or include experimental features) is http://libpng.sourceforge.net/, and the place to go for questions about the library is the png-mng-implement mailing list.
 
+  * **[libsrtp2 (libsrtp2.so) 2.6.0](libsrtp2.md)<a id='libsrtp2'></a>**<br>
+    libSRTP 2.x, an implementation of the Secure Real-time Transport Protocol (SRTP, RFC 3711). Can be installed next to libsrtp 1.x, it uses its own name and headers.
+
   * **[libssh2 (libssh2.so) 1.11.1](libssh2.md)<a id='libssh2'></a>**<br>
     libssh2 is a client-side C library implementing the SSH2 protocol.
 
