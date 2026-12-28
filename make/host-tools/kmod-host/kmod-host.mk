@@ -1,6 +1,6 @@
-$(call TOOLS_INIT, 34.3)
+$(call TOOLS_INIT, 34.4)
 $(PKG)_SOURCE:=$(pkg_short)-$($(PKG)_VERSION).tar.xz
-$(PKG)_HASH:=985554de49c21a58abd68c6cda2251384e1e5bb08b3b14c7f02b51f4c90c2958
+$(PKG)_HASH:=4c7942dda4793d08f975270322db582c9701438afd4d76ed9e6e7cf4094cb967
 $(PKG)_SITE:=@KERNEL/linux/utils/kernel/kmod
 ### WEBSITE:=https://github.com/kmod-project/kmod
 ### MANPAGE:=https://kmod-project.github.io/kmod/man/depmod.8.html
