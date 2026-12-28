@@ -81,6 +81,7 @@ Latest changes
     * patchelf 0.14.5/0.19.3
     * python3 3.15.3
     * U-Boot 2026.10
+    * util-linux 2.42.4
 
   - AVM sources:
     * 600      8.51 - 4.4.271
