@@ -6,25 +6,20 @@ on:
     paths:
       - '.github/workflows/github_docker.yml'
       - '.github/docker/*/*'
-  pull_request:
-    branches: [ master ]
-    paths:
-      - '.github/docker/*/*'
   schedule:
     - cron: '45 18 28 * *'
       timezone: "Etc/GMT-9"
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}-${{ github.run_attempt >= 2 && github.run_id || github.run_attempt }} 
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-  queue: ${{ github.event_name != 'pull_request' && 'max' || 'single' }}
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+  queue: max
 
 jobs:
   matrizifizieren:
     permissions:
       contents: read
-      pull-requests: read
     runs-on: ubuntu-24.04
     if: github.repository == 'freetz-ng/freetz-ng' || github.event_name == 'workflow_dispatch'
 
@@ -77,13 +72,13 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.FREETZ_DLTOKEN || secrets.GITHUB_TOKEN }}
-        if: github.repository == 'freetz-ng/freetz-ng' && github.event_name != 'pull_request'
+        if: github.repository == 'freetz-ng/freetz-ng'
 
       - name: docker
         uses: docker/build-push-action@v7
         with:
           context: .github/docker/${{ matrix.image }}
           tags: ghcr.io/freetz-ng/internal/${{ matrix.image }}:latest
-          push: ${{ github.repository == 'freetz-ng/freetz-ng' && github.event_name != 'pull_request' }}
+          push: ${{ github.repository == 'freetz-ng/freetz-ng' }}
 
 
