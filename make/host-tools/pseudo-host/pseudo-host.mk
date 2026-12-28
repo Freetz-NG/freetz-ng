@@ -1,8 +1,8 @@
-$(call TOOLS_INIT, ba8887e5f1e922f866681ec7dec1a00b602a9328)
+$(call TOOLS_INIT, 26afebdaafa416eefa51553fc28d827719c5aed5)
 $(PKG)_SOURCE:=$(pkg_short)-$($(PKG)_VERSION).tar.xz
-$(PKG)_HASH:=45664d3c25214b5d3d728a7a1d16aef9ec755325a9d2aaac9beb59a1ba10da47
+$(PKG)_HASH:=f963fabe6c23df67d24aee6267034fb28928610f00610b2873201872404a1a3a
 $(PKG)_SITE:=git@https://git.yoctoproject.org/pseudo
-### VERSION:=1.9.11
+### VERSION:=1.9.13
 ### WEBSITE:=https://www.yoctoproject.org/software-item/pseudo/
 ### MANPAGE:=https://manpages.debian.org/testing/pseudo/pseudo.1.en.html
 ### CHANGES:=https://git.yoctoproject.org/pseudo/log/?h=master

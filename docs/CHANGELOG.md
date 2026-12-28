@@ -80,6 +80,7 @@ Latest changes
     * openssl 3.5.10
     * patch 2.8.1
     * patchelf 0.14.5/0.19.3
+    * pseudo 1.9.13
     * python3 3.15.3
     * U-Boot 2026.10
     * util-linux 2.42.4
