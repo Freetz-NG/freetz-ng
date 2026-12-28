@@ -1,2 +1,2 @@
-[ "$EXTERNAL_FREETZ_LIB_libidn" == "y" ] && EXTERNAL_FILES+=" ${FREETZ_LIBRARY_DIR}/libidn.so.12.6.5"
+[ "$EXTERNAL_FREETZ_LIB_libidn" == "y" ] && EXTERNAL_FILES+=" ${FREETZ_LIBRARY_DIR}/libidn.so.12.6.7"
 
