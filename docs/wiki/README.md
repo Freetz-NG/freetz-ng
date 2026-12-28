@@ -36,6 +36,7 @@
 ### [Expert](30_Expert/README.md)
   - [6490 info sheet [EN]](30_Expert/6490_info_sheet.en.md)
   - [ADAM2-Bootloader](30_Expert/adam2.md)
+  - [AVM-Recovery: FTP-Traffic unter Linux und Windows mitschneiden](30_Expert/avm_recover_ftp_capture.md)
   - [Ablauf eines Firmware-Updates](30_Expert/firmware_update_details.md)
   - [Flash Partitionierung](30_Expert/flash.md)
   - [Platz sparen im Dateisystem der FritzBox](30_Expert/make_room.md)
