@@ -192,6 +192,7 @@ Latest changes
     * libconfuse 3.4
     * libdeflate 1.27
     * libffi 3.8.3
+    * libidn 1.44
     * libgcrypt 1.12.4
     * libgpg-error 1.61
     * libpcap 1.11.1

@@ -1,7 +1,7 @@
-$(call PKG_INIT_LIB, 1.42)
-$(PKG)_LIB_VERSION:=12.6.5
+$(call PKG_INIT_LIB, 1.44)
+$(PKG)_LIB_VERSION:=12.6.7
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=d6c199dcd806e4fe279360cb4b08349a0d39560ed548ffd1ccadda8cdecb4723
+$(PKG)_HASH:=499608bab3a65650a0ea52888c13a8deebe3f71408e319acd9ec52e02eb13959
 $(PKG)_SITE:=@GNU/$(pkg)
 ### WEBSITE:=https://www.gnu.org/software/libidn/
 ### MANPAGE:=https://www.gnu.org/software/libidn/manual/libidn.html
