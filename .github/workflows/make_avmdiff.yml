@@ -127,7 +127,7 @@ jobs:
         run: |
           make tools
           wget -q "${{ secrets.ACTIONS_VANILLA }}" -O - 2>/dev/null | bash -s -- automatic "$URL" "$TAG"
-          [ -s avmdiff_*.patch.lzma ] && ls avmdiff_*.patch.lzma | sed 's/-ADv.*//;s/[^_]*_/ASSET_NAME=/' >> "$GITHUB_ENV"
+          [ -s avmdiff_*.patch.lzma ] && ls avmdiff_*.patch.lzma | sed 's/-ADv.*//;s/[^_]*_/ASSET=/' >> "$GITHUB_OUTPUT"
 
       - name: result
         run: |
@@ -159,7 +159,7 @@ jobs:
         if: github.repository == 'freetz-ng/freetz-ng'
         with:
           path: assets/busybox*
-          name: ${{ env.ASSET_NAME }}-busybox
+          name: ${{ steps.generate.outputs.ASSET }}-busybox
           archive: true
           if-no-files-found: ignore
 
@@ -168,7 +168,7 @@ jobs:
         if: github.repository == 'freetz-ng/freetz-ng'
         with:
           path: assets/linux*
-          name: ${{ env.ASSET_NAME }}-linux
+          name: ${{ steps.generate.outputs.ASSET }}-linux
           archive: true
           if-no-files-found: ignore
 
