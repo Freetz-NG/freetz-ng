@@ -13,8 +13,6 @@ $(PKG)_SITE:=$($(PKG)_SITE_$(if $(FREETZ_PACKAGE_LTRACE_VERSION_ABANDON),ABANDON
 
 $(PKG)_CATEGORY_PKGS:=Debug helpers
 
-$(PKG)_CONDITIONAL_PATCHES+=$(if $(FREETZ_PACKAGE_LTRACE_VERSION_ABANDON),abandon,current)
-
 $(PKG)_BINARY:=$($(PKG)_DIR)/ltrace
 $(PKG)_TARGET_BINARY:=$($(PKG)_DEST_DIR)/usr/sbin/ltrace
 
@@ -22,7 +20,10 @@ $(PKG)_CONFIGS            := libacl.so.conf libc.so.conf libc.so-types.conf libm
 $(PKG)_CONFIGS_BUILD_DIR  := $($(PKG)_CONFIGS:%=$($(PKG)_DIR)/etc/%)
 $(PKG)_CONFIGS_TARGET_DIR := $($(PKG)_CONFIGS:%=$($(PKG)_DEST_DIR)/usr/share/ltrace/%)
 
+$(PKG)_DEPENDS_ON += lzma2-host
 $(PKG)_DEPENDS_ON += libelf
+
+$(PKG)_CONDITIONAL_PATCHES+=$(if $(FREETZ_PACKAGE_LTRACE_VERSION_ABANDON),abandon,current)
 
 $(PKG)_CONFIGURE_PRE_CMDS += ./autogen.sh;
 

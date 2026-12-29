@@ -11,6 +11,8 @@ $(PKG)_SITE:=git@https://github.com/bcl/digitemp.git
 $(PKG)_BINARY:=$($(PKG)_DIR)/digitemp
 $(PKG)_TARGET_BINARY:=$($(PKG)_DEST_DIR)/usr/bin/digitemp
 
+$(PKG)_DEPENDS_ON += lzma2-host
+
 $(PKG)_MAKE_TARGET:=ds9097
 
 ifeq ($(strip $(FREETZ_PACKAGE_DIGITEMP_DS2490)),y)

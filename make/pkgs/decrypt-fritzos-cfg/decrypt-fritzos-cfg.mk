@@ -7,12 +7,6 @@ $(PKG)_SITE:=git@https://github.com/PeterPawn/decoder.git
 ### CHANGES:=https://github.com/PeterPawn/decoder/releases
 ### CVSREPO:=https://github.com/PeterPawn/decoder/commits/master
 
-# silence format warnings
-$(PKG)_PATCH_POST_CMDS += $(SED) -i -r -e 's/(errorMessage|warningMessage)[(]([_a-zA-Z0-9]+)[)];/\1("%s", \2);/g' src/*.c;
-
-$(PKG)_DEPENDS_ON += $(if $(FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_OPENSSL),openssl)
-$(PKG)_DEPENDS_ON += $(if $(FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_NETTLE),nettle)
-
 $(PKG)_BINARY := $($(PKG)_DIR)/src/decoder
 $(PKG)_TARGET_BINARY := $($(PKG)_DEST_DIR)/usr/bin/decoder
 
@@ -23,16 +17,23 @@ $(PKG)_SYMLINKS_ALL += hexdec hexenc b64dec b64enc b32dec b32enc
 $(PKG)_SYMLINKS := $(call PKG_SELECTED_SUBOPTIONS,$($(PKG)_SYMLINKS_ALL))
 $(PKG)_SYMLINKS_TARGET_DIR := $($(PKG)_SYMLINKS:%=$($(PKG)_DEST_DIR)/usr/bin/%)
 
-$(PKG)_EXCLUDED += $(patsubst %,$($(PKG)_DEST_DIR)/usr/bin/%,$(filter-out $($(PKG)_SYMLINKS),$($(PKG)_SYMLINKS_ALL)))
-$(PKG)_EXCLUDED += $(if $(FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_allcfgconv_c),,bin/allcfgconv-c)
-
-$(PKG)_LINK_MODE := $(call PKG_SELECTED_SUBOPTIONS,ALL_DYN CRYPTO_STAT ALL_STAT)
+$(PKG)_DEPENDS_ON += lzma2-host
+$(PKG)_DEPENDS_ON += $(if $(FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_OPENSSL),openssl)
+$(PKG)_DEPENDS_ON += $(if $(FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_NETTLE),nettle)
 
 $(PKG)_REBUILD_SUBOPTS += FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_OPENSSL
 $(PKG)_REBUILD_SUBOPTS += FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_NETTLE
 $(PKG)_REBUILD_SUBOPTS += FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_ALL_DYN
 $(PKG)_REBUILD_SUBOPTS += FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_CRYPTO_STAT
 $(PKG)_REBUILD_SUBOPTS += FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_ALL_STAT
+
+# silence format warnings
+$(PKG)_PATCH_POST_CMDS += $(SED) -i -r -e 's/(errorMessage|warningMessage)[(]([_a-zA-Z0-9]+)[)];/\1("%s", \2);/g' src/*.c;
+
+$(PKG)_LINK_MODE := $(call PKG_SELECTED_SUBOPTIONS,ALL_DYN CRYPTO_STAT ALL_STAT)
+
+$(PKG)_EXCLUDED += $(patsubst %,$($(PKG)_DEST_DIR)/usr/bin/%,$(filter-out $($(PKG)_SYMLINKS),$($(PKG)_SYMLINKS_ALL)))
+$(PKG)_EXCLUDED += $(if $(FREETZ_PACKAGE_DECRYPT_FRITZOS_CFG_allcfgconv_c),,bin/allcfgconv-c)
 
 
 $(PKG_SOURCE_DOWNLOAD)

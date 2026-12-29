@@ -10,6 +10,8 @@ $(PKG)_SITE:=git@https://github.com/shellinabox/shellinabox.git
 $(PKG)_BINARY:=$($(PKG)_DIR)/$(pkg)d
 $(PKG)_TARGET_BINARY:=$($(PKG)_DEST_DIR)/usr/bin/$(pkg)d
 
+$(PKG)_DEPENDS_ON += lzma2-host
+
 # prevent zlib support for from being (accidentally) compiled/linked in
 $(PKG)_CONFIGURE_ENV += ac_cv_header_zlib_h=no
 $(PKG)_CONFIGURE_ENV += ac_cv_lib_z_deflate=no
@@ -64,6 +66,7 @@ $(PKG)_EXTRA_LIBS    += -ldl -lm
 
 $(PKG)_CONFIGURE_ENV += LIBS="$(SHELLINABOX_EXTRA_LIBS)"
 
+
 $(PKG_SOURCE_DOWNLOAD)
 $(PKG_UNPACKED)
 $(PKG_CONFIGURED_CONFIGURE)
@@ -79,6 +82,7 @@ $($(PKG)_TARGET_BINARY): $($(PKG)_BINARY)
 $(pkg):
 
 $(pkg)-precompiled: $($(PKG)_TARGET_BINARY)
+
 
 $(pkg)-clean:
 	-$(SUBMAKE) -C $(SHELLINABOX_DIR) clean

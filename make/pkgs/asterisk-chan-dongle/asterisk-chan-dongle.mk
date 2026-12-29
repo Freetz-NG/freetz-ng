@@ -10,6 +10,7 @@ $(PKG)_BINARY_TARGET := $($(PKG)_DEST_DIR)$(ASTERISK_MODULES_DIR)/chan_dongle.so
 $(PKG)_CONFIG := $($(PKG)_DIR)/etc/dongle.conf
 $(PKG)_CONFIG_TARGET := $($(PKG)_DEST_DIR)$(ASTERISK_CONFIG_DIR)/dongle.conf
 
+$(PKG)_DEPENDS_ON += lzma2-host
 $(PKG)_DEPENDS_ON += asterisk
 ifeq ($(strip $(FREETZ_TARGET_UCLIBC_0_9_28)),y)
 $(PKG)_DEPENDS_ON += iconv
@@ -27,6 +28,7 @@ $(PKG)_CONFIGURE_PRE_CMDS += automake --force-missing --add-missing 2>/dev/null;
 $(PKG)_CONFIGURE_OPTIONS += --with-asterisk=$(ASTERISK_INSTALL_DIR_ABSOLUTE)/usr/include
 
 $(PKG)_EXTRA_CFLAGS += $(if $(FREETZ_PACKAGE_ASTERISK_DEBUG),$(ASTERISK_DEBUG_CFLAGS))
+
 
 $(PKG_SOURCE_DOWNLOAD)
 $(PKG_UNPACKED)
@@ -48,6 +50,7 @@ $($(PKG)_CONFIG_TARGET): $($(PKG)_CONFIG)
 $(pkg):
 
 $(pkg)-precompiled: $($(PKG)_BINARY_TARGET) #$($(PKG)_CONFIG_TARGET)
+
 
 $(pkg)-clean:
 	-$(SUBMAKE) -C $(ASTERISK_CHAN_DONGLE_DIR) clean

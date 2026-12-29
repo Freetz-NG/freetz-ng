@@ -15,6 +15,7 @@ $(PKG)_MODULES:=ndas_block.ko ndas_core.ko ndas_sal.ko
 $(PKG)_MODULES_BUILD_DIR:=$($(PKG)_MODULES:%=$($(PKG)_BUILD_DIR)/%)
 $(PKG)_MODULES_TARGET_DIR:=$($(PKG)_MODULES:%=$(KERNEL_MODULES_DIR)/fs/ndas/%)
 
+$(PKG)_DEPENDS_ON += lzma2-host
 $(PKG)_DEPENDS_ON += kernel
 
 $(PKG)_REBUILD_SUBOPTS += FREETZ_KERNEL_VERSION
@@ -30,6 +31,7 @@ $(PKG)_OPTIONS := \
 	NDAS_EXTRA_ARCH_CFLAGS="$(strip $(TARGET_CFLAGS_HW_CAPABILITIES)) -Wa,--trap" \
 	XPLAT_OPTIMIZATION="-Os" \
 	I_agree_the_XIMETA_EULA=true
+
 
 $(PKG_SOURCE_DOWNLOAD)
 $(PKG_UNPACKED)
@@ -81,6 +83,7 @@ $($(PKG)_MODULES_TARGET_DIR): $(KERNEL_MODULES_DIR)/fs/ndas/%: $($(PKG)_BUILD_DI
 $(pkg):
 
 $(pkg)-precompiled: $($(PKG)_BINARY_TARGET_DIR) $($(PKG)_MODULES_TARGET_DIR)
+
 
 $(pkg)-clean:
 	-$(SUBMAKE) -C $(NDAS_BUILD_DIR) $(NDAS_OPTIONS) clean

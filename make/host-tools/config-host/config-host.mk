@@ -15,6 +15,8 @@ $(PKG)_BINARIES            := config.guess config.sub
 $(PKG)_BINARIES_BUILD_DIR  := $($(PKG)_BINARIES:%=$($(PKG)_DIR)/%)
 $(PKG)_BINARIES_TARGET_DIR := $($(PKG)_BINARIES:%=$($(PKG)_DESTDIR)/etc/%)
 
+$(PKG)_DEPENDS_ON += lzma2-host
+
 
 $(TOOLS_SOURCE_DOWNLOAD)
 $(TOOLS_UNPACKED)

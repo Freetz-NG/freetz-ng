@@ -12,15 +12,16 @@ $(PKG)_SITE:=$(MTR_SITE_$(if $(FREETZ_PACKAGE_MTR_VERSION_ABANDON),ABANDON,CURRE
 ### CVSREPO:=https://github.com/traviscross/mtr
 ### STEWARD:=fda77
 
+$(PKG)_BINARY:=mtr $(if $(FREETZ_PACKAGE_MTR_VERSION_ABANDON),,mtr-packet)
+$(PKG)_BINARY_BUILD_DIR:=$($(PKG)_BINARY:%=$($(PKG)_DIR)/%)
+$(PKG)_BINARY_TARGET_DIR:=$($(PKG)_BINARY:%=$($(PKG)_DEST_DIR)/usr/sbin/%)
+
+$(PKG)_DEPENDS_ON += lzma2-host
 $(PKG)_DEPENDS_ON += ncurses
 
 $(PKG)_REBUILD_SUBOPTS += FREETZ_TARGET_IPV6_SUPPORT
 
 $(PKG)_CONDITIONAL_PATCHES+=$(if $(FREETZ_PACKAGE_MTR_VERSION_ABANDON),abandon,current)
-
-$(PKG)_BINARY:=mtr $(if $(FREETZ_PACKAGE_MTR_VERSION_ABANDON),,mtr-packet)
-$(PKG)_BINARY_BUILD_DIR:=$($(PKG)_BINARY:%=$($(PKG)_DIR)/%)
-$(PKG)_BINARY_TARGET_DIR:=$($(PKG)_BINARY:%=$($(PKG)_DEST_DIR)/usr/sbin/%)
 
 # new versions have no release-tar but only a git tag
 $(PKG)_CONFIGURE_PRE_CMDS += $(if $(FREETZ_PACKAGE_MTR_VERSION_ABANDON),,./bootstrap.sh;)

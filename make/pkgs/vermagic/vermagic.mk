@@ -9,6 +9,8 @@ $(PKG)_CATEGORY_PKGS:=Debug helpers
 $(PKG)_BINARY:=$($(PKG)_DIR)/$(pkg)
 $(PKG)_TARGET_BINARY:=$($(PKG)_DEST_DIR)/usr/bin/$(pkg)
 
+$(PKG)_DEPENDS_ON += lzma2-host
+
 
 $(PKG_SOURCE_DOWNLOAD)
 $(PKG_UNPACKED)

@@ -9,6 +9,8 @@ $(PKG)_SITE:=git@https://bitbucket.org/fesc2000/uimg-tool.git
 ### CVSREPO:=https://bitbucket.org/fesc2000/uimg-tool/src/master/
 ### STEWARD:=EOL
 
+$(PKG)_DEPENDS_ON += lzma2-host
+
 
 $(TOOLS_SOURCE_DOWNLOAD)
 $(TOOLS_UNPACKED)

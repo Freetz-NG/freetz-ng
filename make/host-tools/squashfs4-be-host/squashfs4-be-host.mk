@@ -4,23 +4,23 @@ $(PKG)_HASH:=0d605512437b1eb800b4736791559295ee5f60177e102e4d4ccd0ee241a5f3f6
 $(PKG)_SITE:=@SF/squashfs
 ### STEWARD:=PIN
 
-$(PKG)_DEPENDS_ON+=lzma2-host
-
-# Enable legacy SquashFS formats support (SquashFS-1/2/3, ZLIB/LZMA1 compressed)
-# 1 - to enable
-# 0 - to disable
-$(PKG)_ENABLE_LEGACY_FORMATS_SUPPORT:=1
-
 $(PKG)_BUILD_DIR:=$($(PKG)_DIR)/squashfs-tools
 
 $(PKG)_TOOLS:=mksquashfs unsquashfs
 $(PKG)_TOOLS_BUILD_DIR:=$(addprefix $($(PKG)_BUILD_DIR)/,$($(PKG)_TOOLS))
 $(PKG)_TOOLS_TARGET_DIR:=$($(PKG)_TOOLS:%=$(TOOLS_DIR)/%4-avm-be)
 
+$(PKG)_DEPENDS_ON += lzma2-host
+
 $(PKG)_CFLAGS := $(TOOLS_CFLAGS)
 $(PKG)_CFLAGS += -fcommon
 $(PKG)_CFLAGS += -DTARGET_FORMAT=AVM_BE
 $(PKG)_CFLAGS += -std=gnu17
+
+# Enable legacy SquashFS formats support (SquashFS-1/2/3, ZLIB/LZMA1 compressed)
+# 1 - to enable
+# 0 - to disable
+$(PKG)_ENABLE_LEGACY_FORMATS_SUPPORT:=1
 
 
 #
