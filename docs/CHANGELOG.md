@@ -197,6 +197,7 @@ Latest changes
     * libidn 1.44
     * libgcrypt 1.12.4
     * libgpg-error 1.61
+    * libmicrohttpd 1.0.1
     * libpcap 1.11.1
     * libpng 1.6.59
     * libtasn1 4.21.0
