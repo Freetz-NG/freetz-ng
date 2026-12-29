@@ -569,7 +569,7 @@ download_by_vcs() {
 		&& echo -e "\033[1;33mPacking checkout to $DL_DIR/$DL_FILE\033[0m" 1>&11 \
 		&& { \
 			find "$SUBDIR" -not -type d | LC_ALL=C sort > "$SUBDIR.list.sorted"; \
-			tar \
+			XZ_OPT="-6 -T7 -Ccrc64" tar \
 			  --format=gnu \
 			  --numeric-owner --owner=0 --group=0 \
 			  ${LAST_COMMIT_TIMESTAMP:+--mtime="${LAST_COMMIT_TIMESTAMP}"} \
