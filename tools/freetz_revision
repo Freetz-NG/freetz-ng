@@ -38,9 +38,11 @@ elif [ -e $DIR/.git ]; then
 	fi
 	fi
 	[ "$RB" == "HEAD" -o "$RB" == "master" ] && RC="$(( $(git --git-dir=$GDB rev-list --no-merges --count HEAD) +10#0$(cat $DIR/.revdiff) ))${RM}"
-	[ "$RB" == "HEAD" ] && RB="$(git --git-dir=$GDB describe --tags --abbrev=0)" && RC="${RC%$RM}"
+	[ "$RB" == "HEAD" ] && RB="$(git --git-dir=$GDB describe --tags --abbrev=0 2>/dev/null || echo 'detached')" && RC="${RC%$RM}"
 	RH="$(git --git-dir=$GDB rev-parse --verify @ | head -c10)"
 	[ "${1:0:1}" == "f" ] && RB="${RB/master/}" || RD="$(TZ=UTC date --date @"$(git --git-dir=$GDB log --pretty='format:%cd' --format='%at' -1 @)" '+%Y-%m-%d')"
+	[ -s "$DIR/.git/shallow" ]                                      && RC=""
+	[ "$RB" == "detached" ]                                         && RC=""
 fi
 [ -s $DIR/config/custom.in ]                                            && RC="${RC}O"
 [ -s $DIR/.fwmod_custom ]                                               && RC="${RC}F"
@@ -50,7 +52,7 @@ fi
 R=" ${RC:+$RC-}${RH:-UNKNOWN}${RB:+ $RB}${RD:+ $RD}"
 [ "${1:0:1}" == "f" ] && R="${R// /-}"
 case "${1}" in
-	s|short)	[ "$RC" == "INVALID" ] && echo "$RC" ; echo "${RC//[ABCDEFGHIJKLMNOPQRSTUVWXYZ]/}-${RH:-UNKNOWN}" ;;
+	s|short)	[ "$RC" == "INVALID" ] && echo "$RC" ; RC="${RC//[ABCDEFGHIJKLMNOPQRSTUVWXYZ]/}" ; echo "${RC:+$RC-}${RH:-UNKNOWN}" ;;
 	m|make)		echo "Freetz-NG${R#-}" ;;
 #	f|fwmod)	;&
 	*)		echo "$(cat $DIR/.version)${R}" ;;
