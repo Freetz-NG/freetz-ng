@@ -1,0 +1,7 @@
+config FREETZ_LIB_libsrtp2
+	bool "libsrtp2 (libsrtp2.so)"
+	default n
+	help
+		libSRTP 2.x, an implementation of the Secure Real-time
+		Transport Protocol (SRTP, RFC 3711). Can be installed
+		next to libsrtp 1.x, it uses its own name and headers.

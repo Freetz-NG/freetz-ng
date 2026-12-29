@@ -1,0 +1,8 @@
+config EXTERNAL_FREETZ_LIB_libsrtp2
+	depends on EXTERNAL_ENABLED && FREETZ_LIB_libsrtp2
+	bool "libsrtp2"
+	default n
+	help
+		externals the following file(s):
+		 ${FREETZ_LIBRARY_DIR}/libsrtp2.so.1
+

@@ -1,0 +1,1 @@
+[ "$EXTERNAL_FREETZ_LIB_libsrtp2" == "y" ] && EXTERNAL_FILES+=" ${FREETZ_LIBRARY_DIR}/libsrtp2.so.1"

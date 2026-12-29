@@ -200,6 +200,7 @@ Latest changes
     * libmicrohttpd 1.0.1
     * libpcap 1.11.1
     * libpng 1.6.59
+    * libsrtp2 2.6.0
     * libtasn1 4.21.0
     * libyaml 0.2.7
     * libzip 1.12.1

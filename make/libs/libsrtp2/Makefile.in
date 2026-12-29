@@ -1,0 +1,3 @@
+ifeq ($(strip $(FREETZ_LIB_libsrtp2)),y)
+LIBS+=libsrtp2
+endif
