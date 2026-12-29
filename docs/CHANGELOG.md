@@ -188,7 +188,7 @@ Latest changes
     * expat 2.7.5/2.11.0
     * FreeType 2.15.0
     * fribidi 1.0.18
-    * gensio 3.0.5
+    * gensio 3.0.6
     * GLib2 2.32.4/2.90.3
     * harfbuzz 15.2.0
     * libconfuse 3.4
