@@ -75,6 +75,21 @@ menu "Firmware packaging (fwmod) options"
 
 	endif # FREETZ_FWMOD_SIGN
 
+	config FREETZ_FITIMG_COPY_SIGN
+		bool "Copy fit-image signature - DEVELOPER"
+		depends on FREETZ_SHOW_DEVELOPER
+		depends on FREETZ_AVM_HAS_FWLAYOUT_5
+		default n
+		help
+			AVM "extended" fit-image with a 72 byte header.
+			00 (0x00): This starts always with 4 bytes magic: 0x 0D00 EDFE
+			04 (0x04): After that are 64 bytes signature.
+			72 (0x40): Now follows the common FIT with FDT magic: 0x D00D FEED
+
+			As there is no private key to resign, Freetz fills the 64 bytes signature with: "0x 00"
+			By enabling this option the (now invalid) 64 bytes signature is copied from the original image.
+			Do NOT use this with U-Boot based devices.
+
 	config FREETZ_FWMOD_FORCE_PACK
 		bool "Force pack even if image is too big (SDK stick mode)"
 		depends on ! FREETZ_FWMOD_SKIP_PACK

@@ -2253,7 +2253,11 @@ if [ "$DO_PACK" -gt 0 ]; then
 		fi
 		# make fit image with avm-magic
 		SOURCE_DATE_EPOCH="$(cat "$FITIMAGE_MOD_DIR/date.txt")" $TOOLS_DIR/fit/mkimage -f "$FITIMAGE_MOD_DIR/image.its" "$FITIMAGE_MOD_DIR/image.itb" >/dev/null || error 1 "packing failed"
-		$TOOLS_DIR/yf/fit_tools/fit-add-avm-header.sh "$FITIMAGE_MOD_DIR/image.itb" > "$FIRMWARE_MOD_DIR/var/tmp/fit-image" || error 1 "packing failed"
+		if [ "$FREETZ_FITIMG_COPY_SIGN" != "y" ]; then
+			$TOOLS_DIR/yf/fit_tools/fit-add-avm-header.sh                                      "$FITIMAGE_MOD_DIR/image.itb" > "$FIRMWARE_MOD_DIR/var/tmp/fit-image" || error 1 "packing failed"
+		else
+			$TOOLS_DIR/yf/fit_tools/fit-add-avm-header.sh -k "$FIRMWARE_DIR/var/tmp/fit-image" "$FITIMAGE_MOD_DIR/image.itb" > "$FIRMWARE_MOD_DIR/var/tmp/fit-image" || error 1 "packing failed"
+		fi
 		# size info
 		FITIMAGE_SIZE="$(wc -c < "$FIRMWARE_MOD_DIR/var/tmp/fit-image")"
 		if [ -n "$FILESYSTEM_LIMIT" -a "$FREETZ_AVM_HAS_FIT_IMG_SIZE" -eq "0" ]; then 
