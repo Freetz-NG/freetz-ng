@@ -1,6 +1,6 @@
-$(call PKG_INIT_BIN, 3.8a)
+$(call PKG_INIT_BIN, 3.8b)
 $(PKG)_SOURCE:=$(pkg)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9
+$(PKG)_HASH:=689bbbcd98b9c70fdca7b40227548ee4d55bf158899a29e9002bdbe011e10e88
 $(PKG)_SITE:=https://github.com/$(pkg)/$(pkg)/releases/download/$($(PKG)_VERSION)
 ### WEBSITE:=https://tmux.github.io
 ### MANPAGE:=https://man.openbsd.org/OpenBSD-current/man1/tmux.1
