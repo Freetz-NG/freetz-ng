@@ -1,6 +1,6 @@
 --- session.c
 +++ session.c
-@@ -1293,6 +1293,15 @@
+@@ -1289,6 +1289,15 @@
  
  		debug3_f("checking '%s'", component);
  
