@@ -5,7 +5,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### 7
 
-  * **[7zip: 7-Zip 26.06 (binary only)](../../docs/make/7zip.md)<a id='7zip'></a>**<br>
+  * **[7zip: 7-Zip 26.07 (binary only)](../../docs/make/7zip.md)<a id='7zip'></a>**<br>
     7-Zip is a file archiver with a high compression ratio.
 
 ### A
