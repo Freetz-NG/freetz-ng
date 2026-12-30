@@ -10,11 +10,11 @@ on:
 #     timezone: "Etc/GMT-9"
   workflow_dispatch:
     inputs:
-      url:
-        description: "URL"
+      tar:
+        description: "TAR"
         required: true
-      tag:
-        description: "TAG"
+      out:
+        description: "OUT"
         required: true
 
 concurrency:
@@ -122,19 +122,17 @@ jobs:
         id: generate
         env:
           FREETZ_DLTOKEN: ${{ secrets.FREETZ_DLTOKEN }}
-          URL: ${{ inputs.url }}
-          TAG: ${{ inputs.tag }}
+          TAR: ${{ inputs.tar }}
+          OUT: ${{ inputs.out }}
         run: |
           make tools
-          wget -q "${{ secrets.ACTIONS_VANILLA }}" -O - 2>/dev/null | bash -s -- automatic "$URL" "$TAG"
-          [ -s avmdiff_*.patch.lzma ] && ls avmdiff_*.patch.lzma | sed 's/-ADv.*//;s/[^_]*_/ASSET=/' >> "$GITHUB_OUTPUT"
+          wget -q "${{ secrets.ACTIONS_VANILLA }}" -O - 2>/dev/null | bash -s -- automatic "$TAR" "$OUT"
+          [ -s github/avmdiff_*.patch.lzma ] && basename github/avmdiff* .patch.lzma | sed 's/^/ASSET=/' >> "$GITHUB_OUTPUT"
 
       - name: result
         run: |
           echo "##########################################################"
-          for x in avmdiff_*.patch.lzma assets/*; do
-            [ -f "$x" ] && echo && ls -lL "$x" && du -shL "$x" && sha256sum "$x"
-          done
+          for x in github/*; do [ -f "$x" ] && echo && ls -lL "$x" && du -shL "$x" && sha256sum "$x"; done
 
 #     - name: cache_clear
 #       if: github.repository == 'freetz-ng/freetz-ng'
@@ -154,21 +152,12 @@ jobs:
 #           !dl/linux-*.tar.xz
 #         key: ${{ github.workflow }}--${{ matrix.fritz.box }}
 
-      - name: artifact-busybox
+      - name: artifact
         uses: actions/upload-artifact@v7
         if: github.repository == 'freetz-ng/freetz-ng'
         with:
-          path: assets/busybox*
-          name: ${{ steps.generate.outputs.ASSET }}-busybox
-          archive: true
-          if-no-files-found: ignore
-
-      - name: artifact-linux
-        uses: actions/upload-artifact@v7
-        if: github.repository == 'freetz-ng/freetz-ng'
-        with:
-          path: assets/linux*
-          name: ${{ steps.generate.outputs.ASSET }}-linux
+          path: "github/*"
+          name: ${{ steps.generate.outputs.ASSET }}
           archive: true
           if-no-files-found: ignore
 
@@ -186,7 +175,7 @@ jobs:
           makeLatest: false
           allowUpdates: true
           removeArtifacts: false
-          artifacts: "avmdiff_*.patch.lzma"
+          artifacts: "github/avmdiff_*.patch.lzma"
           token: ${{ secrets.FREETZ_DLTOKEN }}
           replacesArtifacts: false
           artifactErrorsFailBuild: false
