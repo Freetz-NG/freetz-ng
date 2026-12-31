@@ -4,7 +4,7 @@ $(PKG)_HASH:=4c7942dda4793d08f975270322db582c9701438afd4d76ed9e6e7cf4094cb967
 $(PKG)_SITE:=@KERNEL/linux/utils/kernel/kmod
 ### WEBSITE:=https://github.com/kmod-project/kmod
 ### MANPAGE:=https://kmod-project.github.io/kmod/man/depmod.8.html
-### CHANGES:=https://github.com/kmod-project/kmod/blob/master/NEWS
+### CHANGES:=https://github.com/kmod-project/kmod/tags
 ### CVSREPO:=https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git
 ### STEWARD:=fda77
 
