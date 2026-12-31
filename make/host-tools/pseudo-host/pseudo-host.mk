@@ -5,7 +5,7 @@ $(PKG)_SITE:=git@https://git.yoctoproject.org/pseudo
 ### VERSION:=1.9.13
 ### WEBSITE:=https://www.yoctoproject.org/software-item/pseudo/
 ### MANPAGE:=https://manpages.debian.org/testing/pseudo/pseudo.1.en.html
-### CHANGES:=https://git.yoctoproject.org/pseudo/log/?h=master
+### CHANGES:=https://git.yoctoproject.org/pseudo/refs/
 ### CVSREPO:=https://git.yoctoproject.org/pseudo/
 ### STEWARD:=fda77
 
