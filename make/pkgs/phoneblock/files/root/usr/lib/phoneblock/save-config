@@ -1,0 +1,22 @@
+#!/bin/sh
+# Started by inotifyd when PhoneBlock writes its configuration: saves /tmp/flash
+# to the flash, if PHONEBLOCK_AUTOSAVE is set. Without it, only the initial setup
+# is saved, once: the flash has no complete setup yet, but PhoneBlock has.
+# Wait a moment, so that a simultaneous save in the Freetz web interface finishes
+# first and several writes by PhoneBlock become one.
+conf=/tmp/flash/phoneblock/dongle.conf
+lock=/var/run/phoneblock/save-config.pending
+
+# registration with the box and PhoneBlock token are there
+complete() { [ "$(grep -cE '^(sip_user|pb_token)=.')" = 2 ]; }
+
+[ -e $lock ] && exit 0
+: > $lock
+sleep 15
+while [ -e /tmp/.save.tmp ]; do sleep 1; done
+rm -f $lock
+if [ "$PHONEBLOCK_AUTOSAVE" != yes ]; then
+	complete < $conf || exit 0
+	/usr/lib/phoneblock/saved-config | complete && exit 0
+fi
+modsave flash >/dev/null 2>&1
