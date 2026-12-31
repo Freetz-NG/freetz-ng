@@ -82,6 +82,7 @@ Latest changes
     * patchelf 0.14.5/0.19.3
     * pseudo 1.9.13
     * python3 3.15.3
+    * python3-packaging 26.4
     * U-Boot 2026.10
     * util-linux 2.42.4
 

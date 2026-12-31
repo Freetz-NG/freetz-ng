@@ -1,7 +1,7 @@
-$(call TOOLS_INIT, 26.3)
+$(call TOOLS_INIT, 26.4)
 $(PKG)_SOURCE_DOWNLOAD_NAME:=$($(PKG)_VERSION).tar.gz
 $(PKG)_SOURCE:=$(pkg_short)-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=7a3d06452739127aefbac07051d7bf7fccaa8f646a020192cd4a1db2f1a9fb45
+$(PKG)_HASH:=3b2c03aa67b871127125250e0bebdfb25488cffca0bc1f3477646ff9ecf868af
 $(PKG)_SITE:=https://github.com/pypa/packaging/archive/refs/tags
 ### WEBSITE:=https://pypi.org/project/packaging/
 ### MANPAGE:=https://packaging.pypa.io/
