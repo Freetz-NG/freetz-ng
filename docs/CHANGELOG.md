@@ -71,6 +71,7 @@ Latest changes
     * ccache 4.14.4
 
   - Host tools:
+    * automake 1.20
     * ca-bundle 2026-11-05
     * cmake 4.5.2
     * dos2unix 7.5.8

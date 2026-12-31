@@ -1,7 +1,7 @@
-$(call TOOLS_INIT, 1.19)
+$(call TOOLS_INIT, 1.20)
 $(PKG)_MAJOR_VERSION:=$(call GET_MAJOR_VERSION,$($(PKG)_VERSION))
 $(PKG)_SOURCE:=$(pkg_short)-$($(PKG)_VERSION).tar.xz
-$(PKG)_HASH:=e3e2c2e3abf37898138db5b6c1d1dc35c9160c5978be7947d2c741705251d445
+$(PKG)_HASH:=f6f34dad4cbe395715762b0710f7c511e39bd5cf777e6b95818ccbecf7714248
 $(PKG)_SITE:=@GNU/$(pkg_short)
 ### WEBSITE:=https://www.gnu.org/software/automake/
 ### MANPAGE:=https://www.gnu.org/software/automake/manual/automake.html
