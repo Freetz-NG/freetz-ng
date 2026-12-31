@@ -76,6 +76,7 @@ Latest changes
     * cmake 4.5.2
     * dos2unix 7.5.8
     * gawk 5.4.2
+    * genext2fs 1.7.3
     * kconfig 7.4
     * kmod 34.4
     * lzma2 5.8.5
