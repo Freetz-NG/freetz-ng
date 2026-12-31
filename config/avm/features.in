@@ -116,11 +116,20 @@ config FREETZ_TYPE_WAN
 ### hardware/software related properties
 ###
 
+config FREETZ_AVM_HAS_UBOOT
+	bool
+	default y
+	depends on \
+		FREETZ_TYPE_1700 || \
+		FREETZ_TYPE_2700 || \
+		FREETZ_TYPE_5630_NIX || \
+		FREETZ_TYPE_5630_XGS || \
+		FREETZ_TYPE_5690_XGS
+
 config FREETZ_AVM_HAS_MODTEMP
 	bool
 	default y
 	depends on FREETZ_ADD_AVM_INFO || FREETZ_PACKAGE_RRDSTATS_TEMPERATURE_SENSOR
-
 
 # Multi-Annex support, i.e. the same firmware image can be used both for Annex A and B
 config FREETZ_AVM_HAS_MULTI_ANNEX
