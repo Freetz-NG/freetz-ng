@@ -1,6 +1,6 @@
-$(call TOOLS_INIT, 7.5.7)
+$(call TOOLS_INIT, 7.5.8)
 $(PKG)_SOURCE:=dos2unix-$($(PKG)_VERSION).tar.gz
-$(PKG)_HASH:=669ee27120ae71589f638fe3a167d6ea54f8633f5ab1b282551bd7a7c9510dfa
+$(PKG)_HASH:=2f45beb650f3e84c3b8ae7f284d250c270166d0e1bba5a023e1cc64e1f6c4232
 $(PKG)_SITE:=@SF/dos2unix
 ### WEBSITE:=https://dos2unix.sourceforge.io/
 ### MANPAGE:=https://waterlan.home.xs4all.nl/dos2unix/man1/dos2unix.htm

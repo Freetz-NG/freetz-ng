@@ -73,6 +73,7 @@ Latest changes
   - Host tools:
     * ca-bundle 2026-11-05
     * cmake 4.5.2
+    * dos2unix 7.5.8
     * gawk 5.4.2
     * kconfig 7.4
     * kmod 34.4
