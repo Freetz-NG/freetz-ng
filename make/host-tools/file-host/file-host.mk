@@ -4,7 +4,7 @@ $(PKG)_HASH:=ed14656883b23a364b4057c05595d93252da9bc473d30106519519d0da141283
 $(PKG)_SITE:=http://ftp.astron.com/pub/file,ftp://ftp.astron.com/pub/file
 ### WEBSITE:=https://www.darwinsys.com/file/
 ### MANPAGE:=https://linux.die.net/man/1/file
-### CHANGES:=http://ftp.astron.com/pub/file
+### CHANGES:=https://github.com/file/file/tags
 ### CVSREPO:=https://github.com/file/file
 ### STEWARD:=fda77
 
