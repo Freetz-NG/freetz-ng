@@ -1,0 +1,16 @@
+--- libiberty/configure.ac
++++ libiberty/configure.ac
+@@ -200,2 +200,5 @@
+ esac
++case "${host}" in
++  aarch64*-*-*) PICFLAG=-fPIC ;;
++esac
+ if [[ "${shared}" = "yes" ]]; then
+--- libiberty/configure
++++ libiberty/configure
+@@ -4849,2 +4849,5 @@
+ esac
++case "${host}" in
++  aarch64*-*-*) PICFLAG=-fPIC ;;
++esac
+ if [ "${shared}" = "yes" ]; then
