@@ -79,6 +79,7 @@ Latest changes
     * kconfig 7.4
     * kmod 34.4
     * lzma2 5.8.5
+    * mklibs 0.1.47
     * openssl 3.5.10
     * patch 2.8.1
     * patchelf 0.14.5/0.19.3

@@ -1,6 +1,6 @@
-$(call TOOLS_INIT, 0.1.46)
+$(call TOOLS_INIT, 0.1.47)
 $(PKG)_SOURCE:=mklibs_$($(PKG)_VERSION).tar.xz
-$(PKG)_HASH:=1b2f64d93a8896ec9e47686e1a481cb4ac9e49fe59df84c33e0d12a28903bbae
+$(PKG)_HASH:=56100f29c0dc876b8c3109f4a4b9fa0e62a55d96439d20256ec6f54039a44d4b
 $(PKG)_SITE:=@DEBIAN/mklibs
 ### WEBSITE:=https://packages.debian.org/sid/mklibs
 ### MANPAGE:=https://manpages.debian.org/unstable/mklibs/mklibs.1.html
