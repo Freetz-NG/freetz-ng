@@ -4,7 +4,7 @@ $(PKG)_HASH:=b8e72182b2ec96a3574e2998c47b7aaa64cc20ce000d8e9ac313cc07cecf28c7
 $(PKG)_SITE:=@GNU/sed
 ### WEBSITE:=https://www.gnu.org/software/sed/
 ### MANPAGE:=https://sed.sourceforge.io/#docs
-### CHANGES:=https://git.savannah.gnu.org/cgit/sed.git/refs/tags
+### CHANGES:=https://ftp.gnu.org/gnu/sed/
 ### CVSREPO:=https://git.savannah.gnu.org/gitweb/?p=sed.git
 ### STEWARD:=fda77
 
