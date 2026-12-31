@@ -1,4 +1,4 @@
-# python3-pip 26.2.1
+# python3-pip 26.3.1
   - Homepage: [https://pypi.org/project/pip/](https://pypi.org/project/pip/)
   - Manpage: [https://pip.pypa.io/](https://pip.pypa.io/)
   - Changelog: [https://pypi.org/project/pip/#history](https://pypi.org/project/pip/#history)
