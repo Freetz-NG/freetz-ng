@@ -13,7 +13,6 @@ $(PKG)_BINARY:=$($(PKG)_DIR)/taglib/.libs/libtag.so.$($(PKG)_LIB_VERSION)
 $(PKG)_STAGING_BINARY:=$(TARGET_TOOLCHAIN_STAGING_DIR)/usr/lib/libtag.so.$($(PKG)_LIB_VERSION)
 $(PKG)_TARGET_BINARY:=$($(PKG)_TARGET_DIR)/libtag.so.$($(PKG)_LIB_VERSION)
 
-$(PKG)_DEPENDS_ON += config-host
 $(PKG)_DEPENDS_ON += $(STDCXXLIB) zlib
 $(PKG)_REBUILD_SUBOPTS += FREETZ_STDCXXLIB
 

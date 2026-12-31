@@ -7,7 +7,7 @@ $(PKG)_SITE:=@DLTOKEN/https://api.github.com/repos/Freetz-NG/internal/releases/t
 $(PKG)_BUILD_PREREQ += $(if $(filter x86_64,$(HOST_ARCH)),,x86_64-system)
 $(PKG)_BUILD_PREREQ_HINT := You have to use a x86_64 system to compile this
 
-$(PKG)_DEPENDS_ON:=kconfig-host
+$(PKG)_DEPENDS_ON := kconfig-host
 
 $(PKG)_TARBALL_STRIP_COMPONENTS:=0
 

@@ -22,7 +22,6 @@ $(PKG)_CONDITIONAL_PATCHES+=$(if $(FREETZ_LIB_libusb0_WITH_VERSION_ABANDON),aban
 ifneq ($(strip $(FREETZ_LIB_libusb0_WITH_VERSION_ABANDON)),y)
 $(PKG)_DEPENDS_ON += libusb1
 else
-$(PKG)_DEPENDS_ON+=config-host
 $(PKG)_CONFIGURE_PRE_CMDS += $(call PKG_UPDATE_CONFIGS,./)
 endif
 $(PKG)_CONFIGURE_PRE_CMDS += $(call PKG_PREVENT_RPATH_HARDCODING,./configure)

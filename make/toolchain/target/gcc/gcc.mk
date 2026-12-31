@@ -124,7 +124,7 @@ $(DL_DIR)/$(GCC_SOURCE): | $(DL_DIR)
 endif
 
 gcc-unpacked: $(GCC_DIR)/.unpacked
-$(GCC_DIR)/.unpacked: $(DL_DIR)/$(GCC_SOURCE) | $(TARGET_TOOLCHAIN_DIR) $(UNPACK_TARBALL_PREREQUISITES) config-host
+$(GCC_DIR)/.unpacked: $(DL_DIR)/$(GCC_SOURCE) | $(TARGET_TOOLCHAIN_DIR) $(UNPACK_TARBALL_PREREQUISITES)
 	@$(call _ECHO,preparing,$(GCC_ECHO_TYPE),$(GCC_ECHO_MAKE))
 	$(RM) -r $(GCC_DIR)
 	$(call UNPACK_TARBALL,$(DL_DIR)/$(GCC_SOURCE),$(TARGET_TOOLCHAIN_DIR))

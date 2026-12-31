@@ -8,7 +8,7 @@ $(PKG)_SITE:=@GNU/tar
 ### CVSREPO:=https://git.savannah.gnu.org/cgit/tar.git
 ### STEWARD:=fda77
 
-$(PKG)_DEPENDS_ON:=kconfig-host
+$(PKG)_DEPENDS_ON := kconfig-host
 
 $(PKG)_BINARY:=$($(PKG)_DIR)/src/tar
 $(PKG)_TARGET_BINARY:=$(TOOLS_DIR)/tar-gnu

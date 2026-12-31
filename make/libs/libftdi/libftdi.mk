@@ -14,7 +14,6 @@ $(PKG)_BINARY:=$($(PKG)_DIR)/src/.libs/$(pkg).so.$($(PKG)_LIB_VERSION)
 $(PKG)_STAGING_BINARY:=$(TARGET_TOOLCHAIN_STAGING_DIR)/usr/lib/$(pkg).so.$($(PKG)_LIB_VERSION)
 $(PKG)_TARGET_BINARY:=$($(PKG)_TARGET_DIR)/$(pkg).so.$($(PKG)_LIB_VERSION)
 
-$(PKG)_DEPENDS_ON += config-host
 $(PKG)_DEPENDS_ON += libusb0
 
 $(PKG)_REBUILD_SUBOPTS += FREETZ_LIB_libusb0_WITH_VERSION_ABANDON
