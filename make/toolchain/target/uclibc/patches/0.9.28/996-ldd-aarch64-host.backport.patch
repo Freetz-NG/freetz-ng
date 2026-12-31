@@ -1,0 +1,34 @@
+From dba942c80dc2cfa5768a856fff98e22a755fdd27 Mon Sep 17 00:00:00 2001
+From: Waldemar Brodkorb <wbx@uclibc-ng.org>
+Date: Tue, 4 Oct 2016 04:51:35 +0000
+Subject: [PATCH] add experimental aarch64 support
+
+Backport only the AArch64 host detection in ldd and the EM_AARCH64
+constant from the upstream AArch64 port.
+
+Upstream: https://github.com/wbx-github/uclibc-ng/commit/dba942c80dc2cfa5768a856fff98e22a755fdd27
+
+--- a/include/elf.h
++++ b/include/elf.h
+@@ -248,6 +248,7 @@
+ #define EM_OPENRISC	92		/* OpenRISC 32-bit embedded processor */
+ #define EM_ARC_A5	93		/* ARC Cores Tangent-A5 */
+ #define EM_XTENSA	94		/* Tensilica Xtensa Architecture */
++#define EM_AARCH64	183		/* ARM AARCH64 */
+ #define EM_NUM		95
+ 
+ /* If it is necessary to assign new unofficial EM_* values, please
+--- a/utils/ldd.c
++++ b/utils/ldd.c
+@@ -51,6 +51,11 @@
+ #include <dmalloc.h>
+ #endif
+ 
++#if defined(__aarch64__)
++#define MATCH_MACHINE(x) (x == EM_AARCH64)
++#define ELFCLASSM	ELFCLASS64
++#endif
++
+ #if defined(__arm__)
+ #define MATCH_MACHINE(x) (x == EM_ARM)
+ #define ELFCLASSM	ELFCLASS32
