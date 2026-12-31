@@ -10,8 +10,6 @@ $(PKG)_LIB_BINARY:=$($(PKG)_DIR)/src/lib$(pkg).so
 $(PKG)_LIB_STAGING_BINARY:=$(TARGET_TOOLCHAIN_STAGING_DIR)/usr/lib/lib$(pkg).so
 $(PKG)_LIB_TARGET_BINARY:=$($(PKG)_TARGET_LIBDIR)/lib$(pkg).so
 
-$(PKG)_DEPENDS_ON += lzma2-host
-
 
 $(PKG_SOURCE_DOWNLOAD)
 $(PKG_UNPACKED)

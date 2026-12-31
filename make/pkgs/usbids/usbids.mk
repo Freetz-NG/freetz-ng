@@ -11,8 +11,6 @@ $(PKG)_SITE:=git@$($(PKG)_GIT_REPOSITORY)
 $(PKG)_BINARY:=$($(PKG)_DIR)/usb.ids
 $(PKG)_TARGET_BINARY:=$($(PKG)_DEST_DIR)/usr/share/usb.ids
 
-$(PKG)_DEPENDS_ON += lzma2-host
-
 
 $(PKG_SOURCE_DOWNLOAD)
 $(PKG_UNPACKED)

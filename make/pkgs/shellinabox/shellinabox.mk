@@ -10,8 +10,6 @@ $(PKG)_SITE:=git@https://github.com/shellinabox/shellinabox.git
 $(PKG)_BINARY:=$($(PKG)_DIR)/$(pkg)d
 $(PKG)_TARGET_BINARY:=$($(PKG)_DEST_DIR)/usr/bin/$(pkg)d
 
-$(PKG)_DEPENDS_ON += lzma2-host
-
 # prevent zlib support for from being (accidentally) compiled/linked in
 $(PKG)_CONFIGURE_ENV += ac_cv_header_zlib_h=no
 $(PKG)_CONFIGURE_ENV += ac_cv_lib_z_deflate=no
