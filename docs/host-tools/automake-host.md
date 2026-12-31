@@ -1,4 +1,4 @@
-# automake 1.19
+# automake 1.20
   - Homepage: [https://www.gnu.org/software/automake/](https://www.gnu.org/software/automake/)
   - Manpage: [https://www.gnu.org/software/automake/manual/automake.html](https://www.gnu.org/software/automake/manual/automake.html)
   - Changelog: [https://ftp.gnu.org/gnu/automake/](https://ftp.gnu.org/gnu/automake/)
