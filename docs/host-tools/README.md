@@ -26,7 +26,7 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
 
 ### D
 
-  * **[dos2unix 7.5.7](dos2unix-host.md)<a id='dos2unix-host'></a>**<br>
+  * **[dos2unix 7.5.8](dos2unix-host.md)<a id='dos2unix-host'></a>**<br>
 
   * **[dtc 1.8.1](dtc-host.md)<a id='dtc-host'></a>**<br>
 
