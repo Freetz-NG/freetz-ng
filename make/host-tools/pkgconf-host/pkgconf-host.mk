@@ -1,11 +1,11 @@
-$(call TOOLS_INIT, 3.0.7)
+$(call TOOLS_INIT, 3.0.12)
 $(PKG)_SOURCE:=$(pkg_short)-$($(PKG)_VERSION).tar.xz
-$(PKG)_HASH:=c926ff491cbd9a331a589160811bd97ab1749b4d5198a519338f2cdfabe6940a
+$(PKG)_HASH:=0f97be8a3e716e5fb8b9269dc66585a5904a51e85086c160d37d4d5f7cd1c2df
 $(PKG)_SITE:=https://distfiles.ariadne.space/pkgconf
 ### WEBSITE:=http://pkgconf.org/
 ### MANPAGE:=http://pkgconf.org/features.html
-### CHANGES:=https://github.com/pkgconf/pkgconf/blob/master/NEWS
-### CVSREPO:=https://github.com/pkgconf/pkgconf/tags
+### CHANGES:=https://github.com/pkgconf/pkgconf/releases
+### CVSREPO:=https://github.com/pkgconf/pkgconf
 ### STEWARD:=fda77
 
 $(PKG)_DESTDIR             := $(FREETZ_BASE_DIR)/$(TOOLS_BUILD_DIR)

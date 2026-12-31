@@ -80,6 +80,7 @@ Latest changes
     * openssl 3.5.10
     * patch 2.8.1
     * patchelf 0.14.5/0.19.3
+    * pkgconf 3.0.12
     * pseudo 1.9.13
     * python3 3.15.3
     * python3-packaging 26.4
