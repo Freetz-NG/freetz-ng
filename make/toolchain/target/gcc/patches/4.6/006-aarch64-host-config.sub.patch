@@ -1,7 +1,0 @@
---- config.sub
-+++ config.sub
-@@ -339,3 +339,4 @@
- 	580-* \
- 	| a29k-* \
-+	| aarch64-* | aarch64_be-* \
- 	| alpha-* | alphaev[4-8]-* | alphaev56-* | alphaev6[78]-* \
