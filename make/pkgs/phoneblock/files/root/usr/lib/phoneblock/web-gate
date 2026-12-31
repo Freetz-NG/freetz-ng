@@ -1,0 +1,18 @@
+#!/bin/sh
+# Started by tcpsvd for each connection: lets only allowed networks through to
+# the PhoneBlock web interface.
+# usage: web-gate TARGET:PORT NET/BITS...
+target=$1
+shift
+awk -v ip="${TCPREMOTEADDR%:*}" -v nets="$*" '
+	function num(a,  p) { split(a, p, "."); return ((p[1] * 256 + p[2]) * 256 + p[3]) * 256 + p[4] }
+	BEGIN {
+		n = split(nets, list, " ")
+		for (i = 1; i <= n; i++) {
+			split(list[i], c, "/")
+			size = 1; for (k = c[2]; k < 32; k++) size *= 2
+			if (int(num(ip) / size) == int(num(c[1]) / size)) exit 0
+		}
+		exit 1
+	}' || exit 0
+exec nc "${target%:*}" "${target##*:}"

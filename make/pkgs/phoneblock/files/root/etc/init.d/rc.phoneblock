@@ -1,0 +1,287 @@
+#!/bin/sh
+#
+# PhoneBlock on the FRITZ!Box, made of three parts:
+#
+#   1. Namespace: a network namespace of its own, attached to the bridge "lan"
+#                 by veth, with nothing but the link-local address $PB_ADDR.
+#                 The LAN IP of the box is directly reachable from there, so
+#                 the usual box address can be entered in PhoneBlock. voipd
+#                 accepts the SIP registration as an IP phone in the home
+#                 network, without "registration from the internet". The
+#                 namespace is invisible in the LAN.
+#   2. Outbound:  tinyproxy on $BOX_ADDR:$PROXY_PORT, for the namespace only.
+#                 PhoneBlock uses it through http_proxy/https_proxy.
+#   3. Inbound:   tcpsvd on <LAN IP>:$PHONEBLOCK_WEB_PORT forwards to the web
+#                 interface, but for allowed networks only.
+
+DAEMON=phoneblock
+DAEMON_LONG_NAME=PhoneBlock
+DAEMON_BIN=phoneblock-dongle
+RUN_DIR=/var/run/phoneblock
+PID_FILE=$RUN_DIR/phoneblock-dongle.pid
+. /etc/init.d/modlibrc
+
+CONF_DIR=/tmp/flash/phoneblock
+CONF_FILE=$CONF_DIR/dongle.conf
+DATA_DIR=/var/tmp/phoneblock     # compiled into PhoneBlock, may be a link to PHONEBLOCK_DATA
+LOG_FILE=/var/log/phoneblock.log
+DATA_MIN_MB=20                   # space for blocklists, announcements and call list
+LIB_DIR=/usr/lib/phoneblock
+
+BOX_ADDR=169.254.1.1             # fixed link-local address of every FRITZ!Box on "lan"
+PB_ADDR=169.254.82.2
+PB_WEB_PORT=8082                 # inside the namespace, usable without root
+PROXY_PORT=3129                  # not 3128, which stays free for the tinyproxy service of Freetz
+HOST_IF=pb-host
+PEER_IF=pb-peer
+HOST_MAC=fa:50:42:75:10:01
+PEER_MAC=fa:50:42:75:10:02
+
+inside() { nsenter -t "$(cat $RUN_DIR/ns.pid)" -n -- "$@"; }
+
+lan_ip() {
+	ip -4 addr show dev lan | awk '/inet / && $NF == "lan" { split($2, a, "/"); print a[1]; exit }'
+}
+
+lan_net() {
+	ip -4 route show dev lan scope link | awk -v ip="$(lan_ip)" '$0 ~ "src " ip { print $1; exit }'
+}
+
+# --- Part 1: namespace ---------------------------------------------------
+
+room_up() {
+	[ -d /sys/module/veth ] || modprobe veth || return 1
+	start-stop-daemon -S -b -m -p $RUN_DIR/ns.pid -x unshare -- -n sleep 2147483647 || return 1
+	sleep 1
+
+	ip link add $HOST_IF address $HOST_MAC type veth peer name $PEER_IF || return 1
+	ip link set $PEER_IF address $PEER_MAC
+	ip link set $PEER_IF netns "$(cat $RUN_DIR/ns.pid)" || return 1
+	ip link set $HOST_IF master lan || return 1
+	# invisible: no broadcasts and multicasts from the LAN into the namespace
+	echo 0 > /sys/class/net/$HOST_IF/brport/broadcast_flood
+	echo 0 > /sys/class/net/$HOST_IF/brport/multicast_flood
+	ip link set $HOST_IF up
+	ip neigh replace $PB_ADDR lladdr $PEER_MAC dev lan nud permanent
+
+	inside sh -c 'echo 1 > /proc/sys/net/ipv6/conf/all/disable_ipv6; echo 1 > /proc/sys/net/ipv6/conf/default/disable_ipv6'
+	inside ip link set lo up
+	inside ip link set $PEER_IF arp off
+	inside ip link set $PEER_IF up
+	inside ip addr add $PB_ADDR/16 dev $PEER_IF
+	local box_mac="$(cat /sys/class/net/lan/address)" ip="$(lan_ip)"
+	inside ip neigh replace $BOX_ADDR lladdr "$box_mac" dev $PEER_IF nud permanent
+	# the LAN IP of the box: only this one host, directly over the bridge
+	inside ip route add "$ip/32" dev $PEER_IF
+	inside ip neigh replace "$ip" lladdr "$box_mac" dev $PEER_IF nud permanent
+}
+
+room_down() {
+	ip neigh del $PB_ADDR dev lan 2>/dev/null
+	ip link del $HOST_IF 2>/dev/null
+	start-stop-daemon -K -q -p $RUN_DIR/ns.pid 2>/dev/null
+	rm -f $RUN_DIR/ns.pid
+}
+
+# --- Part 2: outbound ----------------------------------------------------
+
+proxy_up() {
+	cat > $RUN_DIR/tinyproxy.conf <<-EOF
+		User nobody
+		Group nobody
+		Port $PROXY_PORT
+		Listen $BOX_ADDR
+		Allow $PB_ADDR
+		Timeout 600
+		MaxClients 20
+		LogLevel Warning
+		PidFile "$RUN_DIR/tinyproxy.pid"
+		# HTTPS on port 443 only, no loopback services of the box
+		ConnectPort 443
+		FilterType ere
+		Filter "$RUN_DIR/tinyproxy.deny"
+		FilterURLs Off
+	EOF
+	printf '%s\n' '^localhost$' '^127\.' '^0\.' > $RUN_DIR/tinyproxy.deny
+	tinyproxy -c $RUN_DIR/tinyproxy.conf
+}
+
+proxy_down() {
+	start-stop-daemon -K -q -p $RUN_DIR/tinyproxy.pid 2>/dev/null
+	rm -f $RUN_DIR/tinyproxy.pid
+}
+
+# --- Part 3: inbound -----------------------------------------------------
+
+# Behind the forwarding, PhoneBlock always sees $BOX_ADDR as the sender and
+# would take every request for a local one. So web-gate checks the real address:
+# allowed are the LAN subnet of the box and PHONEBLOCK_WEB_ALLOW.
+web_up() {
+	local allow="$(lan_net)"
+	local net
+	# one network per line, text after # is a comment
+	for net in $(echo "$PHONEBLOCK_WEB_ALLOW" | sed 's/#.*//' | tr ',;\r' '   '); do
+		echo "$net" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+/[0-9]+$' && allow="$allow $net"
+	done
+	start-stop-daemon -S -b -m -p $RUN_DIR/web.pid -x tcpsvd -- \
+		"$(lan_ip)" "$PHONEBLOCK_WEB_PORT" $LIB_DIR/web-gate "$PB_ADDR:$PB_WEB_PORT" $allow
+}
+
+web_down() {
+	start-stop-daemon -K -q -p $RUN_DIR/web.pid 2>/dev/null
+	rm -f $RUN_DIR/web.pid
+}
+
+# --- Save the configuration ----------------------------------------------
+
+# PhoneBlock keeps its settings in $CONF_FILE (RAM). save-config decides whether
+# a change is saved to the flash.
+watch_up() {
+	export PHONEBLOCK_AUTOSAVE
+	start-stop-daemon -S -b -m -p $RUN_DIR/watch.pid -x inotifyd -- \
+		$LIB_DIR/save-config $CONF_DIR:wy
+}
+
+watch_down() {
+	start-stop-daemon -K -q -p $RUN_DIR/watch.pid 2>/dev/null
+	rm -f $RUN_DIR/watch.pid
+}
+
+# --- PhoneBlock ----------------------------------------------------------
+
+# PhoneBlock keeps blocklists, call list and recordings in $DATA_DIR (RAM).
+# If PHONEBLOCK_DATA is set (e.g. USB), $DATA_DIR becomes a link to it. If the
+# directory is missing, not writable or has less than $DATA_MIN_MB MB plus the
+# recording limit available, RAM is used. There is no waiting for USB storage,
+# rc.external can start this service once it is mounted.
+storage_up() {
+	local target="${PHONEBLOCK_DATA%/}"
+	if [ -L $DATA_DIR ]; then rm -f $DATA_DIR; fi
+	if [ -n "$target" ] && [ "$target" != "$DATA_DIR" ]; then
+		# create the last directory only: if the USB storage is missing, nothing
+		# may end up on the internal storage below it
+		[ -d "$target" ] || mkdir "$target" 2>/dev/null
+		chown -R phoneblock:phoneblock "$target" 2>/dev/null
+		local rec_mb=$(echo "$PHONEBLOCK_REC_CAP_MB" | tr -cd 0-9)
+		local need_kb=$(( (DATA_MIN_MB + ${rec_mb:-0}) * 1024 ))
+		local used_kb=$(du -sk "$target" 2>/dev/null | awk '{ print $1 }')
+		local free_kb=$(df -k "$target" 2>/dev/null | awk 'NR == 2 { print $4 }')
+		if [ -d "$target" ] && [ $(( ${free_kb:-0} + ${used_kb:-0} )) -lt $need_kb ]; then
+			echo -n "WARNING: $target has less than $((need_kb / 1024)) MB, using RAM ... "
+		elif [ -d "$target" ] && ( start-stop-daemon -S -q -p $RUN_DIR/probe.pid -c phoneblock:phoneblock \
+				-x /bin/touch -- "$target/.write-test" ) 2>/dev/null; then
+			rm -f "$target/.write-test"
+			if [ -d $DATA_DIR ]; then
+				cp -a $DATA_DIR/. "$target/" 2>/dev/null
+				rm -rf $DATA_DIR
+			fi
+			ln -s "$target" $DATA_DIR
+			return 0
+		else
+			echo -n "WARNING: $target not writable, using RAM ... "
+		fi
+	fi
+	mkdir -p $DATA_DIR
+	chown phoneblock:phoneblock $DATA_DIR
+	chmod 700 $DATA_DIR
+}
+
+prepare() {
+	mkdir -p $RUN_DIR $CONF_DIR
+	chown -R phoneblock:phoneblock $CONF_DIR
+	chown nobody:nobody $RUN_DIR
+	chmod 755 $RUN_DIR
+	chmod 700 $CONF_DIR
+	storage_up
+	# new installation: preset the box with its LAN IP
+	if [ ! -f $CONF_FILE ]; then
+		printf '[phoneblock]\nsip_host=%s\n' "$(lan_ip)" > $CONF_FILE
+	fi
+	chown phoneblock:phoneblock $CONF_FILE
+	chmod 600 $CONF_FILE
+}
+
+teardown() {
+	watch_down
+	web_down
+	proxy_down
+	room_down
+}
+
+start() {
+	echo -n "Starting $DAEMON_LONG_NAME ... "
+	teardown
+	prepare
+	if ! room_up || ! proxy_up || ! web_up || ! watch_up; then
+		teardown
+		echo 'failed.'
+		return 1
+	fi
+	# The log is kept in RAM and grows with every SIP message. So it is written
+	# on request only (PHONEBLOCK_LOG=yes) and starts anew each time. PhoneBlock
+	# shows warnings and errors in its web interface anyway.
+	# By default PhoneBlock logs warnings and errors only (warn), with the
+	# detailed log also the SIP messages (info).
+	local log=/dev/null level=warn
+	if [ "$PHONEBLOCK_LOG" = yes ]; then
+		level=info
+		log=$LOG_FILE
+		: > $LOG_FILE
+		chown phoneblock:phoneblock $LOG_FILE
+	fi
+	env - PATH="$PATH" \
+		http_proxy="http://$BOX_ADDR:$PROXY_PORT" https_proxy="http://$BOX_ADDR:$PROXY_PORT" \
+		PHONEBLOCK_WEB_DIR=/usr/share/phoneblock/web \
+		PHONEBLOCK_REC_CAP_MB="$PHONEBLOCK_REC_CAP_MB" \
+		PHONEBLOCK_LOG_LEVEL=$level \
+		LOG_FILE=$log \
+		nsenter -t "$(cat $RUN_DIR/ns.pid)" -n -- \
+		start-stop-daemon -S -b -m -p $PID_FILE -c phoneblock:phoneblock -d $DATA_DIR -x /bin/sh -- -c \
+		"exec /usr/bin/phoneblock-dongle --config $CONF_FILE --web $PB_WEB_PORT >>\$LOG_FILE 2>&1"
+	sleep 2
+	if modlib_check_running; then
+		echo 'done.'
+	else
+		teardown
+		echo 'failed.'
+		return 1
+	fi
+}
+
+stop_post() {
+	teardown
+}
+
+case $1 in
+	""|load)
+		modlib_add_user_and_group phoneblock
+		modlib_add_user_and_group nobody
+		modreg cgi $DAEMON "$DAEMON_LONG_NAME"
+		modreg daemon $DAEMON
+
+		modlib_start $PHONEBLOCK_ENABLED
+		;;
+	unload)
+		modunreg daemon $DAEMON
+		modunreg cgi $DAEMON
+		modlib_stop
+		;;
+	start)
+		modlib_start
+		;;
+	stop)
+		modlib_stop
+		;;
+	restart)
+		modlib_restart
+		;;
+	status)
+		modlib_status
+		;;
+	*)
+		echo "Usage: $0 [load|unload|start|stop|restart|status]" 1>&2
+		exit 1
+		;;
+esac
+
+exit 0

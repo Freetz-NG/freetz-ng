@@ -1,0 +1,17 @@
+--- phoneblock-dongle/firmware/main/main_linux.c
++++ phoneblock-dongle/firmware/main/main_linux.c
+@@ -206,6 +206,14 @@
+         // The recorded dialog calls (#663), bound to the list's entries.
+         n = snprintf(calls_path, sizeof(calls_path), "%s/%s",
+                      PHONEBLOCK_DATA_DIR, CALL_REC_DIR_NAME);
++#if PB_CALL_RECORDING
++        // Freetz: the budget for all recordings, in MB, from the environment.
++        const char *cap_mb = getenv("PHONEBLOCK_REC_CAP_MB");
++        if (cap_mb && *cap_mb) {
++            unsigned long mb = strtoul(cap_mb, NULL, 10);
++            if (mb > 0) call_rec_set_limits((uint64_t)mb * 1024u * 1024u, 0);
++        }
++#endif
+         if (n > 0 && (size_t)n < sizeof(calls_path)) call_rec_init(calls_path);
+     }
+     // The host keeps the wall clock; this only applies the configured

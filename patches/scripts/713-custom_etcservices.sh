@@ -43,6 +43,7 @@ aha		90/tcp
 rudi		91/tcp
 tinyproxy	92/tcp
 nhipt		93/tcp
+phoneblock	94/tcp
 stunnel		4433/tcp
 pyload-remote	7227/tcp
 pyload-webif	8000/tcp

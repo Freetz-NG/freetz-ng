@@ -165,6 +165,7 @@ Latest changes
     * PCP/NAT-PMP client 1.0.0
     * PCSC-lite 1.9.5/2.5.5
     * PHP 5.6.40/8.2.37/8.3.38/8.4.29/8.5.14/8.6.1
+    * PhoneBlock 2.0.3
     * Privoxy 4.2.0
     * procps-ng 4.0.7
     * ProxyChains-NG 4.18

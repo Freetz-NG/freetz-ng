@@ -1,0 +1,5 @@
+#!/bin/sh
+# Prints the configuration of PhoneBlock as it is saved in the flash.
+file=/var/flash/freetz
+[ "$(head -c2 $file 2>/dev/null)" = "$(printf '\037\213')" ] && z=z
+cat $file 2>/dev/null | tar -x${z}O flash/phoneblock/dongle.conf 2>/dev/null
