@@ -506,6 +506,9 @@ Index: [A](#a) - [B](#b) - [C](#c) - [D](#d) - [E](#e) - [F](#f) - [G](#g) - [H]
   * **[PCSC-lite 1.9.5/2.5.5 (binary only)](pcsc-lite.md)<a id='pcsc-lite'></a>**<br>
     The purpose of PCSC Lite is to provide a Windows(R) SCard interface in a very small form factor for communicating to smart cards and readers.
 
+  * **[PhoneBlock 2.0.3](phoneblock.md)<a id='phoneblock'></a>**<br>
+    PhoneBlock answers spam calls on the FRITZ!Box itself. It registers with the box as an IP phone and checks callers against the community blocklist of phoneblock.net. PhoneBlock runs in its own network namespace with a link-local address on the bridge "lan", so voipd accepts it as a home network phone while "registration from the internet" stays off. No LAN address, DHCP or NAT is needed. Internet access goes through tinyproxy, the web interface is forwarded to port 94 of the box for allowed networks only. To keep its data on USB storage, also enable "External processing". It starts PhoneBlock when the storage is mounted. https://phoneblock.net/
+
   * **<u>phonebook-tools: Phone book tools 1.0</u><a id='phonebook-tools'></a>**<br>
     A set of tools for reading and converting Fritz!Box phone book to such (easy parseable) formats like: - .csv (comma-separated values), or - .tsv (tab-separated values).
 
