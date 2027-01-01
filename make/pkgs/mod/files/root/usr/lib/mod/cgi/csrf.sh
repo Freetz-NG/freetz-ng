@@ -27,6 +27,10 @@ csrf_init() (
 	umask 077
 	mkdir -p /var/run/webcfg
 	chmod 700 /var/run/webcfg
+	exec 9>> "$_CGI_CSRF_FILE.lock" || exit 1
+	flock 9 || exit 1
+#	flock -u 9
+#	exec 9>& -
 	[ -s "$_CGI_CSRF_FILE" ] && exit 0
 	local tmp="$_CGI_CSRF_FILE.$$"
 	[ -e "$tmp" ] && exit 1
